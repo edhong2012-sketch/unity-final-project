@@ -17,6 +17,8 @@ Status legend: `[ ]` todo · `[~]` in progress (add who and the date) · `[x]` d
 
 - [x] **D01 — Agent instructions and documentation refresh** (Codex, 2026-11-09): document the current project location, prototype scope, verified results and setup gaps.
 
+- [x] **D02 — Session documentation policy and T01 handoff** (Codex, 2026-11-09): record the integration commit, verified foundation status and next steps; require documentation updates before ending every work session.
+
 - [x] **P01 — FPS feel prototype** (Codex, 2026-11-09): build a reproducible combat sandbox in the existing open project; tested movement rules, K7 firing/ADS/reload/mag check, reactive dummies, playmode screenshot and console verification. Does not complete the full T01/T04/T09 milestones.
 
 ## Week 1 — Foundation and feel (Nov 2–8)

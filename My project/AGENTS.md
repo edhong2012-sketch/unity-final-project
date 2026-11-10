@@ -11,3 +11,4 @@ Read and follow [the repository instructions](../AGENTS.md) and the docs under `
 - Keep the hardcore HUD rules in the parent instructions: no jump, slide, reticle, hit markers, ammo counter, health bars or sound indicators.
 - The prototype has one gun and simple resettable targets with unlimited training reloads. Production weapon data, limb damage, AI, audio, VHS filtering and standalone builds remain unfinished.
 - Keep Library, Temp, Logs, UserSettings and Builds out of git. Commit asset meta files with their assets; preserve Git LFS for binary files.
+- Before ending every work session, follow the parent instructions' "Close out every session" rule: update `../docs/PROGRESS.md`, roadmap status and any affected reference docs, including for documentation-only or incomplete work.

@@ -76,6 +76,15 @@ Blender MCP. Follow `docs/ASSET-PIPELINE.md` exactly: units, axes, budgets, nami
 6. The ROADMAP checkbox is ticked, and there's a PROGRESS.md entry: date, agent, task, what changed, how it was verified, known issues, and questions for humans.
 7. Commit on the current branch with a message like `T04: player controller — stances, sprint, dive, lean`. Only commit your own task's files. Don't push unless asked.
 
+## Close out every session
+
+**Update the docs before the final reply in every work session**, including documentation-only sessions and sessions that stop with incomplete or blocked work. This is required even when no roadmap task is completed.
+
+- Add a dated entry at the top of `docs/PROGRESS.md`: what changed, verification actually performed, known issues, questions for humans, and the next actionable step. Include implementation commit hashes when available. Clearly distinguish historical results from checks run this session.
+- Update `docs/ROADMAP.md` to reflect actual completion or remaining work; leave incomplete tasks unchecked or in progress. Never tick a task just because the session ended.
+- Update the affected reference docs (`TECH`, `SETUP`, `README`, controls guide, `ASSET-LOG`, and these instructions) when their current descriptions become stale. Change GDD or DECISIONS only when the work actually changes the spec or records a human decision.
+- Commit the session's documentation with its work. If committing is blocked, record the blocker and report it in the final reply.
+
 ## Playtest feedback
 
 Humans write notes in `docs/PLAYTEST.md`. When a task says "balance" or "fix playtest issues", work from the latest unresolved notes there and mark each one resolved with your commit hash.
