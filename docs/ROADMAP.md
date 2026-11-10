@@ -13,6 +13,12 @@ Status legend: `[ ]` todo · `[~]` in progress (add who and the date) · `[x]` d
 
 ---
 
+## Prototype requested November 9
+
+- [x] **D01 — Agent instructions and documentation refresh** (Codex, 2026-11-09): document the current project location, prototype scope, verified results and setup gaps.
+
+- [x] **P01 — FPS feel prototype** (Codex, 2026-11-09): build a reproducible combat sandbox in the existing open project; tested movement rules, K7 firing/ADS/reload/mag check, reactive dummies, playmode screenshot and console verification. Does not complete the full T01/T04/T09 milestones.
+
 ## Week 1 — Foundation and feel (Nov 2–8)
 
 - [ ] **H01 — Install Web Build Support** for Unity `6000.0.81f1` in Unity Hub. *Blocks T02.*

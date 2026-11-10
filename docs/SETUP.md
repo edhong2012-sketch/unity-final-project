@@ -2,17 +2,25 @@
 
 Do this once on the dev Mac (Apple M4 Pro, macOS 27) before the first implementation session. Steps marked 👤 need a person: a login, a GUI action or approval. The rest an agent can run.
 
-## What's already here (checked 2026-11-02)
+## Current checkout (checked during P01, 2026-11-09)
+
+The Unity project is in **`My project/`**, using **6000.6.7f1**, URP 17.6.0 and Pipeline 0.9.1-exp.1. Open that project to continue the prototype. The original 6000.0.81f1/root layout remains the documented plan; do not move or change versions without human direction.
+
+Web Build Support is missing for the active editor. Choose the editor version to retain before installing its matching Web module. No standalone build has been verified. `git-lfs` was not found in the agent shell during P01, and staging binary assets failed; restore its availability before committing the prototype assets. Do not bypass binary LFS tracking.
+
+The table below records the original November 2 inventory, not a fresh installation check.
+
+## Original tooling inventory (2026-11-02)
 
 | Tool | State |
 |---|---|
 | Unity Hub + Editor **6000.0.81f1** (Unity 6 LTS) | Installed. **Only Mac Standalone build support.** |
-| Unity Editor 6000.6.7f1 | Installed. **Not used** (not LTS). |
+| Unity Editor 6000.6.7f1 | Originally unused; now used by the P01 prototype in `My project/`. |
 | Unity CLI `~/.unity/bin/unity` | v1.0.0-beta.13 |
 | Unity agent plugin (`unity@unity-agent-plugin`) | Installed in **Codex** |
 | Blender **5.1.2** + `blender_mcp.py` addon v1.8 | Installed. The MCP server isn't registered with Codex yet |
 | `uvx` (runs the Blender MCP server) | `~/.local/bin/uvx` |
-| git-lfs | 3.8.0 |
+| git-lfs | Originally recorded as 3.8.0; unavailable in the P01 agent shell. |
 | Codex CLI, Claude Code CLI | Installed. This folder is trusted in Codex |
 
 ## 1. 👤 Unity: add Web build support (roadmap H01)
@@ -44,10 +52,11 @@ git config merge.unityyamlmerge.recursive binary
 ```bash
 unity self-update --check
 unity setup --help                 # sets up coding agents to work with Unity
-unity pipeline install             # run inside the project after T01 creates it: adds com.unity.pipeline
+cd "My project"                  # from the repository root
+# com.unity.pipeline is already installed in this project; do not reinstall it.
 unity skill install codex --local        # mirrors the Unity CLI skill into the project for Codex
 unity skill install claude-code --local  # and for Claude Code
-unity status                             # with the editor open, expect state "ready"
+unity status --project-path "$PWD" --format json  # expect state "ready"
 unity test --mode EditMode --output Builds/test-editmode.xml   # runs tests in the open editor
 ```
 
@@ -77,7 +86,7 @@ unity test --mode EditMode --output Builds/test-editmode.xml   # runs tests in t
 
 ## 6. Session start checklist (for every implementation session)
 
-1. Open the project in Unity `6000.0.81f1` (`unity open .`), or leave it closed if the task only runs batch tests.
+1. Open `My project/` in its existing Unity `6000.6.7f1` editor, or leave it closed for documentation-only work. Do not run `unity open .` from the repo root, which is not currently a Unity project.
 2. Open Blender and click Connect, only for art tasks.
 3. Start the agent in the repo root. It reads `AGENTS.md` (Codex) or `CLAUDE.md` → `AGENTS.md` (Claude Code).
 4. Paste the prompt: **"Do the next unchecked task in docs/ROADMAP.md."** Or name one: "Do T04."

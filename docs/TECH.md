@@ -2,6 +2,8 @@
 
 How the game in [GDD.md](GDD.md) is built. If this doc and the code disagree, fix one of them in the same change.
 
+> **Implementation status (2026-11-09):** §§1–10 describe the target architecture. The existing prototype is in `My project/` on Unity 6000.6.7f1; §11 records what is implemented. Full bootstrap and standalone builds are pending.
+
 ## 1. Stack
 
 | Thing | Choice | Why |
@@ -21,10 +23,10 @@ Web needs the **Web Build Support** module for `6000.0.81f1`. It is **not instal
 
 ## 2. Project layout
 
-The Unity project lives at the **repo root**, so `Assets/`, `Packages/` and `ProjectSettings/` sit next to `docs/`.
+The **planned** Unity layout places `Assets/`, `Packages/` and `ProjectSettings/` at the repo root. The **current** project instead lives in `My project/`; apply the asset layout below relative to that directory. Moving it is pending human direction.
 
 ```
-/                         repo root = Unity project root
+/                         planned Unity project root (currently My project/)
 ├─ Assets/
 │  └─ _Project/
 │     ├─ Art/            Models/ Materials/ Textures/ Animations/ VFX/ (FBX exported from Blender, see ASSET-PIPELINE.md)
@@ -243,3 +245,25 @@ The builder merges runs of wall cells into longer meshes, turns door cells into 
 - Editor settings: Asset Serialization = **Force Text**, Version Control = **Visible Meta Files**. These are Unity 6 defaults; confirm them in task T01.
 - **Scenes cause merge conflicts.** Only one task edits `Hospital.unity` at a time. Prefer prefabs and generated content (§6). To set up Unity's smart merge tool (`UnityYAMLMerge`) for git, see SETUP.md.
 - Commit `.meta` files with their assets, always.
+
+## 11. P01 prototype (2026-11-09)
+
+The user-opened project currently lives in `My project/` and uses Unity 6000.6.7f1 with URP 17.6 and Pipeline 0.9.1. This is a recorded deviation from the planned root project / 6000.0.81f1, not an approved migration. Do not move or downgrade an open project.
+
+`Tools > Prototype > Build FPS Sandbox` regenerates `Assets/_Project/Scenes/Sandbox_Combat.unity`; `Validate FPS Sandbox` checks prototype references. `Game.Core` holds stamina, aim endurance, stance rules and firearm cadence/reload/falloff. `Game.Runtime` connects these to CharacterController, Input System, hitscan targets and a URP overlay viewmodel. `GameBalance.asset` and `HaldenK7.asset` hold tuning values. The prototype has one gun, infinite training reloads, simple resettable target durability, no limb system, and no audio/VHS pass yet. This does not replace T08 validation or complete T01/T04/T09.
+
+Web Build Support is absent for the open editor. No Web build was produced for P01; T02 remains undone.
+
+Current implementation map (paths relative to `My project/Assets/_Project/`):
+
+| Path | Implemented responsibility |
+|---|---|
+| `Scripts/Core/FpsRules.cs` | Stamina, aim endurance, stance rules, firearm state and seeded randomness |
+| `Scripts/Core/GameBalance.cs`, `WeaponDef.cs` | Prototype tuning definitions |
+| `Scripts/Runtime/FpsPrototype.cs` | Combined input, movement, viewmodel, firing and HUD adapter |
+| `Scripts/Runtime/TrainingTarget.cs` | Simple damage reaction and timed target reset |
+| `Scripts/Editor/PrototypeBuilder.cs` | Reproducible scene, viewmodel, materials and UI generation |
+| `Scripts/Editor/PrototypeValidation.cs` | Prototype reference/data checks, distinct from planned T08 validation |
+| `Tests/EditMode/FpsRulesTests.cs` | 11 passing test cases at P01 verification |
+
+Input currently reads keyboard/mouse directly through Input System; the complete `GameControls.inputactions` binding/rebinding architecture is still planned. Lighting is prototype lighting; the baked lighting and Web performance budgets in §8 have not been verified. Training-target damage does not implement `BodyModel` or armor.

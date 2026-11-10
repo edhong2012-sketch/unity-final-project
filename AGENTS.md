@@ -2,6 +2,17 @@
 
 You are building **LOW SIGNAL** (working title), a single-player tactical FPS in **Unity 6 LTS (6000.0.81f1), URP**, for **Mac and Web**. This is Edwin's 5-week final project (Coding Minds). Agents write the code and make the assets. Julian (tutor) and Edwin (student) direct, make taste calls and playtest.
 
+## Current checkout (updated 2026-11-09)
+
+- The repository root holds these instructions and `docs/`. The actual Unity project is **`My project/`**; its `ProjectSettings/ProjectVersion.txt` specifies **6000.6.7f1**. The planned engine remains 6000.0.81f1 (DECISIONS D4). This difference has not been approved as a permanent migration. Work with the existing project; do not move it or change editor/package versions without human direction.
+- Asset paths in these rules are relative to the Unity project, so our files currently go in `My project/Assets/_Project/`.
+- **P01 is implemented:** `Assets/_Project/Scenes/Sandbox_Combat.unity`, one Halden K7, stance movement, sprint/dive/lean, ADS, reload/mag check, flashlight, reactive training targets, and minimal HUD/start/pause UI. See `docs/HOW-TO-PLAY-PROTOTYPE.md`.
+- Core rules are in `Scripts/Core/FpsRules.cs`; tuning is in `Data/GameBalance.asset` and `Data/HaldenK7.asset`. `FpsPrototype` is the current combined runtime adapter; the separate production controllers described in TECH are still planned.
+- Rebuild through **Tools ▸ Prototype ▸ Build FPS Sandbox** and check **Validate FPS Sandbox**. Rebuilding replaces the current scene; save unrelated scene work first. Keep durable sandbox changes in the builder and tuning assets.
+- Last verified for P01: **11 EditMode tests passed**, zero compile errors/warnings, advancing Play-mode frames, clean final runtime console, controlled movement/crouch and hitscan checks. These are historical results; rerun relevant checks after code changes. Full human playtesting remains outstanding.
+- No standalone Mac or Web build has been verified. Web Build Support is missing for the active editor. Full item validation, limb damage, enemy AI, audio and VHS effects remain unimplemented; the REC overlay alone is not the VHS effect. Full roadmap milestones remain unchecked.
+- The previous asset commit failed because `git-lfs` was unavailable in the agent shell. Preserve LFS tracking and do not commit raw binaries to work around it. Never include the unrelated modified design PDF in a task commit.
+
 ## Read first, every session
 
 1. `docs/ROADMAP.md`: pick the task you were given, or else the **first unchecked task whose dependencies are done**. Mark it `[~] (agent, date)` when you start.
@@ -30,17 +41,22 @@ You are building **LOW SIGNAL** (working title), a single-player tactical FPS in
 Use the **Unity CLI** (`unity`, at `~/.unity/bin/unity`) and the project's `com.unity.pipeline` package to drive the running editor. Don't hand-edit `.unity` or `.prefab` YAML when an editor is available.
 
 ```bash
-unity status                                   # editor connected and "ready"?
-unity recompile                                # recompile and report compile errors
-unity command                                  # list commands the editor exposes
-unity command editor_play --caller plugin --skill unity-cli
+# From the repository root:
+cd "My project"
+unity status --project-path "$PWD" --format json
+unity recompile --project-path "$PWD" --format json
+unity command --caller plugin --skill unity-cli --detail full --format json
 unity command eval --caller plugin --skill unity-cli '<C# expression>'
-unity test --mode EditMode --output Builds/test-editmode.xml
-unity test --mode PlayMode --output Builds/test-playmode.xml
+# Current Pipeline 0.9.1 command names; rediscover after a package change:
+unity command test run --caller plugin --skill unity-cli -- --mode EditMode --filter LowSignal.Tests --async_tests true
+unity command test status --caller plugin --skill unity-cli
+unity command editor set_auto_tick --caller plugin --skill unity-cli
+unity command editor.playmode start --caller plugin --skill unity-cli
+unity command editor.playmode stop --caller plugin --skill unity-cli
 ```
 
-- Pass `--project-path "$PWD"` if more than one editor might be open.
-- If the CLI can't connect, the editor is probably in **Safe Mode** because of compile errors. Fix the errors (read `~/Library/Logs/Unity/Editor.log`), then retry. Don't fall back to blind YAML edits.
+- Target `My project/`, not the repository root, with `--project-path`. Discover commands from the installed Pipeline package rather than relying on old aliases.
+- If the CLI cannot connect, check sandbox/local connection restrictions, package loading and Safe Mode. The current editor forwards its startup log at `~/Library/Logs/Unity/Editor.log` to `My project/Logs/Editor.log`. Fix reported compile errors and retry; do not fall back to blind YAML edits. Avoid printing startup command lines, which can contain access tokens.
 - **Verifying play mode:** enter Play mode, check that the game is actually advancing (not frozen at frame 1), take a screenshot, read the console. Codex users: the Unity plugin's `unity-cli` skill has the full playmode verification loop.
 - **Editor closed:** run batch tests with the editor binary (see TECH §9). This won't work while the editor has the project open.
 - Prefer **editor builder scripts** (menu items under `Tools ▸ …`) for anything structural (sandbox scenes, hit rigs, item database, level), so results can be rebuilt and reviewed in git.
