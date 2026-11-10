@@ -1,0 +1,1 @@
+{"name":"Game.Editor","references":["Game.Core","Game.Runtime","Unity.InputSystem","Unity.TextMeshPro","Unity.ugui","Unity.RenderPipelines.Universal.Runtime"],"includePlatforms":["Editor"]}

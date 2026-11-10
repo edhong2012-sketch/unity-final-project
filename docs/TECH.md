@@ -2,7 +2,7 @@
 
 How the game in [GDD.md](GDD.md) is built. If this doc and the code disagree, fix one of them in the same change.
 
-> **Implementation status (2026-11-09):** §§1–10 describe the target architecture. The existing prototype is in `My project/` on Unity 6000.6.7f1; §11 records what is implemented. Full bootstrap and standalone builds are pending.
+> **Implementation status (2026-11-09):** §§1–10 describe the target architecture. The existing prototype is in `My project/` on Unity 6000.6.7f1; §11 records what is implemented. T01 foundation assets and packages are complete in the existing project; standalone builds are pending.
 
 ## 1. Stack
 
@@ -266,4 +266,12 @@ Current implementation map (paths relative to `My project/Assets/_Project/`):
 | `Scripts/Editor/PrototypeValidation.cs` | Prototype reference/data checks, distinct from planned T08 validation |
 | `Tests/EditMode/FpsRulesTests.cs` | 11 passing test cases at P01 verification |
 
-Input currently reads keyboard/mouse directly through Input System; the complete `GameControls.inputactions` binding/rebinding architecture is still planned. Lighting is prototype lighting; the baked lighting and Web performance budgets in §8 have not been verified. Training-target damage does not implement `BodyModel` or armor.
+Input currently reads keyboard/mouse directly through Input System; `Input/GameControls.inputactions` now contains every GDD binding; runtime routing/rebinding remains for T04. Lighting is prototype lighting; the baked lighting and Web performance budgets in §8 have not been verified. Training-target damage does not implement `BodyModel` or armor.
+
+## 12. T01 foundation (2026-11-09)
+
+`Tools > Project > Bootstrap Foundation` creates missing folders, scene placeholders and controls; configures serialization/input; and reapplies the named rendering/quality presets. It preserves existing scenes and controls. `Validate Foundation` checks scene/control assets, browser-safe bindings, Forward renderers, light/shadow limits and required packages. It is separate from T08 item validation.
+
+`Rendering/{Web_Low,Web_Medium,Mac_High}` each have a pipeline and renderer, without renderer features. Web presets use 4 additional lights per object and a 1024 shadow atlas; Mac uses 8 and 2048. Only additional-light shadows are enabled for the player flashlight. MSAA is 1×/2×/4×; HDR is enabled for Mac only. Web defaults to Low; Standalone defaults to High. These settings have editor rendering verification, not browser performance verification.
+
+Boot, MainMenu, Hospital and Sandbox_AI remain empty scene placeholders. The bootstrap deliberately preserves the build scene list until T02 implements scene flow and builds. Installed direct foundation packages: Input System 1.20.1, AI Navigation 2.0.16, ProBuilder 6.1.4, Test Framework 1.4.6, Newtonsoft JSON 3.2.1, Pipeline 0.9.1-exp.1 and URP 17.6.0. Editor/package upgrades were not performed.

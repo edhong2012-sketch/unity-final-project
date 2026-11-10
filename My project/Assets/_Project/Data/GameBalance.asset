@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b6ca9661870a4b80860f3bc768a3ce5, type: 3}
+  m_Name: GameBalance
+  m_EditorClassIdentifier: Game.Core::LowSignal.Core.GameBalance
+  walk: 2
+  adsWalk: 1.3
+  crouchWalk: 1.2
+  proneWalk: 0.5
+  sprint: 5
+  standEye: 1.65
+  crouchEye: 1.1
+  proneEye: 0.35
+  step: 0.35
+  crouchTransition: 0.25
+  proneTransition: 0.8
+  standProneTransition: 1
+  sprintDuration: 20
+  regenDelay: 1.5
+  regenDuration: 30
+  aimDuration: 120
+  aimRamp: 5
+  aimRecovery: 2
+  diveDistance: 2.5
+  diveDuration: 0.6
+  diveCost: 0.2
+  leanAngle: 15
+  leanOffset: 0.35
+  proneLeanAngle: 5
+  standHeight: 1.8
+  crouchHeight: 1.25
+  proneHeight: 0.6
+  radius: 0.25
+  gravity: 20
+  lookSensitivity: 0.09
+  pitchLimit: 85
+  leanProbe: 0.12
+  motionResponse: 12
+  worldFov: 70
+  viewFov: 55
+  adsFov: 55
+  adsTime: 0.22
+  bobAmount: 0.012
+  bobFrequency: 9
+  tiredSway: 0.008
+  magHold: 0.5
+  magTextDuration: 1.5
+  objectiveDuration: 5
+  targetReset: 4
+  headBob: 1

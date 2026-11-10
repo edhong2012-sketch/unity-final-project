@@ -22,8 +22,8 @@ Status legend: `[ ]` todo · `[~]` in progress (add who and the date) · `[x]` d
 ## Week 1 — Foundation and feel (Nov 2–8)
 
 - [ ] **H01 — Install Web Build Support** for Unity `6000.0.81f1` in Unity Hub. *Blocks T02.*
-- [ ] **T01 — Project bootstrap**
-  - Create the Unity 6 URP project **at the repo root**. Use the Unity CLI or Hub's "Universal 3D" template, then move the files to the root if needed.
+- [x] **T01 — Project bootstrap** (Codex, 2026-11-09; existing nested project retained per AGENTS.md)
+  - Bootstrap the existing Unity URP project in **`My project/`** per the current checkout instructions. The originally planned root layout / 6000.0.81f1 remains a pending human decision; this task does not approve migration.
   - Packages: Input System, AI Navigation, ProBuilder, Test Framework, Newtonsoft JSON, `com.unity.pipeline` (`unity pipeline install`).
   - Folders and asmdefs per TECH §2. Force Text serialization. Visible meta files. Active Input Handling = Input System.
   - URP assets `Web_Low` / `Web_Medium` / `Mac_High` with matching quality levels.

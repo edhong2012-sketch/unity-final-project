@@ -25,6 +25,7 @@ crashlytics-build.properties
 .idea/
 *.csproj
 *.sln
+*.slnx
 *.suo
 *.user
 *.userprefs
@@ -46,3 +47,12 @@ Thumbs.db
 
 # Test results
 test-results.xml
+
+# Existing nested Unity prototype project
+/My project/[Ll]ibrary/
+/My project/[Tt]emp/
+/My project/[Oo]bj/
+/My project/[Ll]ogs/
+/My project/[Bb]uilds/
+/My project/[Uu]ser[Ss]ettings/
+/My project/.vs/

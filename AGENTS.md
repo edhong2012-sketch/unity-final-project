@@ -10,8 +10,9 @@ You are building **LOW SIGNAL** (working title), a single-player tactical FPS in
 - Core rules are in `Scripts/Core/FpsRules.cs`; tuning is in `Data/GameBalance.asset` and `Data/HaldenK7.asset`. `FpsPrototype` is the current combined runtime adapter; the separate production controllers described in TECH are still planned.
 - Rebuild through **Tools ▸ Prototype ▸ Build FPS Sandbox** and check **Validate FPS Sandbox**. Rebuilding replaces the current scene; save unrelated scene work first. Keep durable sandbox changes in the builder and tuning assets.
 - Last verified for P01: **11 EditMode tests passed**, zero compile errors/warnings, advancing Play-mode frames, clean final runtime console, controlled movement/crouch and hitscan checks. These are historical results; rerun relevant checks after code changes. Full human playtesting remains outstanding.
-- No standalone Mac or Web build has been verified. Web Build Support is missing for the active editor. Full item validation, limb damage, enemy AI, audio and VHS effects remain unimplemented; the REC overlay alone is not the VHS effect. Full roadmap milestones remain unchecked.
-- The previous asset commit failed because `git-lfs` was unavailable in the agent shell. Preserve LFS tracking and do not commit raw binaries to work around it. Never include the unrelated modified design PDF in a task commit.
+- No standalone Mac or Web build has been verified. Web Build Support is missing for the active editor. Full item validation, limb damage, enemy AI, audio and VHS effects remain unimplemented; the REC overlay alone is not the VHS effect. T01 is complete; subsequent production milestones remain unchecked.
+- T01 foundation is implemented in the existing project: Tools ▸ Project ▸ Bootstrap Foundation / Validate Foundation, scene placeholders, GameControls bindings and Web_Low/Web_Medium/Mac_High quality presets. Runtime input routing remains for T04.
+- Git LFS 3.8.1 is bundled at `/Applications/GitHub Desktop.app/Contents/Resources/app/git/libexec/git-core/git-lfs`; prepend that directory to PATH for Git commands. Preserve LFS tracking. Never include the unrelated modified design PDF in a task commit.
 
 ## Read first, every session
 

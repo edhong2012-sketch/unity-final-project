@@ -6,7 +6,7 @@ Do this once on the dev Mac (Apple M4 Pro, macOS 27) before the first implementa
 
 The Unity project is in **`My project/`**, using **6000.6.7f1**, URP 17.6.0 and Pipeline 0.9.1-exp.1. Open that project to continue the prototype. The original 6000.0.81f1/root layout remains the documented plan; do not move or change versions without human direction.
 
-Web Build Support is missing for the active editor. Choose the editor version to retain before installing its matching Web module. No standalone build has been verified. `git-lfs` was not found in the agent shell during P01, and staging binary assets failed; restore its availability before committing the prototype assets. Do not bypass binary LFS tracking.
+Web Build Support is missing for the active editor. Choose the editor version to retain before installing its matching Web module. No standalone build has been verified. Git LFS 3.8.1 was found during T01 in GitHub Desktop. For agent shell Git commands, prepend `/Applications/GitHub Desktop.app/Contents/Resources/app/git/libexec/git-core` to PATH. Binary LFS tracking is preserved. Foundation assets/packages are installed; regenerate with Tools > Project > Bootstrap Foundation and check Validate Foundation.
 
 The table below records the original November 2 inventory, not a fresh installation check.
 

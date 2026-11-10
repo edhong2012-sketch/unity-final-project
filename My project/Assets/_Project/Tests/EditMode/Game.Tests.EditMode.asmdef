@@ -1,0 +1,1 @@
+{"name":"Game.Tests.EditMode","references":["Game.Core"],"includePlatforms":["Editor"],"optionalUnityReferences":["TestAssemblies"]}
