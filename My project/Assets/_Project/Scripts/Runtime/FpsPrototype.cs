@@ -23,7 +23,7 @@ public sealed class FpsPrototype:MonoBehaviour {
   if(k.escapeKey.wasPressedThisFrame||Cursor.lockState!=CursorLockMode.Locked){SetPaused(true);return;}
   float dt=Time.deltaTime;elapsed+=dt;Fire.Tick(dt);Aiming=m.rightButton.isPressed&&Fire.ReloadLeft==0&&diveLeft<=0;
   Vector2 move=new Vector2((k.dKey.isPressed?1:0)-(k.aKey.isPressed?1:0),(k.wKey.isPressed?1:0)-(k.sKey.isPressed?1:0)).normalized;
-  Sprinting=k.leftShiftKey.isPressed&&transition<=0&&StanceRules.CanSprint(CurrentStance,move,Aiming,Stamina.Value);
+  Sprinting=k.leftShiftKey.isPressed&&transition<=0&&StanceRules.CanSprint(CurrentStance,move.x,move.y,Aiming,Stamina.Value);
   if(k.cKey.wasPressedThisFrame)ChangeStance(CurrentStance==Stance.Crouch?Stance.Stand:Stance.Crouch);
   if(k.zKey.wasPressedThisFrame){if(Sprinting&&Stamina.Dive()){diveLeft=balance.diveDuration;diveDirection=transform.forward;ChangeStance(Stance.Prone);}else ChangeStance(CurrentStance==Stance.Prone?Stance.Stand:Stance.Prone);}
   Stamina.Tick(dt,Sprinting&&diveLeft<=0);aim.Tick(dt,Aiming);

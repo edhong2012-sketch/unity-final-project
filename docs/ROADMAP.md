@@ -38,7 +38,7 @@ Status legend: `[ ]` todo · `[~]` in progress (add who and the date) · `[x]` d
   - Custom WebGL template with click-to-start / focus overlay.
   - Web settings per TECH §8.
   - **Done when:** both builds run. Web is served locally (`python3 -m http.server` in `Builds/Web`) and shows the Boot scene in Chrome and Safari.
-- [ ] **T03 — Core movement rules** *(needs T01)*
+- [x] **T03 — Core movement rules** (Codex, 2026-11-09; 42/42 EditMode tests, clean compile, validators and Play-mode smoke check) *(needs T01)*
   - `StaminaModel`, `AimEnduranceModel`, `StanceRules`, and the `GameBalance` ScriptableObject with every GDD §3 number.
   - EditMode tests per TECH §9.
   - **Done when:** the tests pass.

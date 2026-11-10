@@ -10,7 +10,7 @@ Open **`My project/`** with its existing **Unity 6000.6.7f1** editor, then open 
 
 Implemented: walk/crouch/prone, forward sprint, dive, lean, one Halden K7 with physical iron sights, recoil, automatic/semi fire, tactical/empty reloads, hold-R magazine checks, flashlight, reactive targets, cover, stance passages, stairs and a 100 m lane. The HUD includes REC, bearing and date; a VHS filter is still pending.
 
-P01 verification: 11/11 EditMode tests, clean compilation and final runtime console, advancing Play-mode frames, controlled movement/crouch and target-hit checks. No Mac or Web standalone build has been verified. Web Build Support remains a setup gap. T01 foundation is complete: required packages, scene placeholders, controls and Web/Mac quality presets. Git LFS is available through GitHub Desktop.
+P01 verification: 11/11 EditMode tests, clean compilation and final runtime console, advancing Play-mode frames, controlled movement/crouch and target-hit checks. No Mac or Web standalone build has been verified. Web Build Support remains a setup gap. T01 foundation is complete: required packages, scene placeholders, controls and Web/Mac quality presets. Git LFS is available through GitHub Desktop. T03 core movement rules are complete: pure C# movement models, tunable weight penalties, and 42/42 EditMode tests. Production player controllers remain T04.
 
 The nested project and editor version differ from the original plan; migration remains a human decision. Full production milestones, limb damage, enemies, inventory, audio and VHS filtering are still outstanding.
 

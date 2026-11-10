@@ -56,4 +56,7 @@ MonoBehaviour:
   magTextDuration: 1.5
   objectiveDuration: 5
   targetReset: 4
+  unpenalizedWeightKg: 20
+  maximumPenaltyWeightKg: 40
+  maximumWeightPenalty: 0.3
   headBob: 1

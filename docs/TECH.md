@@ -258,7 +258,8 @@ Current implementation map (paths relative to `My project/Assets/_Project/`):
 
 | Path | Implemented responsibility |
 |---|---|
-| `Scripts/Core/FpsRules.cs` | Stamina, aim endurance, stance rules, firearm state and seeded randomness |
+| `Scripts/Core/MovementRules.cs` | Pure C# stamina, aim endurance, stance/weight rules and IMovementBalance tuning contract |
+| `Scripts/Core/FpsRules.cs` | Firearm state and seeded randomness |
 | `Scripts/Core/GameBalance.cs`, `WeaponDef.cs` | Prototype tuning definitions |
 | `Scripts/Runtime/FpsPrototype.cs` | Combined input, movement, viewmodel, firing and HUD adapter |
 | `Scripts/Runtime/TrainingTarget.cs` | Simple damage reaction and timed target reset |
@@ -275,3 +276,14 @@ Input currently reads keyboard/mouse directly through Input System; `Input/GameC
 `Rendering/{Web_Low,Web_Medium,Mac_High}` each have a pipeline and renderer, without renderer features. Web presets use 4 additional lights per object and a 1024 shadow atlas; Mac uses 8 and 2048. Only additional-light shadows are enabled for the player flashlight. MSAA is 1×/2×/4×; HDR is enabled for Mac only. Web defaults to Low; Standalone defaults to High. These settings have editor rendering verification, not browser performance verification.
 
 Boot, MainMenu, Hospital and Sandbox_AI remain empty scene placeholders. The bootstrap deliberately preserves the build scene list until T02 implements scene flow and builds. Installed direct foundation packages: Input System 1.20.1, AI Navigation 2.0.16, ProBuilder 6.1.4, Test Framework 1.4.6, Newtonsoft JSON 3.2.1, Pipeline 0.9.1-exp.1 and URP 17.6.0. Editor/package upgrades were not performed.
+
+
+## 13. T03 movement rules (2026-11-09)
+
+`MovementRules.cs` uses only System and the pure C# `IMovementBalance` interface. `GameBalance` implements that contract through its existing serialized fields, so editor tuning remains live without passing Unity types into movement rules. The Core assembly still references Unity for its ScriptableObject definitions and the older firearm prototype.
+
+Stamina remains normalized: 20 s sprint, 1.5 s regeneration delay, 30 s empty-to-full recovery, and 20% dive cost. Regeneration counts only the portion of a tick after the delay; sprinting and successful dives reset it. Aim remains steady through 120 s, ramps over 5 s, recovers at twice real time, and saturates at full fatigue. Nonpositive ticks do nothing. Sprint eligibility requires standing, forward input, zero sideways input, no ADS and positive stamina. Stance speeds and all transition pairs use the GDD §3 values; ADS takes priority over a contradictory sprint flag.
+
+Weight uses `unpenalizedWeightKg=20`, `maximumPenaltyWeightKg=40`, and `maximumWeightPenalty=0.3` on GameBalance. Speed and sprint duration share the linear, capped multiplier. `StaminaModel.Tick` and `StanceRules.Speed` accept carried weight, defaulting to zero for the prototype; inventory supplies actual loadout weight in T12. Damage and stock sway modifiers remain for subsequent combat work.
+
+T03 verification: 42/42 EditMode tests (the original 11 plus 31 movement cases), zero compile errors/warnings, both existing validators, advancing Play frames, and an inspected start-screen capture. This was an editor smoke check, not a new human movement playtest. Web/Mac builds remain unverified pending H01/T02. T04 still owns production movement/input controllers.
