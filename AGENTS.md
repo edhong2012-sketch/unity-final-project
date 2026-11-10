@@ -16,6 +16,8 @@ You are building **LOW SIGNAL** (working title), a single-player tactical FPS in
 
 ## Read first, every session
 
+Before starting work, pull the current branch with `git pull --ff-only` (using the Git LFS PATH above). Preserve unrelated local changes; if the pull is blocked or branches have diverged, report it and resolve without discarding work or force-pushing.
+
 1. `docs/ROADMAP.md`: pick the task you were given, or else the **first unchecked task whose dependencies are done**. Mark it `[~] (agent, date)` when you start.
 2. `docs/PROGRESS.md`: the last few entries (what changed recently, known issues).
 3. The doc sections your task points to:
@@ -74,7 +76,7 @@ Blender MCP. Follow `docs/ASSET-PIPELINE.md` exactly: units, axes, budgets, nami
 4. If the task touches rendering, input, audio or performance: **a Web build is made and loads** (once T02 exists).
 5. Docs are updated if behaviour or structure changed (GDD numbers, TECH structure).
 6. The ROADMAP checkbox is ticked, and there's a PROGRESS.md entry: date, agent, task, what changed, how it was verified, known issues, and questions for humans.
-7. Commit on the current branch with a message like `T04: player controller — stances, sprint, dive, lean`. Only commit your own task's files. Don't push unless asked.
+7. Commit on the current branch with a message like `T04: player controller — stances, sprint, dive, lean`. Only commit your own task's files. Push at the end of every session; Edwin has authorized this as the standing workflow.
 
 ## Close out every session
 
@@ -83,7 +85,7 @@ Blender MCP. Follow `docs/ASSET-PIPELINE.md` exactly: units, axes, budgets, nami
 - Add a dated entry at the top of `docs/PROGRESS.md`: what changed, verification actually performed, known issues, questions for humans, and the next actionable step. Include implementation commit hashes when available. Clearly distinguish historical results from checks run this session.
 - Update `docs/ROADMAP.md` to reflect actual completion or remaining work; leave incomplete tasks unchecked or in progress. Never tick a task just because the session ended.
 - Update the affected reference docs (`TECH`, `SETUP`, `README`, controls guide, `ASSET-LOG`, and these instructions) when their current descriptions become stale. Change GDD or DECISIONS only when the work actually changes the spec or records a human decision.
-- Commit the session's documentation with its work. If committing is blocked, record the blocker and report it in the final reply.
+- Commit the session's documentation with its work and push the current branch before the final reply. This applies to every session, including documentation-only and incomplete work. If there are no changes, do not create an empty commit; still ensure the branch is pushed. If pulling, committing or pushing is blocked, record the blocker and report it in the final reply.
 
 ## Playtest feedback
 

@@ -15,6 +15,8 @@ Status legend: `[ ]` todo · `[~]` in progress (add who and the date) · `[x]` d
 
 ## Prototype requested November 9
 
+- [x] **D03 — Session Git synchronization policy** (Codex, 2026-11-09): persist Edwin's standing instruction to pull at session start and commit and push at session end.
+
 - [x] **D01 — Agent instructions and documentation refresh** (Codex, 2026-11-09): document the current project location, prototype scope, verified results and setup gaps.
 
 - [x] **D02 — Session documentation policy and T01 handoff** (Codex, 2026-11-09): record the integration commit, verified foundation status and next steps; require documentation updates before ending every work session.

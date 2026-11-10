@@ -12,6 +12,13 @@ Newest entry first. One entry per agent session. Format:
 
 ---
 
+## 2026-11-09 — D03 Session Git synchronization policy — Codex
+- Changed: recorded Edwin's standing authorization in both AGENTS.md files: pull at every session start, then commit and push at every session end, including documentation-only and incomplete work. Replaced the previous ask-before-push rule; retain task-only commits and preserve unrelated changes. Recorded D03 completion in ROADMAP.
+- Verified by: `git pull --ff-only` reported already up to date; reviewed the instruction changes and ran `git diff --check`. Documentation-only session; no Unity tests or builds required or run. Commit and push results are reported in the session reply.
+- Known issues: initial sandboxed pull could not write FETCH_HEAD; retry with elevated access succeeded. Session changes were committed, but `git push origin main` failed with `could not read Username for 'https://github.com': Device not configured`. Git uses osxkeychain and the GitHub CLI is unavailable; authenticated push remains blocked. Existing gameplay/build limitations remain unchanged.
+- Questions for humans: none.
+- Next step: restore GitHub HTTPS credentials and push main, then follow this synchronization policy in subsequent sessions; T04 remains the next eligible production controller task.
+
 ## 2026-11-09 — T03 Core movement rules — Codex
 - Changed: extracted stamina, aim endurance and stance rules into Unity-independent MovementRules.cs behind IMovementBalance, implemented by the existing GameBalance asset. Added GDD weight thresholds and capped speed/sprint-duration penalties, strict forward-only sprint eligibility, ADS speed priority and nonpositive-time guards. Kept prototype runtime integration; actual inventory weight routing remains T12. Added 31 movement test cases alongside the existing 11. Updated roadmap, TECH, README and agent implementation paths.
 - Verified by: 42/42 EditMode tests passed this session; final recompile up to date with zero errors/warnings; Validate Foundation and Validate FPS Sandbox passed. Play-mode frames advanced 11336 → 11468; prototype initialized with full stamina and standing stance; inspected the start-screen capture at My project/Builds/Verification/T03-movement.png. Runtime console had zero errors/warnings; exited Play mode. CLI updated from beta.13 to beta.17 per the Unity skill, with no editor/package changes. git diff --check passed.
