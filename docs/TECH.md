@@ -250,7 +250,7 @@ The builder merges runs of wall cells into longer meshes, turns door cells into 
 
 The user-opened project currently lives in `My project/` and uses Unity 6000.6.7f1 with URP 17.6 and Pipeline 0.9.1. This is a recorded deviation from the planned root project / 6000.0.81f1, not an approved migration. Do not move or downgrade an open project.
 
-`Tools > Prototype > Build FPS Sandbox` regenerates `Assets/_Project/Scenes/Sandbox_Combat.unity`; `Validate FPS Sandbox` checks prototype references. `Game.Core` holds stamina, aim endurance, stance rules and firearm cadence/reload/falloff. `Game.Runtime` connects these to CharacterController, Input System, hitscan targets and a URP overlay viewmodel. `GameBalance.asset` and `HaldenK7.asset` hold tuning values. The prototype has one gun, infinite training reloads, simple resettable target durability, no limb system, and no audio/VHS pass yet. This does not replace T08 validation or complete T01/T04/T09.
+`Tools > Prototype > Build FPS Sandbox` regenerates `Assets/_Project/Scenes/Sandbox_Combat.unity`; `Validate FPS Sandbox` checks prototype references. `Game.Core` holds stamina, aim endurance, stance rules and firearm cadence/reload/falloff. `Game.Runtime` connects these to CharacterController, Input System, hitscan targets and a URP overlay viewmodel. `GameBalance.asset` and `HaldenK7.asset` hold tuning values. The prototype has one gun, infinite training reloads, simple resettable target durability, no limb system, and no audio/VHS pass yet. Full item validation and production firearm runtime are tracked in T08 and T09.
 
 Web Build Support is absent for the open editor. No Web build was produced for P01; T02 remains undone.
 
@@ -261,13 +261,14 @@ Current implementation map (paths relative to `My project/Assets/_Project/`):
 | `Scripts/Core/MovementRules.cs` | Pure C# stamina, aim endurance, stance/weight rules and IMovementBalance tuning contract |
 | `Scripts/Core/FpsRules.cs` | Firearm state and seeded randomness |
 | `Scripts/Core/GameBalance.cs`, `WeaponDef.cs` | Prototype tuning definitions |
-| `Scripts/Runtime/FpsPrototype.cs` | Combined input, movement, viewmodel, firing and HUD adapter |
+| `Scripts/Runtime/FpsPrototype.cs` | Sandbox coordinator, viewmodel, firing, pause and HUD |
+| `Scripts/Runtime/Player/` | Motor, look and GameControls routing |
 | `Scripts/Runtime/TrainingTarget.cs` | Simple damage reaction and timed target reset |
 | `Scripts/Editor/PrototypeBuilder.cs` | Reproducible scene, viewmodel, materials and UI generation |
 | `Scripts/Editor/PrototypeValidation.cs` | Prototype reference/data checks, distinct from planned T08 validation |
 | `Tests/EditMode/FpsRulesTests.cs` | 11 passing test cases at P01 verification |
 
-Input currently reads keyboard/mouse directly through Input System; `Input/GameControls.inputactions` now contains every GDD binding; runtime routing/rebinding remains for T04. Lighting is prototype lighting; the baked lighting and Web performance budgets in §8 have not been verified. Training-target damage does not implement `BodyModel` or armor.
+The sandbox reads gameplay actions from `Input/GameControls.inputactions` through `PlayerInputRouter`. Lighting is prototype lighting; the baked lighting and Web performance budgets in §8 have not been verified. Training-target damage does not implement `BodyModel` or armor.
 
 ## 12. T01 foundation (2026-11-09)
 
@@ -286,4 +287,12 @@ Stamina remains normalized: 20 s sprint, 1.5 s regeneration delay, 30 s empty-to
 
 Weight uses `unpenalizedWeightKg=20`, `maximumPenaltyWeightKg=40`, and `maximumWeightPenalty=0.3` on GameBalance. Speed and sprint duration share the linear, capped multiplier. `StaminaModel.Tick` and `StanceRules.Speed` accept carried weight, defaulting to zero for the prototype; inventory supplies actual loadout weight in T12. Damage and stock sway modifiers remain for subsequent combat work.
 
-T03 verification: 42/42 EditMode tests (the original 11 plus 31 movement cases), zero compile errors/warnings, both existing validators, advancing Play frames, and an inspected start-screen capture. This was an editor smoke check, not a new human movement playtest. Web/Mac builds remain unverified pending H01/T02. T04 still owns production movement/input controllers.
+T03 verification: 42/42 EditMode tests (the original 11 plus 31 movement cases), zero compile errors/warnings, both existing validators, advancing Play frames, and an inspected start-screen capture. This was an editor smoke check, not a new human movement playtest. Web/Mac builds remain unverified pending H01/T02. T04 verification is recorded below.
+
+## 14. T04 player controller (2026-11-23)
+
+`PlayerMotor` connects the Core movement rules to the CharacterController. It keeps the capsule aligned to the player's feet when changing stances, checks headroom before expanding it and checks the ground ahead while crawling. It uses the tuned step offset where there is clearance for the controller's step lift. After sprint exhaustion, the player must release Shift or stop moving straight forward before sprinting again. The Core stamina model returns the available sprint time so the last partial frame cannot extend sprint distance.
+
+`PlayerLook` handles yaw, pitch, collision-limited camera lean and head bob. `PlayerInputRouter` uses a private instance of GameControls and reads the configured reload and mag-check actions with the duration from GameBalance. The pause menu freezes scaled time, releases cursor lock and disables gameplay actions. The head-bob toggle applies to the current run. The Web player opts out of sticky cursor lock so a browser unlock can pause the game.
+
+Editor verification covered stance speeds, heights and transition timing, dive distance and stamina cost, stairs, low clearance, lean, the 100 m sprint, and simulated mouse/keyboard input through the menu and gameplay. Browser pointer-lock behavior and standalone builds remain pending H01/T02.

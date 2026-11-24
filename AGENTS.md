@@ -2,16 +2,16 @@
 
 You are building **LOW SIGNAL** (working title), a single-player tactical FPS in **Unity 6 LTS (6000.0.81f1), URP**, for **Mac and Web**. This is Edwin's 5-week final project (Coding Minds). Agents write the code and make the assets. Julian (tutor) and Edwin (student) direct, make taste calls and playtest.
 
-## Current checkout (updated 2026-11-09)
+## Current checkout (updated 2026-11-23)
 
 - The repository root holds these instructions and `docs/`. The actual Unity project is **`My project/`**; its `ProjectSettings/ProjectVersion.txt` specifies **6000.6.7f1**. The planned engine remains 6000.0.81f1 (DECISIONS D4). This difference has not been approved as a permanent migration. Work with the existing project; do not move it or change editor/package versions without human direction.
 - Asset paths in these rules are relative to the Unity project, so our files currently go in `My project/Assets/_Project/`.
 - **P01 is implemented:** `Assets/_Project/Scenes/Sandbox_Combat.unity`, one Halden K7, stance movement, sprint/dive/lean, ADS, reload/mag check, flashlight, reactive training targets, and minimal HUD/start/pause UI. See `docs/HOW-TO-PLAY-PROTOTYPE.md`.
-- Movement rules are in `Scripts/Core/MovementRules.cs`; firearm rules and randomness remain in `Scripts/Core/FpsRules.cs`; tuning is in `Data/GameBalance.asset` and `Data/HaldenK7.asset`. `FpsPrototype` is the current combined runtime adapter; the separate production controllers described in TECH are still planned.
+- Movement rules are in `Scripts/Core/MovementRules.cs`; firearm rules and randomness remain in `Scripts/Core/FpsRules.cs`; tuning is in `Data/GameBalance.asset` and `Data/HaldenK7.asset`. T04 routes GameControls through `PlayerInputRouter` and runs `PlayerMotor` and `PlayerLook` under `FpsPrototype`. The prototype still owns firing, viewmodel and HUD integration.
 - Rebuild through **Tools ▸ Prototype ▸ Build FPS Sandbox** and check **Validate FPS Sandbox**. Rebuilding replaces the current scene; save unrelated scene work first. Keep durable sandbox changes in the builder and tuning assets.
-- Last verified for P01: **11 EditMode tests passed**, zero compile errors/warnings, advancing Play-mode frames, clean final runtime console, controlled movement/crouch and hitscan checks. These are historical results; rerun relevant checks after code changes. Full human playtesting remains outstanding.
-- No standalone Mac or Web build has been verified. Web Build Support is missing for the active editor. Full item validation, limb damage, enemy AI, audio and VHS effects remain unimplemented; the REC overlay alone is not the VHS effect. T01 is complete; subsequent production milestones remain unchecked.
-- T01 foundation is implemented in the existing project: Tools ▸ Project ▸ Bootstrap Foundation / Validate Foundation, scene placeholders, GameControls bindings and Web_Low/Web_Medium/Mac_High quality presets. Runtime input routing remains for T04.
+- Last verified for T04: **44 EditMode tests passed**, clean compile and final console, both existing validators, advancing Play-mode frames, movement course and simulated-input checks. Rerun relevant checks after changes. Human playtesting remains outstanding.
+- No standalone Mac or Web build has been verified. Web Build Support is missing for the active editor. Full item validation, limb damage, enemy AI, audio and VHS effects remain unimplemented; the REC overlay alone is not the VHS effect. See ROADMAP for production milestone status.
+- T01 foundation is implemented in the existing project: Tools ▸ Project ▸ Bootstrap Foundation / Validate Foundation, scene placeholders, GameControls bindings and Web_Low/Web_Medium/Mac_High quality presets. The sandbox uses these bindings through the T04 router.
 - Git LFS 3.8.1 is bundled at `/Applications/GitHub Desktop.app/Contents/Resources/app/git/libexec/git-core/git-lfs`; prepend that directory to PATH for Git commands. Preserve LFS tracking. Never include the unrelated modified design PDF in a task commit.
 
 ## Read first, every session

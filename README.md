@@ -6,11 +6,11 @@ Edwin's Unity final project (Coding Minds). Planned engine: Unity 6 LTS 6000.0.8
 
 ## Current prototype — November 9, 2026
 
-Open **`My project/`** with its existing **Unity 6000.6.7f1** editor, then open `Assets/_Project/Scenes/Sandbox_Combat.unity`. Press Play, focus Game view and click to enter. [Controls and rebuilding](docs/HOW-TO-PLAY-PROTOTYPE.md).
+Open **`My project/`** with its existing **Unity 6000.6.7f1** editor, then open `Assets/_Project/Scenes/Sandbox_Combat.unity`. Press Play, focus the Game view and click **Enter Sandbox**. [Controls and rebuilding](docs/HOW-TO-PLAY-PROTOTYPE.md).
 
 Implemented: walk/crouch/prone, forward sprint, dive, lean, one Halden K7 with physical iron sights, recoil, automatic/semi fire, tactical/empty reloads, hold-R magazine checks, flashlight, reactive targets, cover, stance passages, stairs and a 100 m lane. The HUD includes REC, bearing and date; a VHS filter is still pending.
 
-P01 verification: 11/11 EditMode tests, clean compilation and final runtime console, advancing Play-mode frames, controlled movement/crouch and target-hit checks. No Mac or Web standalone build has been verified. Web Build Support remains a setup gap. T01 foundation is complete: required packages, scene placeholders, controls and Web/Mac quality presets. Git LFS is available through GitHub Desktop. T03 core movement rules are complete: pure C# movement models, tunable weight penalties, and 42/42 EditMode tests. Production player controllers remain T04.
+T04 adds the player motor, look controller and GameControls router. The rebuilt sandbox has crouch and prone passages, stairs, low cover and a marked 100 m sprint lane. In the Editor, 44 EditMode tests passed and the sprint covered 100 m in 20 seconds on one stamina bar. H01/T02 still gate browser verification. Standalone Mac verification also remains pending.
 
 The nested project and editor version differ from the original plan; migration remains a human decision. Full production milestones, limb damage, enemies, inventory, audio and VHS filtering are still outstanding.
 

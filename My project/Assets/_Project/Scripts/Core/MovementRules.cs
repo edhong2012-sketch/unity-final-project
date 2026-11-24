@@ -43,9 +43,7 @@ namespace LowSignal.Core
             if (dt <= 0) return;
             if (sprint)
             {
-                float duration = balance.SprintDuration * StanceRules.WeightMultiplier(balance, carriedWeightKg);
-                Value = Math.Max(0, Value - dt / duration);
-                rest = 0;
+                ConsumeSprint(dt, carriedWeightKg);
             }
             else
             {
@@ -56,6 +54,17 @@ namespace LowSignal.Core
                     - Math.Max(0, before - balance.RegenDelay);
                 Value = Math.Min(1, Value + recoveryTime / balance.RegenDuration);
             }
+        }
+
+        public float ConsumeSprint(float requestedTime, float carriedWeightKg = 0)
+        {
+            if (requestedTime <= 0 || Value <= 0) return 0;
+            float duration = balance.SprintDuration * StanceRules.WeightMultiplier(balance, carriedWeightKg);
+            float available = Value * duration;
+            float spent = Math.Min(requestedTime, available);
+            Value = spent == available ? 0 : Value - spent / duration;
+            rest = 0;
+            return spent;
         }
 
         public bool Dive()

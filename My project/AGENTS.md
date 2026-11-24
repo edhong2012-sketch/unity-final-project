@@ -3,7 +3,7 @@
 Read and follow [the repository instructions](../AGENTS.md) and the docs under `../docs/` before changing this project. This file supplements those rules.
 
 - This directory is the Unity project root. Its current editor version is 6000.6.7f1; do not silently downgrade, move the project or upgrade packages to reconcile the original plan.
-- Open `Assets/_Project/Scenes/Sandbox_Combat.unity` for the FPS prototype. Press Play, focus Game view, then click to enter. Controls are in `../docs/HOW-TO-PLAY-PROTOTYPE.md`.
+- Open `Assets/_Project/Scenes/Sandbox_Combat.unity` for the FPS prototype. Press Play, focus the Game view and click **Enter Sandbox**. Controls are in `../docs/HOW-TO-PLAY-PROTOTYPE.md`.
 - Put our assets and code under `Assets/_Project/`; keep third-party imports under `Assets/ThirdParty/` and record them in `../docs/ASSET-LOG.md`.
 - Use Unity Pipeline/MCP through `~/.unity/bin/unity`, targeting this directory. Discover the installed command catalog. One agent drives the editor at a time; do not hand-edit scene or prefab YAML.
 - Change sandbox structure in `PrototypeBuilder.cs`, then run Tools ▸ Prototype ▸ Build FPS Sandbox and Validate FPS Sandbox. The builder replaces the current scene, so preserve unrelated scene work first.

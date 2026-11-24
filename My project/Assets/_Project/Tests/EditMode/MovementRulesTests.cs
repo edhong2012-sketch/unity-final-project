@@ -51,6 +51,18 @@ namespace LowSignal.Tests
         public void InvalidSprintRequestsAreRejected(Stance stance, float x, float y, bool ads, float stamina)
             => Assert.False(StanceRules.CanSprint(stance, x, y, ads, stamina));
 
+        [TestCase(0, .25f)]
+        [TestCase(40, .175f)]
+        public void SprintReturnsOnlyTheTimeRemainingInTheBar(float kg, float finalTime)
+        {
+            var stamina = new StaminaModel(balance);
+            float duration = balance.sprintDuration * StanceRules.WeightMultiplier(balance, kg);
+            stamina.ConsumeSprint(duration - finalTime, kg);
+            Assert.That(stamina.ConsumeSprint(1, kg), Is.EqualTo(finalTime).Within(.00001));
+            Assert.That(stamina.Value, Is.Zero);
+            Assert.That(stamina.ConsumeSprint(1, kg), Is.Zero);
+        }
+
         [Test] public void RegenCrossingDelayCountsOnlyTimeAfterDelay()
         {
             var stamina = new StaminaModel(balance);

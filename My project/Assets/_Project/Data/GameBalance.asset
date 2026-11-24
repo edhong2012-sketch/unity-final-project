@@ -40,6 +40,7 @@ MonoBehaviour:
   crouchHeight: 1.25
   proneHeight: 0.6
   radius: 0.25
+  controllerSkinWidth: 0.03
   gravity: 20
   lookSensitivity: 0.09
   pitchLimit: 85

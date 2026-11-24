@@ -7,7 +7,7 @@ public sealed class GameBalance : ScriptableObject, IMovementBalance {
  public float crouchTransition=.25f, proneTransition=.8f, standProneTransition=1;
  public float sprintDuration=20, regenDelay=1.5f, regenDuration=30, aimDuration=120, aimRamp=5, aimRecovery=2;
  public float diveDistance=2.5f, diveDuration=.6f, diveCost=.2f, leanAngle=15, leanOffset=.35f, proneLeanAngle=5;
- public float standHeight=1.8f, crouchHeight=1.25f, proneHeight=.6f, radius=.25f, gravity=20, lookSensitivity=.09f, pitchLimit=85, leanProbe=.12f, motionResponse=12;
+ public float standHeight=1.8f, crouchHeight=1.25f, proneHeight=.6f, radius=.25f, controllerSkinWidth=.03f, gravity=20, lookSensitivity=.09f, pitchLimit=85, leanProbe=.12f, motionResponse=12;
  public float worldFov=70, viewFov=55, adsFov=55, adsTime=.22f, bobAmount=.012f, bobFrequency=9, tiredSway=.008f;
  public float magHold=.5f, magTextDuration=1.5f, objectiveDuration=5, targetReset=4;
  public float unpenalizedWeightKg=20, maximumPenaltyWeightKg=40, maximumWeightPenalty=.3f;

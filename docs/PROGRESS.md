@@ -12,6 +12,13 @@ Newest entry first. One entry per agent session. Format:
 
 ---
 
+## 2026-11-23 — T04 Player controller — Codex
+- Changed: split player movement, look, and input routing into PlayerMotor, PlayerLook, and PlayerInputRouter. GameControls now drives movement and the existing weapon inputs. The rebuilt sandbox has marked sprint distances, low cover, two low-clearance corridors, stairs, and a pause-menu head-bob toggle. Sprinting uses only the time remaining in the stamina bar, including on the final frame. After exhaustion, release Shift or break forward movement to sprint again.
+- Verified by: pulled the current branch (already up to date), compiled with zero errors or warnings, ran both existing validators, and passed 44/44 EditMode tests. Scripted Play mode checks covered all stance speeds and transitions, headroom, stairs, wall-limited lean, firing lockout while going prone, a 2.50 m dive costing 20% stamina, and 100.00 m in 20 seconds using one full stamina bar. Simulated mouse and keyboard input covered the menu, existing weapon controls, Esc, time freeze/resume and cursor unlock. Inspected pause and active Game view captures, confirmed advancing frames, stopped Play mode and checked a clean final console.
+- Known issues: Web Build Support is missing for 6000.6.7f1, as confirmed by the Editor. Browser pointer lock and standalone Mac/Web builds are pending H01/T02. GitHub HTTPS push access is blocked because Git has no usable credential for this remote.
+- Questions for humans: confirm which Unity editor version should receive Web Build Support (existing 6000.6.7f1 or planned 6000.0.81f1).
+- Next step: finish H01 and T02 to verify pointer-lock loss in Chrome and Safari. T05 is the next controller-independent roadmap task, with platform verification gated by the build pipeline. Restore GitHub push access and publish the local commits.
+
 ## 2026-11-09 — D03 Session Git synchronization policy — Codex
 - Changed: recorded Edwin's standing authorization in both AGENTS.md files: pull at every session start, then commit and push at every session end, including documentation-only and incomplete work. Replaced the previous ask-before-push rule; retain task-only commits and preserve unrelated changes. Recorded D03 completion in ROADMAP.
 - Verified by: `git pull --ff-only` reported already up to date; reviewed the instruction changes and ran `git diff --check`. Documentation-only session; no Unity tests or builds required or run. Commit and push results are reported in the session reply.

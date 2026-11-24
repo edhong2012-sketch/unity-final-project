@@ -1,0 +1,74 @@
+using System.Globalization;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace LowSignal
+{
+    public sealed class PlayerInputRouter : MonoBehaviour
+    {
+        [SerializeField] InputActionAsset controls;
+
+        InputActionAsset instance;
+        InputActionMap player;
+        InputAction move, look, sprint, crouch, proneDive, leanLeft, leanRight, pause;
+        InputAction aim, fire, reload, magazineCheck, cycleFireMode, tacticalDevice;
+
+        public InputActionAsset Controls => controls;
+        public Vector2 Move => move.ReadValue<Vector2>();
+        public Vector2 Look => look.ReadValue<Vector2>();
+        public bool Sprint => sprint.IsPressed();
+        public bool Crouch => crouch.WasPressedThisFrame();
+        public bool ProneDive => proneDive.WasPressedThisFrame();
+        public float Lean => (leanRight.IsPressed() ? 1 : 0) - (leanLeft.IsPressed() ? 1 : 0);
+        public bool Pause => pause.WasPressedThisFrame();
+        public bool Aim => aim.IsPressed();
+        public bool Fire(bool automatic) => automatic ? fire.IsPressed() : fire.WasPressedThisFrame();
+        public bool Reload => reload.WasPerformedThisFrame();
+        public bool HandlingMagazine => reload.IsPressed() || magazineCheck.IsPressed();
+        public bool MagazineCheckStarted => magazineCheck.WasPerformedThisFrame();
+        public bool CheckingMagazine => magazineCheck.phase == InputActionPhase.Performed;
+        public bool CycleFireMode => cycleFireMode.WasPressedThisFrame();
+        public bool TacticalDevice => tacticalDevice.WasPressedThisFrame();
+
+        public void Configure(InputActionAsset asset) => controls = asset;
+
+        public void Initialize(float magHold)
+        {
+            instance = Instantiate(controls);
+            player = instance.FindActionMap("Player", true);
+            move = Find("Move");
+            look = Find("Look");
+            sprint = Find("Sprint");
+            crouch = Find("Crouch");
+            proneDive = Find("ProneDive");
+            leanLeft = Find("LeanLeft");
+            leanRight = Find("LeanRight");
+            pause = Find("Pause");
+            aim = Find("Aim");
+            fire = Find("Fire");
+            reload = Find("Reload");
+            magazineCheck = Find("MagazineCheck");
+            cycleFireMode = Find("CycleFireMode");
+            tacticalDevice = Find("TacticalDevice");
+
+            string duration = magHold.ToString(CultureInfo.InvariantCulture);
+            reload.ApplyBindingOverride(new InputBinding { overrideInteractions = $"tap(duration={duration})" });
+            magazineCheck.ApplyBindingOverride(new InputBinding { overrideInteractions = $"hold(duration={duration})" });
+        }
+
+        InputAction Find(string action) => player.FindAction(action, true);
+
+        public void SetGameplayEnabled(bool enabled)
+        {
+            if (enabled) player.Enable();
+            else player.Disable();
+        }
+
+        void OnDisable() => player?.Disable();
+
+        void OnDestroy()
+        {
+            if (instance) Destroy(instance);
+        }
+    }
+}

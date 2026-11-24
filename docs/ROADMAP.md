@@ -44,7 +44,7 @@ Status legend: `[ ]` todo · `[~]` in progress (add who and the date) · `[x]` d
   - `StaminaModel`, `AimEnduranceModel`, `StanceRules`, and the `GameBalance` ScriptableObject with every GDD §3 number.
   - EditMode tests per TECH §9.
   - **Done when:** the tests pass.
-- [ ] **T04 — Player controller** *(needs T03)*
+- [x] **T04 — Player controller** (Codex, 2026-11-23; Editor verified, browser verification pending H01/T02) *(needs T03)*
   - `PlayerMotor`, `PlayerLook`, `PlayerInputRouter`: walk, crouch, prone, sprint (forward only), dive, lean Q/E with the wall check, timed stance changes, head bob toggle. No jump.
   - A graybox test course in `Sandbox_Combat`: stairs, 100 m sprint lane, low cover, a corridor.
   - **Done when:** every row of GDD §3.1 behaves as written, the 100 m sprint lane takes about one full stamina bar, and Esc / losing pointer lock pauses.
