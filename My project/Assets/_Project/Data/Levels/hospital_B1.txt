@@ -1,0 +1,113 @@
+!room n | Observation | 51 61 | 0.14
+!room o | Lab Control | 69 61 | 0.21
+!room q | Decontamination | 81 61 | 0.24
+!room r | Operating Theatre | 54 70 | 0.14
+!room s | Cold Storage | 69 72 | 0.25
+!room t | Specimen Lab | 84 70 | 0.14
+!room u | Loading Dock | 93 72 | 0.18
+!point Lab 85 62
+!point Sample 69 73
+!point Extraction 94 74
+!patrol 57 65 69 65
+!patrol 85 68 85 75
+!prop console 50 60 180
+!prop console 57 60 180
+!prop console 65 60 180
+!prop console 74 60 180
+!prop trolley 80 61 0
+!prop bay 53 73 0
+!prop trolley 56 74 0
+!prop counter 48 73 90
+!prop cryo 64 72 0
+!prop cryo 74 72 0
+!prop counter 69 74 0
+!prop tank 82 71 0
+!prop tank 88 71 0
+!prop tank 82 74 0
+!prop tank 88 74 0
+!prop crates 91 71 0
+!prop crates 91 75 0
+!prop lamp 94 70 0
+!sign 85 60 0 | HALVORSEN BIOTECHNICA
+!sign 69 67 0 | COLD STORAGE
+!sign 55 67 0 | OPERATING THEATRE
+!sign 85 67 0 | SPECIMEN LAB
+!sign 94 76 0 | LOADING DOCK
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                              ######################################...##########
+                                              #nnnnnnnnnnnnnn#ooooooooooooooooo#qqq#...##########
+                                              #nnnnnnnnnnnnnn#ooooooooooooooooo#qqq#...##########
+                                              #nnnnnnnnnnnnnn#ooooooooooooooooo#qqq#...##########
+                                              #nnnnnn===nnnnn#ooooooo===ooooooo#===#...##########
+                                              #............................................uuuuu#
+                                              #............................................uuuuu#
+                                              #............................................uuuuu#
+                                              ########===###########===#############===####uuuuu#
+                                              #rrrrrrrrrrrrr#ssssssssssssssssss#tttttttttt#uuuuu#
+                                              #rrrrrrrrrrrrr#ssssssssssssssssss#tttttttttt#uuuuu#
+                                              #rrrrrrrrrrrrr#ssssssssssssssssss#tttttttttt#uuuuu#
+                                              #rrrrrrrrrrrrr#ssssssssssssssssss#tttttttttt#uuuuu#
+                                              #rrrrrrrrrrrrr#ssssssssssssssssss#tttttttttt=uuuuu#
+                                              #rrrrrrrrrrrrr#ssssssssssssssssss#tttttttttt=uuuuu#
+                                              #rrrrrrrrrrrrr#ssssssssssssssssss#tttttttttt=uuuXu#
+                                              #rrrrrrrrrrrrr#ssssssssssssssssss#tttttttttt#uuuuu#
+                                              #rrrrrrrrrrrrr#ssssssssssssssssss#tttttttttt#uuuuu#
+                                              ###################################################

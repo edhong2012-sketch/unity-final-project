@@ -14,6 +14,7 @@ namespace LowSignal
         public Light flashlight, muzzle;
         public TMP_Text rec, compass, objective, message, instructions, headBobLabel;
         public GameObject pausePanel;
+        [SerializeField] HospitalEncounter hospital;
 
         public Stance CurrentStance => motor.Stance;
         public StaminaModel Stamina => motor.Stamina;
@@ -64,6 +65,7 @@ namespace LowSignal
             message.enabled = !paused;
             if (paused)
             {
+                if (hospital) hospital.ShowMenu();
                 timeScaleBeforePause ??= Time.timeScale;
                 Time.timeScale = 0;
                 Aiming = false;
@@ -80,6 +82,13 @@ namespace LowSignal
         }
 
         public void Resume() => SetPaused(false);
+
+        public void AttachHospital(HospitalEncounter encounter) => hospital = encounter;
+
+        public void ReceiveHospitalHit(float damage)
+        {
+            if (hospital && !Paused) hospital.ReceiveHit(damage);
+        }
 
         public void ToggleHeadBob()
         {
@@ -128,7 +137,8 @@ namespace LowSignal
             UpdateWeapon(dt);
             rec.text = "<color=#d05d4d>●</color> REC  " + System.TimeSpan.FromSeconds(elapsed).ToString(@"hh\:mm\:ss");
             compass.text = $"{Mathf.Repeat(look.Yaw, 360):000}°   /   ST. ALDRIC";
-            objective.gameObject.SetActive(elapsed < balance.objectiveDuration);
+            if (hospital) hospital.Tick(dt, input.InteractPressed, input.InteractHeld);
+            else objective.gameObject.SetActive(elapsed < balance.objectiveDuration);
             message.text = elapsed < noticeUntil ? notice : "";
         }
 
@@ -167,6 +177,7 @@ namespace LowSignal
         public void Shoot()
         {
             if (Paused || motor.BlocksFiring || !Fire.Fire()) return;
+            if (hospital) hospital.HearShot(transform.position);
 
             float spread = Aiming ? weapon.adsSpread : weapon.hipSpread;
             Quaternion dispersion = Quaternion.Euler((rng.Value() * 2 - 1) * spread,
@@ -177,6 +188,11 @@ namespace LowSignal
             {
                 var target = hit.collider.GetComponentInParent<TrainingTarget>();
                 if (target) target.Hit(Fire.Damage(hit.distance));
+                else if (hospital)
+                {
+                    var guard = hit.collider.GetComponentInParent<HospitalGuard>();
+                    if (guard) guard.ReceiveHit(Fire.Damage(hit.distance));
+                }
             }
             kick += weapon.recoil;
             look.AddRecoilYaw((rng.Value() * 2 - 1) * weapon.recoilSide);

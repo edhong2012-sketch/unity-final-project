@@ -60,4 +60,10 @@ MonoBehaviour:
   unpenalizedWeightKg: 20
   maximumPenaltyWeightKg: 40
   maximumWeightPenalty: 0.3
+  hospitalCondition: 100
+  hospitalExtractionSeconds: 5
+  hospitalInteractRange: 2.2
+  hospitalExtractionRadius: 3
+  hospitalArrivalRadius: 4
+  hospitalDamageFlashSeconds: 0.35
   headBob: 1

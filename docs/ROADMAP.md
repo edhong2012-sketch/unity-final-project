@@ -23,6 +23,8 @@ Status legend: `[ ]` todo · `[~]` in progress (add who and the date) · `[x]` d
 
 - [x] **P01 — FPS feel prototype** (Codex, 2026-11-09): build a reproducible combat sandbox in the existing open project; tested movement rules, K7 firing/ADS/reload/mag check, reactive dummies, playmode screenshot and console verification. Does not complete the full T01/T04/T09 milestones.
 
+- [x] **P02 — Playable hospital encounter** (Codex, 2026-11-24): generated a two-floor, 19-room hospital with five patrol guards and a keycard-to-extraction mission. Verified the route, combat, outcomes and redeployment in the Editor. Web is gated by H01/T02.
+
 ## Week 1 — Foundation and feel (Nov 2–8)
 
 - [ ] **H01 — Install Web Build Support** for Unity `6000.0.81f1` in Unity Hub. *Blocks T02.*
@@ -55,7 +57,7 @@ Status legend: `[ ]` todo · `[~]` in progress (add who and the date) · `[x]` d
 - [ ] **T06 — Core damage model** *(needs T01)*
   - `BodyRegion`, `BodyGraph`, `BodyModel`, `WoundModel`, `BodyEffects`, `ArmorResolver`, `IRandom` (GDD §5).
   - **Done when:** every test listed in TECH §9 for these classes passes. This is pure C#, so it can run **in parallel** with T04/T05 if the other agent isn't touching the editor.
-- [ ] **T07 — Graybox hospital** *(needs T01)*
+- [~] **T07 — Graybox hospital** (Codex, 2026-11-24) *(needs T01)*
   - Write `hospital_L0.txt` and `hospital_B1.txt` from GDD §9.1 (parking lot → ground floor → admin wing → hidden stairs → basement lab → loading dock at the far end) using the TECH §6 format.
   - Write `LevelBuilder` (ProBuilder graybox, RoomZones, door prefabs, stairs connection) and bake the NavMesh.
   - **Done when:** `Tools ▸ Level ▸ Build Hospital` regenerates the level from the text files with no errors, you can walk start → extraction, and every room is reachable on the NavMesh.

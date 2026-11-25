@@ -11,7 +11,7 @@ namespace LowSignal
         InputActionAsset instance;
         InputActionMap player;
         InputAction move, look, sprint, crouch, proneDive, leanLeft, leanRight, pause;
-        InputAction aim, fire, reload, magazineCheck, cycleFireMode, tacticalDevice;
+        InputAction aim, fire, reload, magazineCheck, cycleFireMode, tacticalDevice, interact;
 
         public InputActionAsset Controls => controls;
         public Vector2 Move => move.ReadValue<Vector2>();
@@ -29,6 +29,9 @@ namespace LowSignal
         public bool CheckingMagazine => magazineCheck.phase == InputActionPhase.Performed;
         public bool CycleFireMode => cycleFireMode.WasPressedThisFrame();
         public bool TacticalDevice => tacticalDevice.WasPressedThisFrame();
+
+        public bool InteractPressed => interact.WasPressedThisFrame();
+        public bool InteractHeld => interact.IsPressed();
 
         public void Configure(InputActionAsset asset) => controls = asset;
 
@@ -50,6 +53,7 @@ namespace LowSignal
             magazineCheck = Find("MagazineCheck");
             cycleFireMode = Find("CycleFireMode");
             tacticalDevice = Find("TacticalDevice");
+            interact = Find("Interact");
 
             string duration = magHold.ToString(CultureInfo.InvariantCulture);
             reload.ApplyBindingOverride(new InputBinding { overrideInteractions = $"tap(duration={duration})" });

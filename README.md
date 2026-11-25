@@ -4,15 +4,15 @@ A slow, grounded, single-player tactical FPS. You and two AI teammates clear a d
 
 Edwin's Unity final project (Coding Minds). Planned engine: Unity 6 LTS 6000.0.81f1, URP. Required targets: Mac + Web.
 
-## Current prototype — November 9, 2026
+## Play the current prototype
 
-Open **`My project/`** with its existing **Unity 6000.6.7f1** editor, then open `Assets/_Project/Scenes/Sandbox_Combat.unity`. Press Play, focus the Game view and click **Enter Sandbox**. [Controls and rebuilding](docs/HOW-TO-PLAY-PROTOTYPE.md).
+Open **`My project/`** in Unity **6000.6.7f1**. Open `Assets/_Project/Scenes/Hospital.unity`, press **Play**, and click **Deploy**.
 
-Implemented: walk/crouch/prone, forward sprint, dive, lean, one Halden K7 with physical iron sights, recoil, automatic/semi fire, tactical/empty reloads, hold-R magazine checks, flashlight, reactive targets, cover, stance passages, stairs and a 100 m lane. The HUD includes REC, bearing and date; a VHS filter is still pending.
+**Clean Room** starts outside St. Aldric. Pick an entrance, find the director's keycard, get past security into the basement, recover the sample case, and hold **F** at the loading dock to extract. Five guards patrol the hospital and lab. The two floors include 19 named rooms with signage, props, and lighting.
 
-T04 adds the player motor, look controller and GameControls router. The rebuilt sandbox has crouch and prone passages, stairs, low cover and a marked 100 m sprint lane. In the Editor, 44 EditMode tests passed and the sprint covered 100 m in 20 seconds on one stamina bar. H01/T02 still gate browser verification. Standalone Mac verification also remains pending.
+`Sandbox_Combat.unity` is still available for practicing stances, movement, and the Halden K7. See the [controls and rebuilding guide](docs/HOW-TO-PLAY-PROTOTYPE.md).
 
-The nested project and editor version differ from the original plan; migration remains a human decision. Full production milestones, limb damage, enemies, inventory, audio and VHS filtering are still outstanding.
+The project uses 6000.6.7f1 while the planned Unity 6 LTS version awaits a migration decision. The current scenario uses prototype condition and pickups. Production limb damage, inventory, squad AI, creatures, audio, and the VHS filter are still roadmap work. Browser testing depends on Web Build Support and T02.
 
 ## Project docs
 

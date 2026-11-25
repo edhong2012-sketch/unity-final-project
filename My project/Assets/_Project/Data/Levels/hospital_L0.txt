@@ -1,0 +1,165 @@
+!room a | Emergency | 25 28 | 0.14
+!room b | Reception | 47 28 | 0.28
+!room c | Radiology | 64 29 | 0.13
+!room j | Service Entrance | 82 28 | 0.14
+!room e | Ward A | 19 47 | 0.10
+!room f | Pharmacy | 36 48 | 0.09
+!room g | Nurses Station | 54 47 | 0.24
+!room h | Security | 70 47 | 0.20
+!room k | Ward B | 19 58 | 0.10
+!room l | Records | 37 58 | 0.09
+!room m | Staff Room | 54 58 | 0.13
+!room i | Director | 73 58 | 0.18
+!point Entry 47 21
+!point Keycard 71 58
+!point LockedDoor 85 42
+!entrance 24 21
+!entrance 47 21
+!entrance 82 21
+!patrol 26 40 43 40
+!patrol 69 40 78 40
+!patrol 79 48 79 61
+!prop car 42 13 0
+!prop car 51 15 180
+!prop car 39 11 180
+!prop car 56 10 10
+!prop ambulance 19 15 0
+!prop lamp 37 16 0
+!prop lamp 56 16 0
+!prop lamp 28 17 0
+!prop lamp 82 17 0
+!prop barricade 41 17 0
+!prop barricade 54 19 20
+!prop counter 52 25 180
+!prop counter 52 27 180
+!prop bench 38 23 0
+!prop bench 39 32 0
+!prop column 43 28 0
+!prop column 51 33 0
+!prop gurney 22 30 25
+!prop gurney 27 32 0
+!prop trolley 20 25 0
+!prop trolley 21 33 0
+!prop bed 14 46 0
+!prop bed 24 47 180
+!prop bed 26 47 180
+!prop bed 14 58 180
+!prop bed 23 58 0
+!prop bed 26 58 0
+!prop trolley 20 51 0
+!prop trolley 22 61 20
+!prop bay 66 32 0
+!prop counter 58 28 90
+!prop bench 71 23 90
+!prop shelves 34 49 0
+!prop shelves 40 45 90
+!prop shelves 40 49 90
+!prop shelves 33 59 90
+!prop shelves 41 59 90
+!prop counter 52 45 180
+!prop counter 58 49 0
+!prop bench 59 58 0
+!prop counter 51 59 180
+!prop shelves 66 46 90
+!prop console 74 46 0
+!prop shelves 67 57 90
+!prop director 70 60 0
+!prop barricade 80 32 90
+!prop shelves 86 29 90
+!prop trolley 86 32 0
+!prop bench 22 39 0
+!prop bench 45 41 0
+!prop trolley 60 39 90
+!prop bench 64 41 0
+!sign 47 20 0 | ST. ALDRIC REGIONAL HOSPITAL
+!sign 24 20 0 | EMERGENCY
+!sign 82 20 0 | SERVICE ENTRY
+!sign 47 38 0 | WARDS   /   SECURITY   /   ADMIN >
+!sign 17 42 0 | WARD A
+!sign 36 42 0 | PHARMACY
+!sign 57 42 0 | NURSES STATION
+!sign 71 42 0 | SECURITY
+!sign 79 42 0 | ADMINISTRATION
+!sign 85 42 0 | RESTRICTED ACCESS
+!sign 77 57 -90 | DIRECTOR
+!sign 64 38 180 | RADIOLOGY
+!sign 24 38 180 | EMERGENCY
+!sign 47 38 180 | RECEPTION
+    FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+    F,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,F
+    F,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,F
+    F,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,F
+    F,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,F
+    F,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,F
+    F,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,F
+    F,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,F
+    F,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,F
+    F,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,F
+    F,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,F
+    F,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,F
+    F,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,F
+    F,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,F
+    F,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,P,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,F
+    F,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,F
+    F,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,F
+    F,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,F
+    F,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,F
+    F,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,F
+    FFFFFF#############===####################===################################===######FFFFFF
+          #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
+          #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
+          #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
+          #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
+          #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
+          #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
+          #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
+          #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
+          #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
+          #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
+          #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
+          #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
+          #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
+          #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
+          #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
+          #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
+          #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
+          #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
+          #..............................................................................#
+          #..............................................................................#
+          #..............................................................................#
+          ######===################===#################===############===#####===###ddd###
+          #eeeeeeeeeeeeeeeeeee#fffffffffffff#gggggggggggggggggg#hhhhhhhhhhhhh#...###...###
+          #eeeeeeeeeeeeeeeeeee#fffffffffffff#gggggggggggggggggg#hhhhhhhhhhhhh#...###...###
+          #eeeeeeeeeeeeeeeeeee#fffffffffffff#gggggggggggggggggg#hhhhhhhhhhhhh#...###...###
+          #eeeeeeeeeeeeeeeeeee#fffffffffffff#gggggggggggggggggg#hhhhhhhhhhhhh#...###...###
+          #eeeeeeeeeeeeeeeeeee#fffffffffffff#gggggggggggggggggg#hhhhhhhhhhhhh#...###SSS###
+          #eeeeeeeeeeeeeeeeeee#fffffffffffff#gggggggggggggggggg#hhhhhhhhhhhhh#...###SSS###
+          #eeeeeeeeeeeeeeeeeee#fffffffffffff#gggggggggggggggggg#hhhhhhhhhhhhh#...###SSS###
+          #eeeeeeeeeeeeeeeeeee#fffffffffffff#gggggggggggggggggg#hhhhhhhhhhhhh#...###SSS###
+          #eeeeeeeeeeeeeeeeeee#fffffffffffff#gggggggggggggggggg#hhhhhhhhhhhhh#...###SSS###
+          #eeeeeeeeeeeeeeeeeee#fffffffffffff#gggggggggggggggggg#hhhhhhhhhhhhh#...###SSS###
+          ######===################===#################===####################...###SSS###
+          #kkkkkkkkkkkkkkkkkkk#lllllllllllll#mmmmmmmmmmmmmmmmmmm#iiiiiiiiiiii#...###SSS###
+          #kkkkkkkkkkkkkkkkkkk#lllllllllllll#mmmmmmmmmmmmmmmmmmm#iiiiiiiiiiii#...###SSS###
+          #kkkkkkkkkkkkkkkkkkk#lllllllllllll#mmmmmmmmmmmmmmmmmmm#iiiiiiiiiiii=...###SSS###
+          #kkkkkkkkkkkkkkkkkkk#lllllllllllll#mmmmmmmmmmmmmmmmmmm#iiiiiiiiiiii=...###SSS###
+          #kkkkkkkkkkkkkkkkkkk#lllllllllllll#mmmmmmmmmmmmmmmmmmm#iiiiiiiiiiii=...###SSS###
+          #kkkkkkkkkkkkkkkkkkk#lllllllllllll#mmmmmmmmmmmmmmmmmmm#iiiiiiiiiiii#...###SSS###
+          #kkkkkkkkkkkkkkkkkkk#lllllllllllll#mmmmmmmmmmmmmmmmmmm#iiiiiiiiiiii#...#########
+          #kkkkkkkkkkkkkkkkkkk#lllllllllllll#mmmmmmmmmmmmmmmmmmm#iiiiiiiiiiii#...#########
+          #kkkkkkkkkkkkkkkkkkk#lllllllllllll#mmmmmmmmmmmmmmmmmmm#iiiiiiiiiiii#...#########
+          #kkkkkkkkkkkkkkkkkkk#lllllllllllll#mmmmmmmmmmmmmmmmmmm#iiiiiiiiiiii#...#########
+          ###W#W#####W#W#W#W######W###W########W#W#########W#######W#####W################
+
+
+
+
+
+
+
+
+
+
+
+
+

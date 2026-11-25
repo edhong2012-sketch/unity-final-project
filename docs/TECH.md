@@ -194,7 +194,9 @@ Format (1 character = 1 m cell):
 | `,` | Outdoor ground (parking lot) |
 | ` ` (space) | Nothing |
 
-The builder merges runs of wall cells into longer meshes, turns door cells into door prefabs facing the open side, creates `RoomZone` trigger volumes from each letter's bounds, sets their `ambient`, and logs warnings for unreachable rooms. Ceiling height is 3 m.
+The production builder should merge runs of wall cells into longer meshes, turn door cells into door prefabs facing the open side, create `RoomZone` trigger volumes from each letter's bounds, set their `ambient`, and report unreachable rooms. Ceiling height is 3 m.
+
+The P02 implementation uses `!room <letter> | <name> | <x> <z> | <ambient>` for named anchors and fixture intensity. `!point`, `!entrance`, `!patrol`, `!prop`, and `!sign` add placements above the ASCII grid. `F` marks a parking barrier. Grid indices start at zero and increase along Unity's positive X and Z axes. The ground-floor grid defines the stair run, and the basement grid defines its landing.
 
 ## 7. Editor tooling (agents should build and run these)
 
@@ -276,7 +278,7 @@ The sandbox reads gameplay actions from `Input/GameControls.inputactions` throug
 
 `Rendering/{Web_Low,Web_Medium,Mac_High}` each have a pipeline and renderer, without renderer features. Web presets use 4 additional lights per object and a 1024 shadow atlas; Mac uses 8 and 2048. Only additional-light shadows are enabled for the player flashlight. MSAA is 1×/2×/4×; HDR is enabled for Mac only. Web defaults to Low; Standalone defaults to High. These settings have editor rendering verification, not browser performance verification.
 
-Boot, MainMenu, Hospital and Sandbox_AI remain empty scene placeholders. The bootstrap deliberately preserves the build scene list until T02 implements scene flow and builds. Installed direct foundation packages: Input System 1.20.1, AI Navigation 2.0.16, ProBuilder 6.1.4, Test Framework 1.4.6, Newtonsoft JSON 3.2.1, Pipeline 0.9.1-exp.1 and URP 17.6.0. Editor/package upgrades were not performed.
+At T01, Boot, MainMenu, Hospital and Sandbox_AI were empty placeholders. P02 fills Hospital and puts it first in the build scene list. Boot, MainMenu and Sandbox_AI remain placeholders. Installed direct foundation packages: Input System 1.20.1, AI Navigation 2.0.16, ProBuilder 6.1.4, Test Framework 1.4.6, Newtonsoft JSON 3.2.1, Pipeline 0.9.1-exp.1 and URP 17.6.0. Editor/package upgrades were not performed.
 
 
 ## 13. T03 movement rules (2026-11-09)
@@ -296,3 +298,12 @@ T03 verification: 42/42 EditMode tests (the original 11 plus 31 movement cases),
 `PlayerLook` handles yaw, pitch, collision-limited camera lean and head bob. `PlayerInputRouter` uses a private instance of GameControls and reads the configured reload and mag-check actions with the duration from GameBalance. The pause menu freezes scaled time, releases cursor lock and disables gameplay actions. The head-bob toggle applies to the current run. The Web player opts out of sticky cursor lock so a browser unlock can pause the game.
 
 Editor verification covered stance speeds, heights and transition timing, dive distance and stamina cost, stairs, low clearance, lean, the 100 m sprint, and simulated mouse/keyboard input through the menu and gameplay. Browser pointer-lock behavior and standalone builds remain pending H01/T02.
+
+
+## 15. P02 Clean Room prototype (2026-11-24)
+
+`Hospital.unity` starts the prototype encounter. `LevelBuilder` saves generated content in `Hospital/Generated` and preserves `Hospital/Authored`. `HospitalGeometry` reads the two one-metre ASCII grids plus metadata headers for room names and anchors, points, patrol pairs, signs, and props. It combines the visuals by 12 m sector and material, and bakes a `NavMeshSurface` from the separate collision volumes. The maintenance stairs use a continuous slope collider. The locked shutter carves the navigation mesh in Play Mode so guards stay on their side until the shutter opens. Each guard enables its NavMeshAgent in Start after the surface registers its baked data. The validator checks the open route to 19 room anchors and extraction and checks all five patrol paths.
+
+Both playable scenes reuse the same FPS controller, K7 and GameControls. `HospitalEncounter` adapts interaction, mission objects, guard damage and UI to pure-C# `HospitalRun` rules. The mission has success, extraction without the case, and KIA outcomes with scene reload for redeployment. The light and damage cues use the existing HUD and original geometry. `HospitalGuard` adapts the pure `HospitalGuardRules` state machine to NavMesh steering, line of sight, movement and wound-free prototype damage. `HalvorsenGuard.asset` and `GameBalance.asset` expose the encounter tuning.
+
+This layout is approximately 92 m × 78 m with 19 named navigation anchors. Production T07 room trigger zones and door prefabs, baked lighting, T14 shared perception, T15 cover tactics and loot, and T19 inventory-backed mission state are pending. The standalone Mac build passed a headless startup check. Web performance and the browser build are pending H01/T02.

@@ -1,4 +1,20 @@
-# FPS prototype
+# Play LOW SIGNAL in Unity
+
+## Clean Room
+
+Open `My project` in Unity, then open `Assets/_Project/Scenes/Hospital.unity`. Press **Play** and click **Deploy** in the Game view. Use **Esc** to pause and release the mouse.
+
+1. Cross the parking lot to the reception entrance, the emergency entrance, or the service entrance.
+2. Follow the signs to **Administration**. Press **F** next to the keycard in the director's office.
+3. Go to **Restricted Access** and press **F** at the shutter. Take the maintenance stairs to the lab.
+4. Press **F** by the sample case in **Cold Storage**, then follow the corridor through the specimen lab to the loading dock.
+5. Hold **F** for five seconds at the dock. Releasing **F**, leaving the dock, or taking damage resets the hold. Press **Redeploy** on the result screen to start a fresh run.
+
+Guards investigate nearby footsteps and gunfire. A lit flashlight helps you see around corners and makes you easier to spot. Guards visibly raise their weapons before firing. The mission uses the same reload and magazine-check controls as the firing range.
+
+To regenerate the hospital, save current scene edits and use **Tools > Level > Build Hospital**, then **Validate Hospital**. The builder uses the two ASCII plans in `Assets/_Project/Data/Levels/`.
+
+## Firing range
 
 Open `My project` in Unity and open `Assets/_Project/Scenes/Sandbox_Combat.unity`. Press Play, focus the Game view and click **Enter Sandbox**. Esc pauses and releases the mouse. Click **Enter Sandbox** again to resume.
 
@@ -9,6 +25,6 @@ Open `My project` in Unity and open `Assets/_Project/Scenes/Sandbox_Combat.unity
 - Tap R: reload; hold R: vague magazine check.
 - T: flashlight.
 
-Shoot the silhouettes; they react and reset after four seconds. Test low cover, the crouch passage on the left, the prone passage on the right, and the stairs farther down on the left. For the sprint test, head out the open entrance behind the spawn and around the outside wall to the marked lane. Start on the 0 m line with full stamina and hold Shift + W toward the 100 m line. Allow about 32 seconds at rest to refill an empty bar. All reloads draw from unlimited training supplies. No enemies, limb damage, audio or VHS shader yet. Use **Head Bob** on the pause screen to toggle it for the current run. GameBalance sets the default.
+Shoot the silhouettes; they react and reset after four seconds. Test low cover, the crouch passage on the left, the prone passage on the right, and the stairs farther down on the left. For the sprint test, head out the open entrance behind the spawn and around the outside wall to the marked lane. Start on the 0 m line with full stamina and hold Shift + W toward the 100 m line. Allow about 32 seconds at rest to refill an empty bar. All reloads draw from unlimited training supplies. The firing range uses training targets. Use **Head Bob** on the pause screen to toggle it for the current run. GameBalance sets the default.
 
 Rebuild with Tools > Prototype > Build FPS Sandbox, then Validate FPS Sandbox.

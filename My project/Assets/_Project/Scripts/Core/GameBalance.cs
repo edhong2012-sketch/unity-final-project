@@ -11,6 +11,8 @@ public sealed class GameBalance : ScriptableObject, IMovementBalance {
  public float worldFov=70, viewFov=55, adsFov=55, adsTime=.22f, bobAmount=.012f, bobFrequency=9, tiredSway=.008f;
  public float magHold=.5f, magTextDuration=1.5f, objectiveDuration=5, targetReset=4;
  public float unpenalizedWeightKg=20, maximumPenaltyWeightKg=40, maximumWeightPenalty=.3f;
+ public float hospitalCondition=100, hospitalExtractionSeconds=5, hospitalInteractRange=2.2f,
+     hospitalExtractionRadius=3, hospitalArrivalRadius=4, hospitalDamageFlashSeconds=.35f;
  public bool headBob=true;
  float IMovementBalance.Walk => walk;
  float IMovementBalance.AdsWalk => adsWalk;
