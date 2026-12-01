@@ -43,6 +43,7 @@ namespace LowSignal.Editor
 
         static void Build(BuildTarget target, string path)
         {
+            CreditsBuilder.Build();
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {
                 scenes = Scenes,

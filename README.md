@@ -29,6 +29,7 @@ The project uses 6000.6.7f1 while the planned Unity 6 LTS version awaits a migra
 | [docs/PROGRESS.md](docs/PROGRESS.md) | Session-by-session log |
 | [AGENTS.md](AGENTS.md) | Repository rules and current implementation status |
 | [My project/AGENTS.md](My%20project/AGENTS.md) | Instructions at the Unity project root |
+| [How to play](docs/HOW-TO-PLAY.md) | Modes, controls, squad orders and survival tips for players |
 | [Prototype controls](docs/HOW-TO-PLAY-PROTOTYPE.md) | Play and regenerate the FPS sandbox |
 | `Edwin Unity Final Project.pdf` | The original pitch and mood images |
 

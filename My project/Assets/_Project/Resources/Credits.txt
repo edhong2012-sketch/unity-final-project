@@ -1,0 +1,11 @@
+LOW SIGNAL
+
+Design, direction and playtesting   Edwin
+Tutor   Julian (Coding Minds)
+Code, placeholder art and sound   AI coding agents (Claude Code, Codex)
+Engine   Unity 6, Universal Render Pipeline
+
+Third-party assets
+TMP essentials, shaders, Liberation Sans font and licence  /  Unity Technologies; Liberation font authors  /  Bundled TMP licence / Liberation Sans SIL OFL (included)
+Generated SDF atlas from installed Roboto Mono  /  Google / Roboto Mono authors  /  Apache 2.0, bundled with installed package
+Existing Universal 3D template assets, sample scene, readme scripts/style/icon and default input actions  /  Unity Technologies  /  Unity template/package terms; bundled resources

@@ -169,7 +169,7 @@ Status legend: `[ ]` todo · `[~]` in progress (add who and the date) · `[x]` d
 - [x] **T27 — Bug bash + tests:** PlayMode smoke tests (TECH §9) green, `Validate ▸ All` clean, no console errors during a full run. (Claude Code, 2026-12-01) 3 PlayMode smoke tests (menu with audio bank and items; hospital NavMesh, all 23 rooms and extraction reachable; raid advances, 5 guards and 3 creatures can be downed, 2 teammates) and 95 EditMode tests pass. Validate All, Foundation, Hospital and FPS Sandbox pass. A full mission (deploy, sample, extract, +10,000 cr, menu banner) ran with an empty console. Fixed: audio and radio statics kept destroyed objects between editor Play sessions, which broke every menu click. The sandbox forearm test in TECH §9 is not written because the sandbox targets have no limb model.
 - [ ] **H08 — Final title** chosen by Edwin. Then rename `GameInfo.Title`, the product name, the itch page and the title screen.
 - [ ] **H09 — itch.io account + page** (Julian or Edwin). Install `butler` and log in.
-- [ ] **T28 — Ship**
+- [~] **T28 — Ship** (Claude Code, 2026-12-01: credits screen generated from ASSET-LOG.md by Tools ▸ Build ▸ Update Credits, which every build runs; `docs/HOW-TO-PLAY.md`; Mac app rebuilt and started headless without exceptions. Waiting on H08 for the final title and H09 for the itch.io account and `butler`.)
   - Final Mac `.app` (unsigned: the first launch needs right-click → Open) and the Web build pushed to itch with `butler`.
   - A credits screen built from ASSET-LOG.md. A short `docs/HOW-TO-PLAY.md`.
 - [ ] **H10 — Final playtest + submit.**

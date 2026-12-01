@@ -91,13 +91,17 @@ namespace LowSignal
         public void ShowTitle()
         {
             Screen("Title");
-            ui.Text(content, "LOW", new Rect(44, 112, 700, 130), 98, style: FontStyles.Bold).overflowMode = TextOverflowModes.Overflow;
-            ui.Text(content, "SIGNAL", new Rect(44, 214, 700, 130), 98, style: FontStyles.Bold).overflowMode = TextOverflowModes.Overflow;
+            // The logotype stacks the words of the title (H08 renames GameInfo.Title).
+            var words = GameInfo.Title.Split(' ');
+            for (int i = 0; i < Mathf.Min(words.Length, 2); i++)
+                ui.Text(content, i == 1 ? string.Join(" ", words.Skip(1)) : words[0], new Rect(44, 112 + i * 102, 700, 130), 98,
+                    style: FontStyles.Bold).overflowMode = TextOverflowModes.Overflow;
             ui.Button(content, "Storage", new Rect(50, 372, 292, 50), () => { page = 0; ShowStorage(); });
             ui.Button(content, "Gear Shop", new Rect(50, 430, 292, 50), () => { page = 0; ShowShop(); });
             ui.Button(content, "Customization", new Rect(50, 488, 292, 50), () => { benchWeapon = null; ShowBench(); });
             ui.Button(content, "Apartment  /  Locked", new Rect(50, 546, 292, 50), null, titleSize: 19);
             ui.Button(content, "Settings", new Rect(50, 620, 200, 44), ShowSettings, titleSize: 19);
+            ui.Button(content, "Credits", new Rect(262, 620, 160, 44), ShowCredits, titleSize: 19);
             ui.Button(content, "Operations  >", new Rect(902, 620, 328, 64), ShowModes, true);
             if (!string.IsNullOrEmpty(RaidSession.LastResult))
             {
@@ -388,6 +392,18 @@ namespace LowSignal
             else if (profile.loadout.sidearm == oldKey) profile.loadout.sidearm = newKey;
             else if (profile.stash.Remove(oldKey)) profile.stash.Add(newKey);
             benchWeapon = newKey;
+        }
+
+        // ---------------------------------------------------------------- credits
+
+        public void ShowCredits()
+        {
+            Screen("Credits", ShowTitle);
+            var credits = Resources.Load<TextAsset>("Credits");
+            var label = ui.Text(content, credits ? credits.text : GameInfo.Title, new Rect(50, 180, 1180, 440), 17, DeskUi.Muted,
+                alignment: TextAlignmentOptions.TopLeft);
+            label.textWrappingMode = TextWrappingModes.Normal;
+            label.overflowMode = TextOverflowModes.Truncate;
         }
 
         // ---------------------------------------------------------------- settings
