@@ -92,6 +92,14 @@ namespace LowSignal
 
         public override void HearNoise(Vector3 source, float radius) => Hear(source, radius);
 
+        // Survival copies: patrol from the spawn point toward where the player was.
+        public void PrepareSpawn(Vector3 start, Vector3 toward)
+        {
+            patrolStart = start;
+            patrolEnd = toward;
+            wave++;
+        }
+
         // Flashbang: the guard loses its target and stands still for a few seconds (GDD 7).
         public override void Stun(float seconds)
         {

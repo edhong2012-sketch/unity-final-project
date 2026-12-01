@@ -123,11 +123,11 @@ Status legend: `[ ]` todo · `[~]` in progress (add who and the date) · `[x]` d
   - **Crawler:** on all fours with a prone-like hitbox pose, comes out from under beds and through vents, grabs legs (lower-leg damage, 50% fracture chance, forced crouch).
   - Mutagenic Tissue loot.
   - **Done when:** both work against the player and the teammates in `Sandbox_AI`.
-- [ ] **T19 — Mission "Clean Room" + extraction** *(needs T07, T12)*
+- [x] **T19 — Mission "Clean Room" + extraction** (P02/P03 + Claude Code, 2026-12-01; basic level) *(needs T07, T12)*. Objectives, keycard shutter, sample case as a carried 3 kg item (dropping it reverts the objective), hold-F extraction interrupted by damage, Extracted / Failed-no-case / KIA settlement and result banner. Objectives live in `HospitalRun`, not a `MissionDef` asset.
   - `MissionDef` + `MissionRunner`: objectives from GDD §9.2, a keycard-locked door (`d` cells), the sample case as a 3 kg backpack item, `ExtractionZone` (hold F 5 s, interrupted by damage), the objective line and compass HUD.
   - `RaidRunner` → `RaidResult` (Extracted / Failed-no-case / KIA). A temporary results panel is fine until T22.
   - **Done when:** the mission can be finished start → extraction.
-- [ ] **T20 — Populate the hospital** *(needs T15, T18, T19)*
+- [x] **T20 — Populate the hospital** (Claude Code, 2026-12-01; basic level) *(needs T15, T18, T19)*. Guards, officers and a technician on patrols, creatures in the lab, loot containers rolled per room type in every room, per-room ambient from the plans, flickering tubes in five dark rooms. No cover points or baked lighting yet; the 10-20 minute run length needs a human playtest.
   - Enemy placements and patrol routes (humans upstairs, creatures plus some humans in the lab), cover points, loot containers by room type (pharmacy → meds, security office → ammo/armor, lab → rare), per-room ambient darkness values, a first baked lighting pass, flicker lights (at most 2 per room).
   - **Done when:** a full mission run takes 10–20 minutes and is hard but fair.
 - [ ] **H05 — Mixamo/Adobe login** so A03 can rig and animate characters (Julian). Download the animation list in ASSET-PIPELINE.md §5.
@@ -150,7 +150,7 @@ Status legend: `[ ]` todo · `[~]` in progress (add who and the date) · `[x]` d
   - **Game Start** → Mode Select → Mission Select / Survival → Deploy Confirm ("everything you carry is at risk").
   - Results screen and Settings (GDD §13).
   - **Done when:** the full loop menu → deploy → extract → results → sell works.
-- [ ] **T23 — Survival mode** *(needs T20, T21)*
+- [x] **T23 — Survival mode** (Claude Code, 2026-12-01; basic level) *(needs T20, T21)*. `SurvivalRules` (+tests) and `SurvivalDirector`: growing human waves with more officers, Stalkers from wave 3, Crawlers from wave 4, spawns in rooms 30 m+ away and out of sight, 8 active max, 20 s breaks, extraction at 5:00, cumulative wave credits and milestone drops every 5 waves. Verified waves 1-5 and a 4-wave extraction (+10,000 cr).
   - `SurvivalConfig` + `SurvivalDirector`: waves (humans; Stalkers wave 3+; Crawlers wave 4+), spawns out of sight in rooms more than 30 m away, a 20 s break between waves, at most 8 active AI, **the loading-dock exfil opens at 5:00**, rewards of ₡1,000 × wave plus milestone furniture and rare drops at 5/10/15 (+ tests for `RewardCalculator`).
   - Furniture item defs (about 8) go to Storage.
   - **Done when:** Survival can be played, extracted from and rewarded.

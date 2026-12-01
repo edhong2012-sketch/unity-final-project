@@ -100,6 +100,8 @@ namespace LowSignal
             sources.Add(new Source(label, container.transform, null, Roll(table)));
         }
 
+        public void AddBody(RaidEnemy enemy) => sources.Add(new Source("Search body", enemy.transform, enemy, BodyLoot(enemy)));
+
         public void RestockGuards()
         {
             foreach (var source in sources)

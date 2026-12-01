@@ -23,6 +23,7 @@ namespace LowSignal
         float flashTime, survivalElapsed, waveBreak;
         int waves;
         RaidSupplies supplies;
+        SurvivalDirector director;
 
         public bool HasDeployed => deployed;
         internal HospitalGuard[] Guards => guards;
@@ -251,25 +252,9 @@ namespace LowSignal
         {
             var balance = player.balance;
             survivalElapsed += dt;
-            if (System.Array.TrueForAll(guards, guard => guard.IsDown))
-            {
-                if (waveBreak <= 0)
-                {
-                    waveBreak = balance.survivalBreakSeconds;
-                    waves++;
-                }
-                waveBreak -= dt;
-                if (waveBreak <= 0)
-                {
-                    if (System.Array.TrueForAll(guards, guard => !Near(guard.transform, balance.survivalSpawnClearance)))
-                    {
-                        foreach (var guard in guards) guard.ResetForWave();
-                        supplies.RestockGuards();
-                        waveBreak = 0;
-                    }
-                    else waveBreak = float.Epsilon;
-                }
-            }
+            director ??= new SurvivalDirector(player, supplies, new SeededRandom(System.Environment.TickCount));
+            director.Tick(dt);
+            waves = director.WavesCleared;
             bool open = survivalElapsed >= balance.survivalExtractionTime;
             bool atDock = open && Near(extraction, balance.hospitalExtractionRadius);
             run.TickExtraction(dt, held && atDock, true);
@@ -278,8 +263,9 @@ namespace LowSignal
                 Finish();
                 return;
             }
-            var text = $"Survival  /  Wave {waves + 1}";
-            if (waveBreak > 0) text += waveBreak > 1 ? $" — Next wave in {Mathf.CeilToInt(waveBreak)} s" : " — Clear the area for the next wave";
+            var text = director.BreakLeft > 0
+                ? $"Survival  /  Wave {director.Wave + 1} in {Mathf.CeilToInt(director.BreakLeft)} s"
+                : $"Survival  /  Wave {director.Wave}  /  {director.Remaining} hostiles";
             if (atDock) text += run.HoldTimeLeft > 0 ? $"\nKeep holding F  {Mathf.CeilToInt(run.HoldTimeLeft)} s" : "\nHold F to extract";
             else text += open ? "\nLoading dock extraction open" : $"\nExtraction opens in {Mathf.CeilToInt(balance.survivalExtractionTime - survivalElapsed)} s";
             ShowObjective(dt, text, held && !atDock);

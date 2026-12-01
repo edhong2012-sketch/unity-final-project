@@ -117,11 +117,13 @@ namespace LowSignal.Editor
             Box("Fluorescent diffuser", p + Vector3.up * 2.899f, new Vector3(1.37f, .043f, .28f),
                 lab ? labGlow : hospitalGlow);
             Box("Ceiling seam", p + Vector3.up * 2.987f, new Vector3(2.85f, .026f, .035f), frame);
-            Lamp(lab ? "Lab luminaire" : "Fluorescent fill", p + Vector3.up * 2.68f,
+            var lamp = Lamp(lab ? "Lab luminaire" : "Fluorescent fill", p + Vector3.up * 2.68f,
                 lab ? LabLight : HospitalLight, .6f + strength * 8, 4.4f + strength * 9);
+            // Dim rooms get a failing tube; one fixture per room keeps it to at most two flickers.
+            if (strength < .12f) lamp.gameObject.AddComponent<FlickerLight>();
         }
 
-        void Lamp(string name, Vector3 p, Color color, float intensity, float range)
+        Light Lamp(string name, Vector3 p, Color color, float intensity, float range)
         {
             var node = Node(name, root);
             node.localPosition = p;
@@ -131,6 +133,7 @@ namespace LowSignal.Editor
             light.intensity = intensity;
             light.range = range;
             light.shadows = LightShadows.None;
+            return light;
         }
 
         void Dress(string kind, Vector3 p, float yaw)
