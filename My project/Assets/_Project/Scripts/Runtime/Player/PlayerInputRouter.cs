@@ -12,6 +12,7 @@ namespace LowSignal
         InputActionMap player;
         InputAction move, look, sprint, crouch, proneDive, leanLeft, leanRight, pause;
         InputAction aim, fire, reload, magazineCheck, cycleFireMode, tacticalDevice, interact;
+        InputAction inventory, quickHeal, grenade;
 
         public InputActionAsset Controls => controls;
         public Vector2 Move => move.ReadValue<Vector2>();
@@ -30,6 +31,9 @@ namespace LowSignal
         public bool CycleFireMode => cycleFireMode.WasPressedThisFrame();
         public bool TacticalDevice => tacticalDevice.WasPressedThisFrame();
 
+        public bool Inventory => inventory.WasPressedThisFrame();
+        public bool QuickHeal => quickHeal.WasPressedThisFrame();
+        public bool Grenade => grenade.WasPressedThisFrame();
         public bool InteractPressed => interact.WasPressedThisFrame();
         public bool InteractHeld => interact.IsPressed();
 
@@ -54,6 +58,9 @@ namespace LowSignal
             cycleFireMode = Find("CycleFireMode");
             tacticalDevice = Find("TacticalDevice");
             interact = Find("Interact");
+            inventory = Find("Inventory");
+            quickHeal = Find("QuickHeal");
+            grenade = Find("Grenade");
 
             string duration = magHold.ToString(CultureInfo.InvariantCulture);
             reload.ApplyBindingOverride(new InputBinding { overrideInteractions = $"tap(duration={duration})" });

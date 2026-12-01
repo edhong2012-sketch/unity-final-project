@@ -66,4 +66,56 @@ MonoBehaviour:
   hospitalExtractionRadius: 3
   hospitalArrivalRadius: 4
   hospitalDamageFlashSeconds: 0.35
+  bodyRegionHp:
+  - 30
+  - 10
+  - 10
+  - 25
+  - 80
+  - 60
+  - 60
+  - 45
+  - 45
+  - 35
+  - 35
+  - 55
+  - 55
+  - 45
+  - 45
+  painSeconds: 20
+  shockSeconds: 30
+  lungAfterExposure: 10
+  lungDamagePerSecond: 1
+  lungHpFloor: 5
+  woundHpPerSecond: 0.5
+  bodyDamageSpread: 0.25
+  destroyedOverflow: 0.5
+  fractureDamage: 30
+  injuredLegSpeed: 0.6
+  fracturedArmSway: 1.5
+  destroyedArmSway: 2
+  bandageSeconds: 3
+  medkitSeconds: 2
+  surgicalSeconds: 8
+  medkitHeal: 20
+  surgicalMaxHp: 0.7
+  surgicalRestore: 0.33333334
+  injurySaturation: -85
+  shockBlur: 1.2
+  lootSearchSeconds: 0.45
+  grenadeFuse: 3.5
+  grenadeRadius: 6
+  grenadeThrowSpeed: 9
+  grenadeDamage: 16
+  survivalExtractionTime: 300
+  survivalBreakSeconds: 20
+  survivalSpawnClearance: 12
+  gasRadius: 2.5
+  gasHeight: 1.8
+  raidSlots: 12
+  startingCredits: 12000
+  survivalWaveCredits: 1000
+  missionFirstCredits: 10000
+  missionReplayCredits: 4000
+  itemPrices: 64000000c2010000b0040000c80000008a02000070170000f4010000i
   headBob: 1

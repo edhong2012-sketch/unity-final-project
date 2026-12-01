@@ -2,16 +2,17 @@
 
 You are building **LOW SIGNAL** (working title), a single-player tactical FPS in **Unity 6 LTS (6000.0.81f1), URP**, for **Mac and Web**. This is Edwin's 5-week final project (Coding Minds). Agents write the code and make the assets. Julian (tutor) and Edwin (student) direct, make taste calls and playtest.
 
-## Current checkout (updated 2026-11-24)
+## Current checkout (updated 2026-11-30)
 
 - The repository root holds these instructions and `docs/`. The actual Unity project is **`My project/`**; its `ProjectSettings/ProjectVersion.txt` specifies **6000.6.7f1**. The planned engine remains 6000.0.81f1 (DECISIONS D4). This difference has not been approved as a permanent migration. Work with the existing project; do not move it or change editor/package versions without human direction.
 - Asset paths in these rules are relative to the Unity project, so our files currently go in `My project/Assets/_Project/`.
+- **P03 adds the Operations title, loadout, survival and injury systems.** Start in `Assets/_Project/Scenes/MainMenu.unity` or rebuild it through **Tools ▸ Operations ▸ Build Title**. See `docs/OPERATIONS-UPDATE.md` for the feature checklist.
 - **P02 adds a playable Clean Room prototype:** open `Assets/_Project/Scenes/Hospital.unity`, then Play and Deploy. The 23-room hospital and five guards are rebuilt with **Tools ▸ Level ▸ Build Hospital** and checked with **Validate Hospital**. The three ASCII plans under `Data/Levels` drive the generated map. Level 2 is an optional patient wing reached by stairs from Emergency. Production T07/T14/T15/T19 work remains pending.
 - **P01 is implemented:** `Assets/_Project/Scenes/Sandbox_Combat.unity`, one Halden K7, stance movement, sprint/dive/lean, ADS, reload/mag check, flashlight, reactive training targets, and minimal HUD/start/pause UI. See `docs/HOW-TO-PLAY-PROTOTYPE.md`.
 - Movement rules are in `Scripts/Core/MovementRules.cs`; firearm rules and randomness remain in `Scripts/Core/FpsRules.cs`; tuning is in `Data/GameBalance.asset` and `Data/HaldenK7.asset`. T04 routes GameControls through `PlayerInputRouter` and runs `PlayerMotor` and `PlayerLook` under `FpsPrototype`. The prototype still owns firing, viewmodel and HUD integration.
 - Rebuild through **Tools ▸ Prototype ▸ Build FPS Sandbox** and check **Validate FPS Sandbox**. Rebuilding replaces the current scene; save unrelated scene work first. Keep durable sandbox changes in the builder and tuning assets.
 - Last verified for T04: **44 EditMode tests passed**, clean compile and final console, both existing validators, advancing Play-mode frames, movement course and simulated-input checks. Rerun relevant checks after changes. Human playtesting remains outstanding.
-- P02 built a standalone macOS app and verified scene startup headlessly. Full standalone playtesting and Web remain pending. Web Build Support is missing for the active editor. Full item validation, limb damage, production AI, audio and VHS effects remain unimplemented; the REC overlay alone is not the VHS effect. See ROADMAP for production milestone status.
+- P02 built a standalone macOS app and verified scene startup headlessly. Full standalone playtesting and Web remain pending. Web Build Support is missing for the active editor. Full item validation, armor, production AI, audio and VHS effects remain outstanding; the REC overlay alone is not the VHS effect. See ROADMAP for production milestone status.
 - T01 foundation is implemented in the existing project: Tools ▸ Project ▸ Bootstrap Foundation / Validate Foundation, scene placeholders, GameControls bindings and Web_Low/Web_Medium/Mac_High quality presets. The sandbox uses these bindings through the T04 router.
 - Git LFS 3.8.1 is bundled at `/Applications/GitHub Desktop.app/Contents/Resources/app/git/libexec/git-core/git-lfs`; prepend that directory to PATH for Git commands. Preserve LFS tracking. Never include the unrelated modified design PDF in a task commit.
 

@@ -18,8 +18,22 @@ namespace LowSignal
         [SerializeField, TextArea] string deploymentInstructions;
 
         HospitalRun run;
-        bool deployed;
-        float flashTime;
+        bool deployed, launchedFromMenu, survival, savedResult;
+        float flashTime, survivalElapsed, waveBreak;
+        int waves;
+        RaidSupplies supplies;
+
+        public bool HasDeployed => deployed;
+        internal HospitalGuard[] Guards => guards;
+        public bool InGas
+        {
+            get
+            {
+                Vector3 offset = player.transform.position - sample.position;
+                return Mathf.Abs(offset.y) < player.balance.gasHeight &&
+                    new Vector2(offset.x, offset.z).sqrMagnitude < player.balance.gasRadius * player.balance.gasRadius;
+            }
+        }
 
         public HospitalRun Run => run;
 
@@ -50,11 +64,47 @@ namespace LowSignal
             gate.GetComponent<NavMeshObstacle>().enabled = true;
         }
 
+        void Start()
+        {
+            launchedFromMenu = OperationsMenu.ConsumeDeployment();
+            survival = launchedFromMenu && OperationsMenu.Mode == OperationMode.Survival;
+            supplies = new RaidSupplies(transform, guards);
+            var gasMarker = new GameObject("Contaminated air");
+            gasMarker.transform.SetParent(sample.parent, true);
+            gasMarker.transform.position = sample.position + Vector3.up * 1.15f;
+            var warning = gasMarker.AddComponent<TextMeshPro>();
+            warning.font = player.rec.font;
+            warning.fontSize = 2;
+            warning.alignment = TextAlignmentOptions.Center;
+            warning.color = new Color(1f, .65f, .29f);
+            warning.text = "CONTAMINATED AIR";
+            warning.rectTransform.sizeDelta = new Vector2(4, .55f);
+            gasMarker.transform.rotation = sample.rotation;
+            if (survival)
+            {
+                gate.gameObject.SetActive(false);
+                keycard.gameObject.SetActive(false);
+                sample.gameObject.SetActive(false);
+                deploymentInstructions = deploymentInstructions.Replace("CLEAN ROOM", "SURVIVAL");
+            }
+
+            var ui = new DeskUi(player.rec.font);
+            ui.Button(player.pausePanel.transform, "Main Menu", new Rect(50, 620, 225, 48), ReturnToMenu);
+            if (launchedFromMenu) StartOrRestart();
+        }
+
+        public void ReturnToMenu()
+        {
+            if (deployed && run.Result == HospitalResult.InProgress)
+                OperationsMenu.Complete(player.balance, HospitalResult.Killed, waves);
+            SceneManager.LoadScene(OperationsMenu.MenuScene);
+        }
+
         public void StartOrRestart()
         {
             if (run.Result != HospitalResult.InProgress)
             {
-                SceneManager.LoadScene(gameObject.scene.path);
+                SceneManager.LoadScene(launchedFromMenu ? OperationsMenu.MenuScene : gameObject.scene.path);
                 return;
             }
 
@@ -68,10 +118,11 @@ namespace LowSignal
             var result = run?.Result ?? HospitalResult.InProgress;
             resumeLabel.text = result == HospitalResult.InProgress
                 ? (deployed ? "RESUME" : "DEPLOY")
-                : "REDEPLOY";
+                : (launchedFromMenu ? "OPERATIONS" : "REDEPLOY");
 
             player.instructions.text = result switch
             {
+                HospitalResult.Extracted when survival => $"SURVIVAL COMPLETE\n\nWaves cleared  {waves}. Extracted at the loading dock.",
                 HospitalResult.Extracted => "CLEAN ROOM COMPLETE\n\nSample secured. Extracted at the loading dock.",
                 HospitalResult.MissingSample => "MISSION FAILED\n\nYou extracted without the sample case.",
                 HospitalResult.Killed => "KILLED IN ACTION\n\nThe Clean Room operation ended inside St. Aldric.",
@@ -84,16 +135,32 @@ namespace LowSignal
             foreach (var guard in guards) guard.HearShot(source);
         }
 
-        public void ReceiveHit(float damage)
+        internal void OnConditionDamage(bool flash = true)
         {
-            if (damage <= 0) return;
-            run.TakeDamage(damage);
-            flashTime = player.balance.hospitalDamageFlashSeconds;
-            if (run.Result == HospitalResult.Killed) player.SetPaused(true);
+            run.InterruptExtraction();
+            if (flash) flashTime = player.balance.hospitalDamageFlashSeconds;
+            if (!player.Condition.Dead) return;
+            run.Kill();
+            Finish();
+        }
+
+        void Finish()
+        {
+            if (!savedResult)
+            {
+                savedResult = true;
+                OperationsMenu.Complete(player.balance, run.Result, waves);
+            }
+            player.SetPaused(true);
         }
 
         public void Tick(float dt, bool pressed, bool held)
         {
+            if (survival)
+            {
+                TickSurvival(dt, held);
+                return;
+            }
             var balance = player.balance;
             if (run.Stage == HospitalStage.Entry)
                 foreach (var entry in entrances)
@@ -128,7 +195,11 @@ namespace LowSignal
             }
 
             run.TickExtraction(dt, held && nearExtraction);
-            if (run.Result != HospitalResult.InProgress) player.SetPaused(true);
+            if (run.Result != HospitalResult.InProgress)
+            {
+                Finish();
+                return;
+            }
             var text = run.Stage switch
             {
                 HospitalStage.Entry => "Enter St. Aldric Regional Hospital",
@@ -146,10 +217,60 @@ namespace LowSignal
                     ? $"\nKeep holding F  {Mathf.CeilToInt(run.HoldTimeLeft)} s"
                     : (run.HasSample ? "\nHold F to extract" : "\nHold F to leave without the sample");
 
+            ShowObjective(dt, text, held && !nearExtraction);
+        }
+
+        void TickSurvival(float dt, bool held)
+        {
+            var balance = player.balance;
+            survivalElapsed += dt;
+            if (System.Array.TrueForAll(guards, guard => guard.IsDown))
+            {
+                if (waveBreak <= 0)
+                {
+                    waveBreak = balance.survivalBreakSeconds;
+                    waves++;
+                }
+                waveBreak -= dt;
+                if (waveBreak <= 0)
+                {
+                    if (System.Array.TrueForAll(guards, guard => !Near(guard.transform, balance.survivalSpawnClearance)))
+                    {
+                        foreach (var guard in guards) guard.ResetForWave();
+                        supplies.RestockGuards();
+                        waveBreak = 0;
+                    }
+                    else waveBreak = float.Epsilon;
+                }
+            }
+            bool open = survivalElapsed >= balance.survivalExtractionTime;
+            bool atDock = open && Near(extraction, balance.hospitalExtractionRadius);
+            run.TickExtraction(dt, held && atDock, true);
+            if (run.Result != HospitalResult.InProgress)
+            {
+                Finish();
+                return;
+            }
+            var text = $"Survival  /  Wave {waves + 1}";
+            if (waveBreak > 0) text += waveBreak > 1 ? $" — Next wave in {Mathf.CeilToInt(waveBreak)} s" : " — Clear the area for the next wave";
+            if (atDock) text += run.HoldTimeLeft > 0 ? $"\nKeep holding F  {Mathf.CeilToInt(run.HoldTimeLeft)} s" : "\nHold F to extract";
+            else text += open ? "\nLoading dock extraction open" : $"\nExtraction opens in {Mathf.CeilToInt(balance.survivalExtractionTime - survivalElapsed)} s";
+            ShowObjective(dt, text, held && !atDock);
+        }
+
+        void ShowObjective(float dt, string text, bool held)
+        {
+            if (!player.InInventory)
+            {
+                var found = supplies.Search(player, held, dt, out string prompt);
+                if (prompt != null) text += "\n" + prompt;
+                if (found != null) player.OpenInventory(found);
+            }
+            if (InGas) text += "\nContaminated air";
             player.objective.text = text;
             flashTime = Mathf.Max(0, flashTime - dt);
             damageFlash.color = new Color(.66f, .10f, .075f,
-                .26f * flashTime / balance.hospitalDamageFlashSeconds);
+                .26f * flashTime / player.balance.hospitalDamageFlashSeconds);
         }
 
         bool Near(Transform point, float radius) =>

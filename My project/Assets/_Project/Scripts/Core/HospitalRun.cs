@@ -46,10 +46,10 @@ namespace LowSignal.Core
                 Stage = HospitalStage.Extraction;
         }
 
-        public void TickExtraction(float dt, bool holding)
+        public void TickExtraction(float dt, bool holding, bool survival = false)
         {
             if (Result != HospitalResult.InProgress) return;
-            if (!HasKeycard || !holding)
+            if ((!survival && !HasKeycard) || !holding)
             {
                 HoldTimeLeft = 0;
                 return;
@@ -58,7 +58,14 @@ namespace LowSignal.Core
             if (HoldTimeLeft <= 0) HoldTimeLeft = extractionSeconds;
             HoldTimeLeft = Math.Max(0, HoldTimeLeft - dt);
             if (HoldTimeLeft == 0)
-                Result = HasSample ? HospitalResult.Extracted : HospitalResult.MissingSample;
+                Result = survival || HasSample ? HospitalResult.Extracted : HospitalResult.MissingSample;
+        }
+
+        public void InterruptExtraction() => HoldTimeLeft = 0;
+
+        public void Kill()
+        {
+            if (Result == HospitalResult.InProgress) Result = HospitalResult.Killed;
         }
 
         public void TakeDamage(float damage)

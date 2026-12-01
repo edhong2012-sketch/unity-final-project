@@ -25,6 +25,10 @@ Status legend: `[ ]` todo · `[~]` in progress (add who and the date) · `[x]` d
 
 - [x] **P02 — Playable hospital encounter** (Codex, 2026-11-24): generated a two-floor, 19-room hospital with five patrol guards and a keycard-to-extraction mission. Verified the route, combat, outcomes and redeployment in the Editor. Web is gated by H01/T02.
 
+## Operations playtest update
+
+- [~] **P03 — Operations, inventory and injuries** (Codex, 2026-11-30). Live checklist in [OPERATIONS-UPDATE.md](OPERATIONS-UPDATE.md). The standalone prototype spans portions of T06, T10–T13 and T21–T23. The full production criteria below still apply.
+
 ## Week 1 — Foundation and feel (Nov 2–8)
 
 - [ ] **H01 — Install Web Build Support** for Unity `6000.0.81f1` in Unity Hub. *Blocks T02.*

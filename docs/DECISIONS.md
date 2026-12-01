@@ -53,3 +53,9 @@ Source: `Edwin Unity Final Project.pdf` (design text plus 5 mood images), follow
 ## Later decisions
 
 <!-- YYYY-MM-DD — decision — who decided — why -->
+
+### 2026-11-30 — Operations and injury feedback
+
+Edwin requested a grey title menu with Storage, Gear Shop and Customization on the left, plus Operations at the bottom right. The local Mission and Survival choices each go through map selection and a pre-deployment loadout. Customization and Online are placeholders.
+
+The gameplay HUD now includes arm and leg stamina, a color-coded body silhouette, and adjacent active debuff indicators. The silhouette is a condition display. The no-health-bars rule remains in force. See [the request checklist](OPERATIONS-UPDATE.md) and [GDD §15](GDD.md#15-operations-and-injury-update).

@@ -74,9 +74,7 @@ namespace LowSignal.Editor
 
             EditorSceneManager.SaveScene(scene);
             AssetDatabase.SaveAssets();
-            var otherScenes = EditorBuildSettings.scenes.Where(item => item.path != ScenePath);
-            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) }
-                .Concat(otherScenes).ToArray();
+            OperationsMenuBuilder.RegisterScenes();
             Selection.activeGameObject = hospital;
             ValidateHospital();
         }

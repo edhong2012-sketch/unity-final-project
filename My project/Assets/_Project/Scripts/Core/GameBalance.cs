@@ -13,6 +13,18 @@ public sealed class GameBalance : ScriptableObject, IMovementBalance {
  public float unpenalizedWeightKg=20, maximumPenaltyWeightKg=40, maximumWeightPenalty=.3f;
  public float hospitalCondition=100, hospitalExtractionSeconds=5, hospitalInteractRange=2.2f,
      hospitalExtractionRadius=3, hospitalArrivalRadius=4, hospitalDamageFlashSeconds=.35f;
+ public float[] bodyRegionHp = {30, 10, 10, 25, 80, 60, 60, 45, 45, 35, 35, 55, 55, 45, 45};
+ public float painSeconds=20, shockSeconds=30, lungAfterExposure=10, lungDamagePerSecond=1,
+     lungHpFloor=5, woundHpPerSecond=.5f, bodyDamageSpread=.25f, destroyedOverflow=.5f,
+     fractureDamage=30, injuredLegSpeed=.6f, fracturedArmSway=1.5f, destroyedArmSway=2;
+ public float bandageSeconds=3, medkitSeconds=2, surgicalSeconds=8, medkitHeal=20,
+     surgicalMaxHp=.7f, surgicalRestore=1f/3, injurySaturation=-85, shockBlur=1.2f;
+ public float lootSearchSeconds=.45f, grenadeFuse=3.5f, grenadeRadius=6, grenadeThrowSpeed=9,
+     grenadeDamage=16, survivalExtractionTime=300, survivalBreakSeconds=20, survivalSpawnClearance=12,
+     gasRadius=2.5f, gasHeight=1.8f;
+ public int raidSlots=12, startingCredits=12000, survivalWaveCredits=1000,
+     missionFirstCredits=10000, missionReplayCredits=4000;
+ public int[] itemPrices = { 100, 450, 1200, 200, 650, 6000, 500 };
  public bool headBob=true;
  float IMovementBalance.Walk => walk;
  float IMovementBalance.AdsWalk => adsWalk;

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using LowSignal.Core;
 using TMPro;
 using UnityEngine;
@@ -23,6 +24,17 @@ namespace LowSignal
         public bool Aiming { get; private set; }
         public bool Sprinting => !Paused && motor.Sprinting;
 
+        public BodyCondition Condition { get; private set; }
+        internal HospitalGuard[] HospitalGuards => hospital.Guards;
+        internal List<string> Carried { get; private set; }
+        internal bool InInventory => hud?.IsOpen == true;
+        RaidHud hud;
+        RaidVision vision;
+        RaidItem treatment;
+        BodyRegion treatmentRegion;
+        float treatmentLeft;
+        bool grenadeReady;
+
         PlayerMotor motor;
         PlayerLook look;
         PlayerInputRouter input;
@@ -46,6 +58,14 @@ namespace LowSignal
             aim = new AimEnduranceModel(balance);
             Fire = new FireModel(weapon);
             rng = new SeededRandom(417);
+            if (hospital)
+            {
+                Condition = new BodyCondition(balance);
+                Carried = OperationsMenu.ActiveKit ?? RaidInventory.Kit();
+                vision = new RaidVision(worldCamera);
+            }
+            hud = new RaidHud(this, hospital);
+            hud.Update(1, 1, Condition, false);
 #if UNITY_WEBGL && !UNITY_EDITOR
             WebGLInput.stickyCursorLock = false;
 #endif
@@ -69,6 +89,8 @@ namespace LowSignal
                 timeScaleBeforePause ??= Time.timeScale;
                 Time.timeScale = 0;
                 Aiming = false;
+                if (InInventory) hud.Close();
+                hud?.Update(aim.Remaining, Stamina.Value, Condition, false);
                 muzzle.enabled = false;
             }
             else RestoreTimeScale();
@@ -87,7 +109,82 @@ namespace LowSignal
 
         public void ReceiveHospitalHit(float damage)
         {
-            if (hospital && !Paused) hospital.ReceiveHit(damage);
+            if (damage <= 0 || !hospital || Paused) return;
+            var region = (BodyRegion)Mathf.Min(14, Mathf.FloorToInt(rng.Value() * 15));
+            Condition.Hit(region, damage);
+            hospital.OnConditionDamage();
+        }
+
+        public void ReceiveGrenadeShock(float damage)
+        {
+            if (!hospital || Paused) return;
+            Condition.ReceiveShock();
+            Condition.Blast(damage);
+            hospital.OnConditionDamage();
+        }
+
+        public void ToggleInventory()
+        {
+            if (InInventory) CloseInventory();
+            else if (hospital && hospital.HasDeployed && hospital.Run.Result == HospitalResult.InProgress)
+            {
+                if (Paused) Resume();
+                OpenInventory(null);
+            }
+        }
+
+        internal void OpenInventory(RaidSupplies.Source source)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            Aiming = false;
+            grenadeReady = false;
+            hud.Show(Carried, source, Condition, balance.raidSlots, CloseInventory, StartTreatment);
+        }
+
+        void CloseInventory()
+        {
+            hud.Close();
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
+
+        bool StartTreatment(RaidItem item, BodyRegion region)
+        {
+            if (treatmentLeft > 0 || !Condition.CanTreat(item, region) ||
+                !Carried.Contains(item.ToString())) return false;
+            treatment = item;
+            treatmentRegion = region;
+            treatmentLeft = item switch
+            {
+                RaidItem.Bandage => balance.bandageSeconds,
+                RaidItem.SurgicalKit => balance.surgicalSeconds,
+                _ => balance.medkitSeconds
+            };
+            Notify("Applying " + RaidInventory.Label(item));
+            return true;
+        }
+
+        void QuickHeal()
+        {
+            foreach (var item in new[] { RaidItem.Bandage, RaidItem.SurgicalKit, RaidItem.Medkit })
+            {
+                for (int i = 0; i < balance.bodyRegionHp.Length; i++)
+                    if (StartTreatment(item, (BodyRegion)i)) return;
+            }
+        }
+
+        void TickTreatment(float dt)
+        {
+            if (treatmentLeft <= 0) return;
+            treatmentLeft = Mathf.Max(0, treatmentLeft - dt);
+            if (treatmentLeft > 0) return;
+            if (Carried.Contains(treatment.ToString()) && Condition.Treat(treatment, treatmentRegion))
+            {
+                Carried.Remove(treatment.ToString());
+                Notify("Treatment complete");
+            }
+            else Notify("Treatment interrupted");
         }
 
         public void ToggleHeadBob()
@@ -106,6 +203,8 @@ namespace LowSignal
             Cursor.visible = true;
         }
 
+        void OnDestroy() => vision?.Dispose();
+
         void OnApplicationFocus(bool focus)
         {
             if (!focus && isActiveAndEnabled) SetPaused(true);
@@ -114,7 +213,17 @@ namespace LowSignal
         void Update()
         {
             if (Paused) return;
-            if (input.Pause || Cursor.lockState != CursorLockMode.Locked)
+            if (InInventory && (input.Inventory || input.Pause))
+            {
+                CloseInventory();
+                return;
+            }
+            if (!InInventory && hospital && input.Inventory)
+            {
+                OpenInventory(null);
+                return;
+            }
+            if (!InInventory && (input.Pause || Cursor.lockState != CursorLockMode.Locked))
             {
                 SetPaused(true);
                 return;
@@ -123,10 +232,21 @@ namespace LowSignal
             float dt = Time.deltaTime;
             elapsed += dt;
             Fire.Tick(dt);
-            Aiming = input.Aim && Fire.ReloadLeft == 0 && !motor.Diving;
-
-            look.Turn(input.Look);
-            motor.Tick(dt, input.Move, input.Sprint, Aiming, input.Crouch, input.ProneDive);
+            if (hospital)
+            {
+                if (Condition.Tick(dt, hospital.InGas)) hospital.OnConditionDamage(false);
+                if (Paused) return;
+                TickTreatment(dt);
+                if (!InInventory && input.QuickHeal) QuickHeal();
+                vision.Update(Condition.Pain || Condition.Shock, Condition.Shock,
+                    balance.injurySaturation, balance.shockBlur);
+            }
+            Aiming = !InInventory && !grenadeReady && treatmentLeft == 0 && input.Aim && Fire.ReloadLeft == 0 && !motor.Diving;
+            if (!InInventory) look.Turn(input.Look);
+            bool sprint = !InInventory && input.Sprint && Condition?.Pain != true && treatmentLeft == 0;
+            motor.Tick(dt, InInventory ? Vector2.zero : input.Move, sprint, Aiming,
+                !InInventory && input.Crouch, !InInventory && input.ProneDive,
+                Condition?.MovementMultiplier ?? 1, treatmentLeft > 0 ? balance.crouchWalk : float.PositiveInfinity);
             Aiming &= !motor.Diving;
             aim.Tick(dt, Aiming);
             kick = Mathf.MoveTowards(kick, 0, dt * weapon.recovery);
@@ -134,16 +254,31 @@ namespace LowSignal
             worldCamera.fieldOfView = Mathf.Lerp(worldCamera.fieldOfView,
                 Aiming ? balance.adsFov : balance.worldFov, dt / balance.adsTime);
 
-            UpdateWeapon(dt);
+            if (!InInventory) UpdateWeapon(dt);
+            else muzzle.enabled = false;
+            hud.Update(aim.Remaining, Stamina.Value, Condition, !InInventory);
             rec.text = "<color=#d05d4d>●</color> REC  " + System.TimeSpan.FromSeconds(elapsed).ToString(@"hh\:mm\:ss");
             compass.text = $"{Mathf.Repeat(look.Yaw, 360):000}°   /   ST. ALDRIC";
-            if (hospital) hospital.Tick(dt, input.InteractPressed, input.InteractHeld);
+            if (hospital) hospital.Tick(dt, !InInventory && input.InteractPressed, !InInventory && input.InteractHeld);
             else objective.gameObject.SetActive(elapsed < balance.objectiveDuration);
             message.text = elapsed < noticeUntil ? notice : "";
         }
 
         void UpdateWeapon(float dt)
         {
+            if (hospital && input.Grenade && treatmentLeft <= 0)
+            {
+                grenadeReady = !grenadeReady && Carried.Contains(nameof(RaidItem.Grenade));
+                Notify(grenadeReady ? "Blast grenade ready  /  LMB throw" : "Halden K7");
+                return;
+            }
+            if (grenadeReady && input.Fire(false))
+            {
+                if (Carried.Remove(nameof(RaidItem.Grenade))) RaidGrenade.Throw(this);
+                grenadeReady = false;
+                return;
+            }
+
             if (input.TacticalDevice) flashlight.enabled = !flashlight.enabled;
             if (input.CycleFireMode)
             {
@@ -151,8 +286,12 @@ namespace LowSignal
                 Notify(Fire.Auto ? "Automatic" : "Semi automatic");
             }
             if (input.MagazineCheckStarted) Notify(Fire.Check());
-            if (input.Reload) Fire.Reload();
-            if (input.Fire(Fire.Auto) && !input.HandlingMagazine) Shoot();
+            if (input.Reload && treatmentLeft <= 0 && !grenadeReady && Fire.Rounds < weapon.capacity && Fire.ReloadLeft == 0)
+            {
+                if (!hospital || Carried.Remove(nameof(RaidItem.Ammunition))) Fire.Reload();
+                else Notify("No spare magazines");
+            }
+            if (!grenadeReady && input.Fire(Fire.Auto) && !input.HandlingMagazine) Shoot();
 
             Vector3 pose = Aiming ? ads : hip;
             Quaternion rotation = Quaternion.identity;
@@ -166,7 +305,9 @@ namespace LowSignal
                 pose += Vector3.up * .02f;
                 rotation = Quaternion.Euler(0, 0, 40);
             }
-            pose += new Vector3(Mathf.Sin(elapsed) * aim.Sway * balance.tiredSway, 0, -kick * .015f);
+            float sway = EffectiveSway;
+            pose += new Vector3(Mathf.Sin(elapsed) * sway * balance.tiredSway,
+                Mathf.Cos(elapsed) * sway * balance.tiredSway, -kick * .015f);
             gun.localPosition = Vector3.Lerp(gun.localPosition, pose, dt / balance.adsTime);
             gun.localRotation = Quaternion.Slerp(gun.localRotation, rotation, dt / balance.adsTime);
             muzzle.enabled = elapsed < flashUntil;
@@ -174,15 +315,20 @@ namespace LowSignal
 
         public void ChangeStance(Stance next) => motor.ChangeStance(next);
 
+        float EffectiveSway => aim.Sway + (Condition?.SwayMultiplier ?? 1) - 1;
+
         public void Shoot()
         {
-            if (Paused || motor.BlocksFiring || !Fire.Fire()) return;
+            if (Paused || InInventory || treatmentLeft > 0 || grenadeReady || motor.BlocksFiring || !Fire.Fire()) return;
             if (hospital) hospital.HearShot(transform.position);
 
             float spread = Aiming ? weapon.adsSpread : weapon.hipSpread;
             Quaternion dispersion = Quaternion.Euler((rng.Value() * 2 - 1) * spread,
                 (rng.Value() * 2 - 1) * spread, 0);
-            var direction = worldCamera.transform.rotation * dispersion * Vector3.forward;
+            var swayAngle = Mathf.Atan2(balance.tiredSway * EffectiveSway, ads.z) * Mathf.Rad2Deg;
+            var sightSway = Aiming ? Quaternion.Euler(-Mathf.Cos(elapsed) * swayAngle, Mathf.Sin(elapsed) * swayAngle, 0)
+                : Quaternion.identity;
+            var direction = worldCamera.transform.rotation * sightSway * dispersion * Vector3.forward;
             if (Physics.Raycast(worldCamera.transform.position, direction, out var hit, weapon.maxRange,
                 motor.ObstructionMask, QueryTriggerInteraction.Ignore))
             {
@@ -191,7 +337,7 @@ namespace LowSignal
                 else if (hospital)
                 {
                     var guard = hit.collider.GetComponentInParent<HospitalGuard>();
-                    if (guard) guard.ReceiveHit(Fire.Damage(hit.distance));
+                    if (guard) guard.ReceiveHit(Fire.Damage(hit.distance), hit.point, direction);
                 }
             }
             kick += weapon.recoil;

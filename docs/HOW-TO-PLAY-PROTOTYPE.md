@@ -1,14 +1,25 @@
 # Play LOW SIGNAL in Unity
 
+## Operations
+
+Open `My project` in Unity, then open `Assets/_Project/Scenes/MainMenu.unity` and press **Play**. Select **Operations**, choose **Mission** or **Survival**, select **St. Aldric Regional Hospital**, and press **Confirm**. Pack or remove items on **Game Start** and click **Begin**. Storage sells spares and Gear Shop buys gear with credits. Customization and Online are placeholders. To rebuild the title scene, use **Tools > Operations > Build Title**.
+
+- **Tab** or **Esc > Inventory** opens your carried kit. The encounter keeps running while it is open.
+- Hold **F** while looking at a downed guard or supply container, then click an item to transfer it. Spare magazines are consumed when reloading in the hospital.
+- Select a medical item in Inventory and then select a region, or press **H** for the first available treatment. Bandages stop bleeding, medkits heal, and surgical kits repair fractures.
+- Press **3** to ready a blast grenade, then click **LMB** to throw it. Its shockwave can affect you.
+- The two bottom-left bars show leg stamina and arm endurance. The body diagram and active debuffs appear at the upper right.
+- **Survival** uses waves of hospital security and the loading dock opens after five minutes.
+
 ## Clean Room
 
-Open `My project` in Unity, then open `Assets/_Project/Scenes/Hospital.unity`. Press **Play** and click **Deploy** in the Game view. Use **Esc** to pause and release the mouse.
+Choose **Mission** from the title, or open `Assets/_Project/Scenes/Hospital.unity` directly, press **Play** and click **Deploy** for a practice run. Use **Esc** to pause and release the mouse.
 
 1. Cross the parking lot to the reception entrance, the emergency entrance, or the service entrance.
 2. Follow the signs to **Administration**. Press **F** next to the keycard in the director's office.
 3. Go to **Restricted Access** and press **F** at the shutter. Take the maintenance stairs to the lab.
 4. Press **F** by the sample case in **Cold Storage**, then follow the corridor through the specimen lab to the loading dock.
-5. Hold **F** for five seconds at the dock. Releasing **F**, leaving the dock, or taking damage resets the hold. Press **Redeploy** on the result screen to start a fresh run.
+5. Hold **F** for five seconds at the dock. Releasing **F**, leaving the dock, or taking damage resets the hold. Return to **Operations** from the result screen to select a new deployment. In a direct hospital practice run, **Redeploy** restarts the scene.
 
 Guards investigate nearby footsteps and gunfire. A lit flashlight helps you see around corners and makes you easier to spot. Guards visibly raise their weapons before firing. The mission uses the same reload and magazine-check controls as the firing range.
 

@@ -16,6 +16,8 @@ namespace LowSignal
         NavMeshAgent agent;
         CapsuleCollider hitCollider;
         HospitalGuardRules rules;
+        BodyCondition condition;
+        int wave;
         Vector3 lastKnownPosition, lastFootstepPosition;
         float fieldOfViewDot, routeTimer, footstepTimer, flinchTimer, flashTimer, stride;
         bool headingToEnd, hasDestination;
@@ -49,12 +51,18 @@ namespace LowSignal
                 return;
             }
 
-            int seed = Mathf.RoundToInt(patrolStart.x * 397f + patrolStart.z * 101f + patrolStart.y * 347f);
-            rules = new HospitalGuardRules(definition, new SeededRandom(seed));
+            ResetCondition();
             fieldOfViewDot = Mathf.Cos(definition.fieldOfView * .5f * Mathf.Deg2Rad);
             lastFootstepPosition = player.transform.position;
             agent.stoppingDistance = definition.stoppingDistance;
             headingToEnd = true;
+        }
+
+        void ResetCondition()
+        {
+            condition = new BodyCondition(player.balance);
+            int seed = Mathf.RoundToInt(patrolStart.x * 397f + patrolStart.z * 101f + patrolStart.y * 347f);
+            rules = new HospitalGuardRules(definition, new SeededRandom(seed + wave));
         }
 
         void Start()
@@ -73,10 +81,54 @@ namespace LowSignal
 
         public void HearShot(Vector3 source) => Hear(source, definition ? definition.shotHearingRadius : 0f);
 
-        public void ReceiveHit(float damage)
+        public void ResetForWave()
+        {
+            if (!IsDown) return;
+            wave++;
+            ResetCondition();
+            hasDestination = false;
+            routeTimer = flinchTimer = flashTimer = footstepTimer = 0;
+            lastFootstepPosition = player.transform.position;
+            headingToEnd = true;
+            body.localRotation = Quaternion.identity;
+            body.localPosition = Vector3.zero;
+            hitCollider.enabled = true;
+            Start();
+        }
+
+        public void ReceiveHit(float damage) => ReceiveHit(damage, transform.position + Vector3.up, transform.forward);
+
+        public void ReceiveHit(float damage, Vector3 point, Vector3 direction)
         {
             if (rules == null || IsDown || damage <= 0f) return;
-            rules.TakeHit(damage);
+            var local = transform.InverseTransformPoint(point);
+            float height = local.y / hitCollider.height;
+            bool left = local.x < 0;
+            BodyRegion region;
+            if (height > .89f) region = BodyRegion.Face;
+            else if (height > .81f) region = BodyRegion.Neck;
+            else if (height > .44f && Mathf.Abs(local.x) > .19f)
+                region = height > .62f ? (left ? BodyRegion.LeftArm : BodyRegion.RightArm)
+                    : (left ? BodyRegion.LeftForearm : BodyRegion.RightForearm);
+            else if (height > .58f) region = BodyRegion.Torso;
+            else if (height > .42f) region = Vector3.Dot(transform.forward, direction) > 0
+                ? BodyRegion.LowerBack : BodyRegion.Abdomen;
+            else if (height > .23f) region = left ? BodyRegion.LeftThigh : BodyRegion.RightThigh;
+            else region = left ? BodyRegion.LeftLeg : BodyRegion.RightLeg;
+            condition.Hit(region, damage);
+            AfterDamage();
+        }
+
+        public void ReceiveBlast(float damage)
+        {
+            if (rules == null || IsDown) return;
+            condition.Blast(damage);
+            AfterDamage();
+        }
+
+        void AfterDamage()
+        {
+            if (condition.Dead) rules.TakeHit(definition.durability);
             flinchTimer = definition.flinchSeconds;
             if (!IsDown)
             {
@@ -113,6 +165,12 @@ namespace LowSignal
             float deltaTime = Time.deltaTime;
             if (!IsDown)
             {
+                condition.Tick(deltaTime, false);
+                if (condition.Dead)
+                {
+                    AfterDamage();
+                    return;
+                }
                 Vector3 target = player.transform.position;
                 ListenForFootsteps(target, deltaTime);
                 Vector3 eye = transform.position + Vector3.up * (hitCollider.height * .88f);

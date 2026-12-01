@@ -80,6 +80,7 @@ namespace LowSignal.Core
     {
         readonly IMovementBalance balance;
         public float Seconds { get; private set; }
+        public float Remaining => Math.Max(0, 1 - Seconds / (balance.AimDuration + balance.AimRamp));
         public float Sway => Math.Max(0, Math.Min(1, (Seconds - balance.AimDuration) / balance.AimRamp));
 
         public AimEnduranceModel(IMovementBalance balance)

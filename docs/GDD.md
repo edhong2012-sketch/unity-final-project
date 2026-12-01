@@ -173,7 +173,7 @@ Lower Leg X — Upper Leg X
 
 You can't fire while using medical items, but you can walk at crouch speed.
 
-### 5.6 Diagnostic Scanner (the only way to see your health)
+### 5.6 Diagnostic Scanner
 
 - A handheld device you equip with key 4, like a weapon. You can't shoot while it's out.
 - Its in-world screen shows a **body silhouette** with each region tinted green → yellow → red → black (destroyed), plus bleed and fracture icons and a blood % readout.
@@ -405,3 +405,13 @@ Mouse sensitivity, invert Y, FOV (60–90, default 75), VHS intensity, head bob 
 - **Loot and valuables:** about 10 sellables (electronics, drugs, documents, Mutagenic Tissue…).
 - **Furniture (stored items for now):** about 8.
 - **Environment kit:** modular hospital (walls, two-tone trims, doors, windows with bars, ceiling tiles, stairs, elevator), hospital props (beds, gurneys, OR set, cabinets, wheelchairs, papers), lab props (tanks, consoles, cold storage), exterior (cars, lamps, ambulance, fences).
+
+## 15. Operations and injury update
+
+Edwin's 2026-11-30 request updates the menu flow in §11.1 and the gameplay feedback in §§4–5.
+
+- The title opens Storage, Gear Shop, and Operations. Customization and Online are unavailable placeholders. The two large local-mode cards lead to a map list. Confirm leads to a Game Start loadout. Begin deploys the selected kit.
+- Display separate leg sprint stamina and arm aim endurance bars. Display regional condition as a compact upper-right silhouette and show active debuffs alongside it.
+- Direct hits start a local bleed and 20 seconds of pain. Bleeding drains HP from the wounded region until bandaged. Pain reduces saturation and blocks sprinting, and remains active while a limb is fractured.
+- Gas drains 1 HP per second from the torso down to 5 HP. The lung-damage effect persists for ten seconds after leaving the gas. Grenade shock temporarily desaturates and blurs the view for 30 seconds.
+- Medkits restore region HP, surgical kits repair fractures and destroyed limbs, and bandages stop local bleeding. The inventory can target a specific region for treatment. Hold Interact to open a downed enemy or supply container for transfer.

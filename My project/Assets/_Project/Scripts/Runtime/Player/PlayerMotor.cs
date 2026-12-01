@@ -35,7 +35,8 @@ namespace LowSignal
             ResizeCapsule(balance.standHeight);
         }
 
-        public void Tick(float dt, Vector2 move, bool sprintHeld, bool aiming, bool crouch, bool proneDive)
+        public void Tick(float dt, Vector2 move, bool sprintHeld, bool aiming, bool crouch, bool proneDive,
+            float speedMultiplier = 1, float speedLimit = float.PositiveInfinity)
         {
             if (dt <= 0) return;
 
@@ -69,6 +70,7 @@ namespace LowSignal
             Vector3 direction = transform.right * move.x + transform.forward * move.y;
             float moveTime = dt - Mathf.Min(dt, diveRemaining);
             float speed = StanceRules.Speed(balance, Stance, aiming, false);
+            speed = Mathf.Min(speed * speedMultiplier, speedLimit);
             Vector3 displacement = direction * (speed * moveTime + (balance.sprint - speed) * sprintTime);
 
             if (Diving)

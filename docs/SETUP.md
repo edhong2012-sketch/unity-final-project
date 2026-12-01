@@ -87,6 +87,6 @@ unity test --mode EditMode --output Builds/test-editmode.xml   # runs tests in t
 ## 6. Session start checklist (for every implementation session)
 
 1. Open `My project/` in its existing Unity `6000.6.7f1` editor, or leave it closed for documentation-only work. Do not run `unity open .` from the repo root, which is not currently a Unity project.
-2. Open Blender and click Connect, only for art tasks.
+2. Open `Assets/_Project/Scenes/MainMenu.unity` for the Operations flow. Open `Hospital.unity` directly for practice or level work. Open Blender and click Connect only for art tasks.
 3. Start the agent in the repo root. It reads `AGENTS.md` (Codex) or `CLAUDE.md` → `AGENTS.md` (Claude Code).
 4. Paste the prompt: **"Do the next unchecked task in docs/ROADMAP.md."** Or name one: "Do T04."
