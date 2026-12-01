@@ -144,7 +144,11 @@ namespace LowSignal
         internal void OnConditionDamage(bool flash = true)
         {
             run.InterruptExtraction();
-            if (flash) flashTime = player.balance.hospitalDamageFlashSeconds;
+            if (flash)
+            {
+                flashTime = player.balance.hospitalDamageFlashSeconds;
+                VhsController.Pulse(player.balance.vhsDamageGlitchSeconds);
+            }
             if (!player.Condition.Dead) return;
             run.Kill();
             Finish();

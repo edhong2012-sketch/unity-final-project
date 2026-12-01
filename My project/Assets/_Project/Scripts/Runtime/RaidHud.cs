@@ -45,7 +45,7 @@ namespace LowSignal
             bleeding = Badge("+  Bleed", 56);
             lungs = Badge("~  Lungs", 83);
             shock = Badge("*  Shock", 110);
-            ui.Button(player.pausePanel.transform, "Inventory  [Tab]", new Rect(976, 620, 254, 48), player.ToggleInventory);
+            ui.Button(player.pausePanel.transform, "Inventory  [Tab]", new Rect(916, 620, 314, 48), player.ToggleInventory);
         }
 
         RectTransform Stamina(string label, int y)

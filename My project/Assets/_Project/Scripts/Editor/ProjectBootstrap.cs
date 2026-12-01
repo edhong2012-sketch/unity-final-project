@@ -119,6 +119,7 @@ namespace LowSignal.Editor
                 rendererSettings.ApplyModifiedPropertiesWithoutUndo();
                 // Without post-process data URP skips the pain, shock and gas volume effects.
                 renderer.postProcessData = AssetDatabase.LoadAssetAtPath<PostProcessData>(PostProcessDataPath);
+                AddVhs(renderer);
                 EditorUtility.SetDirty(renderer);
                 var pipelinePath = Root + "Rendering/" + Presets[i] + ".asset";
                 var pipeline = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(pipelinePath);
@@ -168,6 +169,47 @@ namespace LowSignal.Editor
             QualitySettings.SetQualityLevel(2, true);
         }
 
+        const string VhsMaterialPath = Root + "Rendering/Vhs.mat";
+
+        static Material VhsMaterial()
+        {
+            var material = AssetDatabase.LoadAssetAtPath<Material>(VhsMaterialPath);
+            if (material) return material;
+            material = new Material(Shader.Find("LowSignal/VHS"));
+            AssetDatabase.CreateAsset(material, VhsMaterialPath);
+            return material;
+        }
+
+        [MenuItem("Tools/Project/Add VHS Filter")]
+        public static void AddVhsToAllRenderers()
+        {
+            foreach (var preset in Presets)
+                AddVhs(AssetDatabase.LoadAssetAtPath<UniversalRendererData>(Root + "Rendering/" + preset + "_Renderer.asset"));
+            AssetDatabase.SaveAssets();
+        }
+
+        static void AddVhs(UniversalRendererData renderer)
+        {
+            var feature = renderer.rendererFeatures.OfType<VhsFeature>().FirstOrDefault();
+            if (!feature)
+            {
+                feature = ScriptableObject.CreateInstance<VhsFeature>();
+                feature.name = "VHS";
+                AssetDatabase.AddObjectToAsset(feature, renderer);
+                renderer.rendererFeatures.Add(feature);
+                var serialized = new SerializedObject(renderer);
+                var map = serialized.FindProperty("m_RendererFeatureMap");
+                map.arraySize = renderer.rendererFeatures.Count;
+                AssetDatabase.TryGetGUIDAndLocalFileIdentifier(feature, out _, out long id);
+                map.GetArrayElementAtIndex(map.arraySize - 1).longValue = id;
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+            }
+            feature.material = VhsMaterial();
+            feature.SetActive(true);
+            EditorUtility.SetDirty(feature);
+            EditorUtility.SetDirty(renderer);
+        }
+
         [MenuItem("Tools/Project/Validate Foundation")]
         public static void Validate()
         {
@@ -188,8 +230,9 @@ namespace LowSignal.Editor
                 if (!pipeline || pipeline.maxAdditionalLightsCount != (i == 2 ? 8 : 4))
                     throw new InvalidOperationException("Invalid rendering preset: " + Presets[i]);
                 var renderer = AssetDatabase.LoadAssetAtPath<UniversalRendererData>(Root + "Rendering/" + Presets[i] + "_Renderer.asset");
-                if (!renderer || new SerializedObject(renderer).FindProperty("m_RenderingMode").intValue != 0 || renderer.rendererFeatures.Count != 0)
-                    throw new InvalidOperationException("Expected Forward renderer without effects: " + Presets[i]);
+                if (!renderer || new SerializedObject(renderer).FindProperty("m_RenderingMode").intValue != 0 ||
+                    renderer.rendererFeatures.Count != 1 || renderer.rendererFeatures[0] is not VhsFeature { material: not null })
+                    throw new InvalidOperationException("Expected Forward renderer with only the VHS feature: " + Presets[i]);
                 if (!renderer.postProcessData)
                     throw new InvalidOperationException("Post-processing disabled on renderer: " + Presets[i]);
                 if (pipeline.supportsMainLightShadows || !pipeline.supportsAdditionalLightShadows ||

@@ -124,6 +124,7 @@ namespace LowSignal.Editor
             if (emissive)
             {
                 material.EnableKeyword("_EMISSION");
+                material.globalIlluminationFlags = MaterialGlobalIlluminationFlags.BakedEmissive;
                 material.SetColor("_EmissionColor", color * 3f);
             }
             AssetDatabase.CreateAsset(material, path);

@@ -71,6 +71,9 @@ namespace LowSignal
             System.Type.GetType("UnityEngine.WebGLInput, UnityEngine.WebGLModule")
                 ?.GetProperty("stickyCursorLock")?.SetValue(null, false);
 #endif
+            var date = rec.canvas.transform.Find("Date")?.GetComponent<TMP_Text>();
+            if (date) date.text = System.DateTime.Now.ToString("MMM dd yyyy").ToUpperInvariant();
+            AddVhsButton();
             UpdateHeadBobLabel();
         }
 
@@ -122,6 +125,7 @@ namespace LowSignal
             if (!hospital || Paused) return;
             Condition.ReceiveShock();
             Condition.Blast(damage);
+            VhsController.Pulse(balance.vhsShockGlitchSeconds);
             hospital.OnConditionDamage();
         }
 
@@ -188,6 +192,16 @@ namespace LowSignal
             }
             else Notify("Treatment interrupted");
         }
+
+        void AddVhsButton()
+        {
+            TMP_Text label = null;
+            label = new DeskUi(rec.font).Button(pausePanel.transform, VhsLabel(VhsController.Intensity),
+                new Rect(290, 620, 225, 48), () => label.text = VhsLabel(VhsController.NextIntensity()))
+                .GetComponentInChildren<TMP_Text>();
+        }
+
+        static string VhsLabel(float intensity) => $"VHS  {Mathf.RoundToInt(intensity * 100)}%";
 
         public void ToggleHeadBob()
         {

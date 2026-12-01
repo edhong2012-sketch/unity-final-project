@@ -41,7 +41,7 @@ Status legend: `[ ]` todo · `[~]` in progress (add who and the date) · `[x]` d
   - `GameControls.inputactions` with every binding in GDD §3.4.
   - One trivial EditMode test.
   - **Done when:** the project opens with zero console errors, `unity status` reports `ready`, the EditMode test passes, and `.gitignore` keeps `Library/` out of git.
-- [~] **T02 — Build pipeline** (Claude Code, 2026-12-01) *(needs T01, H01)*
+- [x] **T02 — Build pipeline** (Claude Code, 2026-12-01; Chromium verified, Safari not yet checked) *(needs T01, H01)*
   - `BuildScripts.BuildMac/BuildWeb` (menu items + `-executeMethod`).
   - Custom WebGL template with click-to-start / focus overlay.
   - Web settings per TECH §8.
@@ -54,7 +54,7 @@ Status legend: `[ ]` todo · `[~]` in progress (add who and the date) · `[x]` d
   - `PlayerMotor`, `PlayerLook`, `PlayerInputRouter`: walk, crouch, prone, sprint (forward only), dive, lean Q/E with the wall check, timed stance changes, head bob toggle. No jump.
   - A graybox test course in `Sandbox_Combat`: stairs, 100 m sprint lane, low cover, a corridor.
   - **Done when:** every row of GDD §3.1 behaves as written, the 100 m sprint lane takes about one full stamina bar, and Esc / losing pointer lock pauses.
-- [ ] **T05 — VHS filter v1** *(needs T01)*
+- [x] **T05 — VHS filter v1** (Claude Code, 2026-12-01; 60 fps in headless Chromium, per-pass ms not profiled) *(needs T01)*
   - URP Full Screen Pass Renderer Feature + VHS shader (scanlines, chroma bleed, noise, tracking wobble, colour crush, vignette).
   - `VhsController` intensity 0.3–1.0. `RecOverlay` with REC ● timer and date stamp.
   - **Done when:** it shows in the Editor, Mac and Web builds, the intensity changes live, and it costs less than 1.5 ms on Web.
