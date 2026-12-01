@@ -10,6 +10,14 @@ namespace LowSignal
         static string current;
         static float shownUntil;
 
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics()
+        {
+            lines.Clear();
+            current = null;
+            shownUntil = 0;
+        }
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Reset()
         {

@@ -166,7 +166,7 @@ Status legend: `[ ]` todo · `[~]` in progress (add who and the date) · `[x]` d
 
 - [ ] **T25 — Balance pass** from the PLAYTEST.md notes. Change values only in `GameBalance` and the defs.
 - [ ] **T26 — Web performance pass:** use the profiler to get under the TECH §8 budgets. Target **30 fps or more in Chrome on a mid-range laptop** and 60 fps on the M4 Pro Mac build. Tune the Low/Medium presets.
-- [ ] **T27 — Bug bash + tests:** PlayMode smoke tests (TECH §9) green, `Validate ▸ All` clean, no console errors during a full run.
+- [x] **T27 — Bug bash + tests:** PlayMode smoke tests (TECH §9) green, `Validate ▸ All` clean, no console errors during a full run. (Claude Code, 2026-12-01) 3 PlayMode smoke tests (menu with audio bank and items; hospital NavMesh, all 23 rooms and extraction reachable; raid advances, 5 guards and 3 creatures can be downed, 2 teammates) and 95 EditMode tests pass. Validate All, Foundation, Hospital and FPS Sandbox pass. A full mission (deploy, sample, extract, +10,000 cr, menu banner) ran with an empty console. Fixed: audio and radio statics kept destroyed objects between editor Play sessions, which broke every menu click. The sandbox forearm test in TECH §9 is not written because the sandbox targets have no limb model.
 - [ ] **H08 — Final title** chosen by Edwin. Then rename `GameInfo.Title`, the product name, the itch page and the title screen.
 - [ ] **H09 — itch.io account + page** (Julian or Edwin). Install `butler` and log in.
 - [ ] **T28 — Ship**

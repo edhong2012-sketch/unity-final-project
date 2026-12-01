@@ -28,9 +28,24 @@ namespace LowSignal
             Refresh();
         }
 
+        // Play mode in the editor can keep static fields between sessions; start clean each time.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics()
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+            pool = null;
+            bank = null;
+            flat = ambience = tinnitus = null;
+            fallbackListener = null;
+            ears = false;
+            next = 0;
+        }
+
+        static void OnSceneLoaded(Scene scene, LoadSceneMode mode) => CheckListener();
+
         static bool Ready()
         {
-            if (pool != null) return bank;
+            if (flat) return bank;
             bank = Resources.Load<AudioBank>(AudioBank.ResourcePath);
             random = new SeededRandom(System.Environment.TickCount);
             var root = new GameObject("Game Audio");
@@ -51,7 +66,7 @@ namespace LowSignal
             tinnitus = Loop(root, "Tinnitus");
             // The menu has no camera listener; this one stands in whenever a scene lacks its own.
             fallbackListener = root.AddComponent<AudioListener>();
-            SceneManager.sceneLoaded += (_, _) => CheckListener();
+            SceneManager.sceneLoaded += OnSceneLoaded;
             CheckListener();
             return bank;
         }
