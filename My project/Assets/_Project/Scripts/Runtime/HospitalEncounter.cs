@@ -69,7 +69,7 @@ namespace LowSignal
         {
             launchedFromMenu = RaidSession.ConsumeDeployment();
             survival = launchedFromMenu && RaidSession.Mode == RaidMode.Survival;
-            supplies = new RaidSupplies(transform, guards, SceneMaterial(sample), new SeededRandom(System.Environment.TickCount));
+            supplies = new RaidSupplies(transform, RaidEnemy.All.ToArray(), SceneMaterial(sample), new SeededRandom(System.Environment.TickCount));
             var gasMarker = new GameObject("Contaminated air");
             gasMarker.transform.SetParent(sample.parent, true);
             gasMarker.transform.position = sample.position + Vector3.up * 1.15f;
@@ -146,12 +146,12 @@ namespace LowSignal
 
         public void HearShot(Vector3 source, float loudness)
         {
-            foreach (var guard in guards) guard.HearNoise(source, loudness);
+            foreach (var enemy in RaidEnemy.All) enemy.HearNoise(source, loudness);
         }
 
         public void HearNoise(Vector3 source, float radius)
         {
-            foreach (var guard in guards) guard.HearNoise(source, radius);
+            foreach (var enemy in RaidEnemy.All) enemy.HearNoise(source, radius);
         }
 
         internal void OnConditionDamage(bool flash = true)

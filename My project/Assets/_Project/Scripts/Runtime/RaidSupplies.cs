@@ -11,10 +11,10 @@ namespace LowSignal
         {
             public readonly string Name;
             public readonly Transform Point;
-            public readonly HospitalGuard Guard;
+            public readonly RaidEnemy Guard;
             public readonly List<string> Items = new();
 
-            public Source(string name, Transform point, HospitalGuard guard, IEnumerable<string> items)
+            public Source(string name, Transform point, RaidEnemy guard, IEnumerable<string> items)
             {
                 Name = name;
                 Point = point;
@@ -41,7 +41,7 @@ namespace LowSignal
 
         // Runtime primitives get the pipeline default material, which Web builds strip.
         // Callers pass a scene material so the cases render.
-        public RaidSupplies(Transform encounter, HospitalGuard[] guards, Material sceneMaterial, IRandom rng)
+        public RaidSupplies(Transform encounter, RaidEnemy[] guards, Material sceneMaterial, IRandom rng)
         {
             material = sceneMaterial;
             random = rng;
@@ -67,7 +67,7 @@ namespace LowSignal
         };
 
         // What a guard carries is what you can loot (GDD 8.2): its gun plus a table roll.
-        List<string> BodyLoot(HospitalGuard guard)
+        List<string> BodyLoot(RaidEnemy guard)
         {
             var loot = Roll(guard.LootTable);
             if (!string.IsNullOrEmpty(guard.WeaponId)) loot.Insert(0, guard.WeaponId);

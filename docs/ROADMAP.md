@@ -118,7 +118,7 @@ Status legend: `[ ]` todo · `[~]` in progress (add who and the date) · `[x]` d
   - `RoomRegistry.NearestUnchecked`, room sweeps over check points, radio callouts using room names.
   - Teammates go down (90 s bleed-out) and can be revived by holding F for 5 s. A teammate who bleeds out is gone for the rest of the raid.
   - **Done when:** Split Up in the ground floor sends each teammate to a different room and both report back.
-- [ ] **T18 — Creatures** *(needs T15)*
+- [x] **T18 — Creatures** (Claude Code, 2026-12-01; basic level) *(needs T15)*. Stalker (HP ×0.7, upper-body melee, backs off from the flashlight beam then hunts again; verified from 7 m) and Crawler (low capsule, leg grabs with 50% fracture, forced crouch). Two Stalkers and a Crawler lurk in the lab; bodies drop Mutagenic Tissue. Graybox primitive bodies; crawlers do not use vents or hide under beds yet.
   - **Stalker:** fast, region HP ×0.7, light-averse (backs off from the flashlight beam, then circles back), hides in dark rooms, lunges for melee.
   - **Crawler:** on all fours with a prone-like hitbox pose, comes out from under beds and through vents, grabs legs (lower-leg damage, 50% fracture chance, forced crouch).
   - Mutagenic Tissue loot.

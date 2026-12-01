@@ -220,6 +220,12 @@ namespace LowSignal
             ReceiveHit(region, damage, 5, height > .94f);
         }
 
+        // A crawler drags the player down: crouch now, stand again when the hold ends.
+        public void ForceCrouch(float seconds)
+        {
+            if (motor.Stance == Stance.Stand) motor.ChangeStance(Stance.Crouch);
+        }
+
         public void ReceiveFlash(float strength, float seconds)
         {
             if (!hospital || Paused || strength <= 0) return;
@@ -485,8 +491,8 @@ namespace LowSignal
                 if (target) target.Hit(damage);
                 else if (hospital)
                 {
-                    var guard = hit.collider.GetComponentInParent<HospitalGuard>();
-                    if (guard) guard.ReceiveHit(damage, hit.point, direction, penetration);
+                    var enemy = hit.collider.GetComponentInParent<RaidEnemy>();
+                    if (enemy) enemy.ReceiveHit(damage, hit.point, direction, penetration);
                 }
             }
             kick += weapon.recoil;

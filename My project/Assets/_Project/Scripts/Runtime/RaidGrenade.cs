@@ -1,3 +1,4 @@
+using System.Linq;
 using LowSignal.Core;
 using UnityEngine;
 
@@ -52,9 +53,9 @@ namespace LowSignal
         {
             if (Exposure(source, owner.transform.position + Vector3.up * .9f, out float exposure, owner.transform))
                 owner.ReceiveGrenadeShock(def.damage * exposure);
-            foreach (var guard in owner.HospitalGuards)
-                if (!guard.IsDown && Exposure(source, guard.transform.position + Vector3.up, out exposure, guard.transform))
-                    guard.ReceiveBlast(def.damage * exposure);
+            foreach (var enemy in RaidEnemy.All.ToArray())
+                if (!enemy.IsDown && Exposure(source, enemy.AimPoint, out exposure, enemy.transform))
+                    enemy.ReceiveBlast(def.damage * exposure);
         }
 
         // Each fragment ray damages the region it actually hits; bodies and walls stop fragments.
@@ -65,8 +66,8 @@ namespace LowSignal
             {
                 if (!Physics.Raycast(source, direction, out var hit, def.radius, ~0, QueryTriggerInteraction.Ignore)) continue;
                 float damage = def.damage * (1 - hit.distance / def.radius);
-                var guard = hit.collider.GetComponentInParent<HospitalGuard>();
-                if (guard && !guard.IsDown) guard.ReceiveHit(damage, hit.point, direction, 5);
+                var enemy = hit.collider.GetComponentInParent<RaidEnemy>();
+                if (enemy && !enemy.IsDown) enemy.ReceiveHit(damage, hit.point, direction, 5);
                 else if (hit.collider.GetComponentInParent<FpsPrototype>() == owner)
                 {
                     owner.ReceiveFragment(hit.point, direction, damage);
@@ -85,11 +86,11 @@ namespace LowSignal
                 float facing = Vector3.Dot(owner.eye.forward, toFlash.normalized) > .2f ? 1f : .35f;
                 owner.ReceiveFlash((1 - toFlash.magnitude / def.radius) * facing, owner.balance.flashBlindSeconds);
             }
-            foreach (var guard in owner.HospitalGuards)
+            foreach (var enemy in RaidEnemy.All.ToArray())
             {
-                Vector3 eye = guard.transform.position + Vector3.up * 1.6f;
-                if (!guard.IsDown && (eye - source).magnitude < def.radius && Clear(eye, source, guard.transform))
-                    guard.Stun(owner.balance.flashStunSeconds);
+                Vector3 eye = enemy.AimPoint;
+                if (!enemy.IsDown && (eye - source).magnitude < def.radius && Clear(eye, source, enemy.transform))
+                    enemy.Stun(owner.balance.flashStunSeconds);
             }
         }
 

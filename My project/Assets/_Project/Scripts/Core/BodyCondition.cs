@@ -26,10 +26,11 @@ namespace LowSignal.Core
         readonly bool[] fractured = new bool[15];
         float pain, shock, lungs, lungTick, painkiller, stim;
 
-        public BodyCondition(GameBalance tuning)
+        public BodyCondition(GameBalance tuning, float hpScale = 1f)
         {
             this.tuning = tuning;
             maximum = (float[])tuning.bodyRegionHp.Clone();
+            for (int i = 0; i < maximum.Length; i++) maximum[i] *= hpScale;
             hp = (float[])maximum.Clone();
         }
 

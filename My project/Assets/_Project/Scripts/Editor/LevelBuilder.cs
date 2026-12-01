@@ -73,6 +73,17 @@ namespace LowSignal.Editor
                     $"{def.displayName} {index + 1:00}");
             }).ToArray();
 
+            // Creatures lurk in the dark lab rooms (GDD 8.3): two Stalkers and a Crawler.
+            var creatureRoot = Child("Lab creatures", Vector3.zero, authoredRun);
+            var stalker = CreatureBuilder.Stalker();
+            var crawler = CreatureBuilder.Crawler();
+            foreach (var (room, def) in new[] { ("Specimen Lab", stalker), ("Operating Theatre", stalker), ("Observation", crawler) })
+            {
+                var anchor = layout.RoomAnchors.FirstOrDefault(item => item.Name == room);
+                if (anchor.Name != null)
+                    CreatureBuilder.Build(creatureRoot, anchor.Position + new Vector3(1f, 0, 1f), player, def, $"{def.displayName} ({room})");
+            }
+
             var squadRoot = Child("Squad", Vector3.zero, authoredRun);
             var mates = HospitalGuardBuilder.LoadTeammates();
             for (int i = 0; i < mates.Length; i++)

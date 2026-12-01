@@ -5,7 +5,7 @@ using UnityEngine.AI;
 namespace LowSignal
 {
     [RequireComponent(typeof(NavMeshAgent), typeof(CapsuleCollider))]
-    public sealed class HospitalGuard : MonoBehaviour
+    public sealed class HospitalGuard : RaidEnemy
     {
         [SerializeField] FpsPrototype player;
         [SerializeField] HospitalGuardDef definition;
@@ -24,9 +24,9 @@ namespace LowSignal
 
         public HospitalGuardState State => rules?.State ?? HospitalGuardState.Patrol;
         public Vector3 PatrolEnd => patrolEnd;
-        public bool IsDown => State == HospitalGuardState.Down;
-        public string LootTable => definition ? definition.lootTable : "enemy.guard";
-        public string WeaponId => definition ? definition.weaponId : null;
+        public override bool IsDown => State == HospitalGuardState.Down;
+        public override string LootTable => definition ? definition.lootTable : "enemy.guard";
+        public override string WeaponId => definition ? definition.weaponId : null;
         ArmorPiece helmet, vest;
         IRandom armorRandom;
         float stunTimer;
@@ -90,10 +90,10 @@ namespace LowSignal
 
         public void HearShot(Vector3 source) => Hear(source, definition ? definition.shotHearingRadius : 0f);
 
-        public void HearNoise(Vector3 source, float radius) => Hear(source, radius);
+        public override void HearNoise(Vector3 source, float radius) => Hear(source, radius);
 
         // Flashbang: the guard loses its target and stands still for a few seconds (GDD 7).
-        public void Stun(float seconds)
+        public override void Stun(float seconds)
         {
             if (IsDown) return;
             stunTimer = Mathf.Max(stunTimer, seconds);
@@ -116,7 +116,7 @@ namespace LowSignal
 
         public void ReceiveHit(float damage) => ReceiveHit(damage, transform.position + Vector3.up, transform.forward);
 
-        public void ReceiveHit(float damage, Vector3 point, Vector3 direction, float penetration = 15f)
+        public override void ReceiveHit(float damage, Vector3 point, Vector3 direction, float penetration = 15f)
         {
             if (rules == null || IsDown || damage <= 0f) return;
             var local = transform.InverseTransformPoint(point);
@@ -146,7 +146,7 @@ namespace LowSignal
             AfterDamage();
         }
 
-        public void ReceiveBlast(float damage)
+        public override void ReceiveBlast(float damage)
         {
             if (rules == null || IsDown) return;
             condition.Blast(damage);

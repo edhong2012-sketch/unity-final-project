@@ -29,7 +29,7 @@ namespace LowSignal
         Vector3 holdPoint;
         RoomZone room;
         int checkIndex;
-        HospitalGuard target;
+        RaidEnemy target;
         float scanTimer, shotTimer, flashTimer, bleedOut, stride, reviveProgress;
         bool deployed;
 
@@ -167,13 +167,13 @@ namespace LowSignal
                 var previous = target;
                 target = null;
                 float best = definition.attackRange;
-                foreach (var guard in player.HospitalGuards)
+                foreach (var enemy in RaidEnemy.All)
                 {
-                    if (guard.IsDown) continue;
-                    Vector3 to = guard.transform.position + Vector3.up * 1.4f - Eye;
-                    if (to.magnitude >= best || !Clear(Eye, to, guard.transform)) continue;
+                    if (enemy.IsDown) continue;
+                    Vector3 to = enemy.AimPoint - Eye;
+                    if (to.magnitude >= best || !Clear(Eye, to, enemy.transform)) continue;
                     best = to.magnitude;
-                    target = guard;
+                    target = enemy;
                 }
                 if (target && target != previous)
                 {
@@ -195,7 +195,7 @@ namespace LowSignal
             float fraction = Mathf.Clamp01(heading.magnitude / definition.attackRange);
             float chance = Mathf.Lerp(definition.closeAccuracy, definition.farAccuracy, fraction);
             if (random.Value() < chance)
-                target.ReceiveHit(definition.damage, target.transform.position + Vector3.up * (.9f + random.Value() * .6f),
+                target.ReceiveHit(definition.damage, target.AimPoint + Vector3.up * (random.Value() - .5f) * .6f,
                     heading.normalized, definition.penetration);
         }
 
