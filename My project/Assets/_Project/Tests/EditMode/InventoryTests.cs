@@ -65,6 +65,13 @@ namespace LowSignal.Tests
         }
 
         [Test]
+        public void BasicKitFitsThePockets()
+        {
+            var kit = InventoryRules.BasicKit();
+            Assert.That(kit.items.Count, Is.LessThanOrEqualTo(InventoryRules.Capacity(kit, database, tuning)));
+        }
+
+        [Test]
         public void CapacityComesFromPocketsRigAndBackpack()
         {
             var loadout = new Loadout();

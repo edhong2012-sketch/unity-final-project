@@ -45,6 +45,7 @@ namespace LowSignal
                 default: Flash(source); break;
             }
             owner.Hospital?.HearNoise(source, owner.balance.grenadeHearingRadius);
+            GameAudio.At(def.kind == GrenadeKind.Flash ? "flashbang" : "blast", source, 1, owner.balance.grenadeHearingRadius * 2, .03f);
             Destroy(gameObject);
         }
 

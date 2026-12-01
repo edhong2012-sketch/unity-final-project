@@ -112,7 +112,7 @@ namespace LowSignal
         public void ShowModes()
         {
             Screen("Operations", ShowTitle);
-            ModeCard("Survival", "Hold out against waves of security.\nExtract at the loading dock after 5:00.", 50, RaidMode.Survival);
+            ModeCard("Survival", "Hold out against waves of security.\nExtract at the dock after 5:00.", 50, RaidMode.Survival);
             ModeCard("Mission", "Clean Room\nRecover the sample and extract.", 650, RaidMode.Mission);
             ui.Button(content, "Online  /  Unavailable", new Rect(912, 636, 318, 48), null, titleSize: 19);
         }

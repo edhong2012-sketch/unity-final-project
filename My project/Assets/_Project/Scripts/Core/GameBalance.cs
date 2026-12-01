@@ -23,6 +23,7 @@ public sealed class GameBalance : ScriptableObject, IMovementBalance {
  public float splitUpRadius=25, teammateArmorFactor=.7f, teammateBleedOutSeconds=90, reviveSeconds=5, revivedTorsoDamage=50, teammateShotLoudness=45, followDistance=3, radioLineSeconds=2.5f;
  public float litAmbient=.3f, outdoorLight=.6f, reloadNoiseRadius=5;
  public float grenadeHearingRadius=60, flashBlindSeconds=3, flashStunSeconds=4;
+ public float distantShotMeters=35, suppressedLoudness=30, earDamageVolume=.45f;
  public int survivalMaxActive=8; public float survivalSpawnDistance=30, survivalFirstWaveSeconds=10;
  public int pocketSlots=4, sellPercent=50, survivalMilestoneEvery=5;
  public float quickHealSlowdown=1.25f, painkillerSeconds=90, hemoStimHealPerSecond=1;

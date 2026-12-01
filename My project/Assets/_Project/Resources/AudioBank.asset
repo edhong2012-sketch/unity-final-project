@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9decb9dc9723435b9fc3221bd597059, type: 3}
+  m_Name: AudioBank
+  m_EditorClassIdentifier: Game.Runtime::LowSignal.AudioBank
+  entries:
+  - name: amb_hospital
+    clips:
+    - {fileID: 8300000, guid: 5a46fe9e35b05441ca8dbda952a5df5d, type: 3}
+  - name: amb_lab
+    clips:
+    - {fileID: 8300000, guid: 74b11b2a865c546e5aa167aeb74078c6, type: 3}
+  - name: amb_outside
+    clips:
+    - {fileID: 8300000, guid: 21cb2d424c0f4487d9cd1286d470eb68, type: 3}
+  - name: blast
+    clips:
+    - {fileID: 8300000, guid: 0613c4497cb0744e4bc5ddc1d3469324, type: 3}
+  - name: crawler_breath
+    clips:
+    - {fileID: 8300000, guid: 525bae3600bb644658c5860af28b4826, type: 3}
+  - name: creature_attack
+    clips:
+    - {fileID: 8300000, guid: fa34cb23db9ef4cbbbd92afaba208c63, type: 3}
+  - name: dry_fire
+    clips:
+    - {fileID: 8300000, guid: d0ca8df118b9a4772a807263862f3255, type: 3}
+  - name: flashbang
+    clips:
+    - {fileID: 8300000, guid: 78e622b5d3e804275b6426dd6b432aef, type: 3}
+  - name: hit_flesh
+    clips:
+    - {fileID: 8300000, guid: 5a02a12cc54444379ae9b2b582f2b315, type: 3}
+  - name: mag_check
+    clips:
+    - {fileID: 8300000, guid: 575b588fd5b964348881552f3ee49750, type: 3}
+  - name: radio_blip
+    clips:
+    - {fileID: 8300000, guid: 4fa617b4ec6044e72b75ab7100057c98, type: 3}
+  - name: reload
+    clips:
+    - {fileID: 8300000, guid: 6403c61a786d04049a498111612feea3, type: 3}
+  - name: shot_distant
+    clips:
+    - {fileID: 8300000, guid: ad42f29e8f06a488ba6320c6163fbfc0, type: 3}
+  - name: shot_pistol
+    clips:
+    - {fileID: 8300000, guid: 37bc4b289071a49f2a8c20cce9bfa5a2, type: 3}
+  - name: shot_shotgun
+    clips:
+    - {fileID: 8300000, guid: e45fb97e1751942b4a12af0ebc40ef4c, type: 3}
+  - name: shot_smg
+    clips:
+    - {fileID: 8300000, guid: 414d5bcbb1c2a436f87113d723e12bee, type: 3}
+  - name: shot_suppressed
+    clips:
+    - {fileID: 8300000, guid: 2e3e17115e1734a6b8a6cdf7fe84a63f, type: 3}
+  - name: stalker_click
+    clips:
+    - {fileID: 8300000, guid: 6ca450d041b87463ba1001cc3f96b12a, type: 3}
+  - name: step_concrete
+    clips:
+    - {fileID: 8300000, guid: 514482e303b72470189e0b0dafb4b7d6, type: 3}
+    - {fileID: 8300000, guid: 7be0a9625e1934578a715c4c48553699, type: 3}
+    - {fileID: 8300000, guid: f22a4c729e17547a7800fb96d48098d8, type: 3}
+  - name: step_creature
+    clips:
+    - {fileID: 8300000, guid: 4ce05e8e701b441c1bd83645fa8a0ae5, type: 3}
+    - {fileID: 8300000, guid: 417f4b1e57046489cb5b8638e47217b1, type: 3}
+    - {fileID: 8300000, guid: 5b6f509e3fc0e45d8b66f6efeca73c89, type: 3}
+  - name: step_tile
+    clips:
+    - {fileID: 8300000, guid: 1974f8925556049e1854a5e3f9e94d65, type: 3}
+    - {fileID: 8300000, guid: b25acfc59fac64c70bcc4f78d4efac80, type: 3}
+    - {fileID: 8300000, guid: a0c8dce8b593a486a921b61b13e7caf3, type: 3}
+  - name: tinnitus
+    clips:
+    - {fileID: 8300000, guid: 393b6743b46344722b93e4563321098a, type: 3}
+  - name: ui_click
+    clips:
+    - {fileID: 8300000, guid: 1eb7a53265f094bc1bd63c2bc8900281, type: 3}

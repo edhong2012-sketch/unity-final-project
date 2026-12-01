@@ -31,6 +31,7 @@ namespace LowSignal
             if (time >= shownUntil)
             {
                 current = lines.Count > 0 ? lines.Dequeue() : null;
+                if (current != null) GameAudio.Flat("radio_blip", .6f, true);
                 shownUntil = time + (current == null ? 0 : seconds);
             }
             return current;

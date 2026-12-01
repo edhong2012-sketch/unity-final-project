@@ -68,11 +68,13 @@ namespace LowSignal.Core
         }
 
         // Free basic kit (GDD 11.3): Varn P9, 3 x 9 mm FMJ magazines, 2 bandages, scanner.
+        // GDD 11.3: three magazines in total. The P9 starts with one loaded, so two are spares,
+        // which with the bandages fills the four pockets exactly.
         public static Loadout BasicKit() => new Loadout
         {
             primary = "wpn.varn_p9",
             scanner = "tool.scanner",
-            items = new List<string> { "mag.9mm.fmj", "mag.9mm.fmj", "mag.9mm.fmj", "med.bandage", "med.bandage" }
+            items = new List<string> { "mag.9mm.fmj", "mag.9mm.fmj", "med.bandage", "med.bandage" }
         };
 
         public static IEnumerable<(string Key, int Count)> Group(IEnumerable<string> keys) =>

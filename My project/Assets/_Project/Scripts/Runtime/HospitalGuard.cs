@@ -48,6 +48,7 @@ namespace LowSignal
 
         void Awake()
         {
+            if (!GetComponent<Footsteps>()) gameObject.AddComponent<Footsteps>();
             agent = GetComponent<NavMeshAgent>();
             hitCollider = GetComponent<CapsuleCollider>();
             if (!definition || !player)
@@ -246,6 +247,9 @@ namespace LowSignal
                 if (shoot)
                 {
                     flashTimer = definition.flashSeconds;
+                    var gun = ItemDatabase.Instance ? ItemDatabase.Instance.Get<FirearmDef>(definition.weaponId) : null;
+                    GameAudio.Shot(gun ? gun.weaponClass : WeaponClass.Smg, gun ? gun.stats.loudness : 45f,
+                        transform.position + Vector3.up * 1.4f, player.worldCamera.transform.position);
                     if (mate)
                     {
                         if (rules.AttackHits(distance, Stance.Stand, false)) mate.ReceiveHit(definition.damage, definition.penetration);

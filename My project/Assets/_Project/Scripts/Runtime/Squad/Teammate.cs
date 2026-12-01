@@ -57,6 +57,7 @@ namespace LowSignal
 
         void Awake()
         {
+            if (!GetComponent<Footsteps>()) gameObject.AddComponent<Footsteps>();
             agent = GetComponent<NavMeshAgent>();
             condition = new BodyCondition(player.balance);
             random = new SeededRandom(callsign.GetHashCode());
@@ -192,6 +193,8 @@ namespace LowSignal
             shotTimer = definition.attackInterval;
             flashTimer = definition.flashSeconds;
             player.Hospital?.HearShot(transform.position, player.balance.teammateShotLoudness);
+            GameAudio.Shot(callsign == "Bravo" ? WeaponClass.Shotgun : WeaponClass.Smg, player.balance.teammateShotLoudness,
+                transform.position + Vector3.up * 1.4f, player.worldCamera.transform.position);
             float fraction = Mathf.Clamp01(heading.magnitude / definition.attackRange);
             float chance = Mathf.Lerp(definition.closeAccuracy, definition.farAccuracy, fraction);
             if (random.Value() < chance)

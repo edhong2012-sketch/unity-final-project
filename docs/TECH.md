@@ -90,7 +90,7 @@ Rule: **everything we make goes under `Assets/_Project/`**. Third-party imports 
 - `Raid/`: `RaidRunner` (mode setup, end conditions), `MissionRunner` (objectives from `MissionDef`), `SurvivalDirector` (waves, spawn selection, timer), `ExtractionZone` (unlock time, hold F 5 s, interrupted by damage), `ResultsScreen` handoff.
 - `UI/`: `Menu/*` (Main, Storage+Market, Loadout+WeaponBench, ModeSelect, MissionSelect, DeployConfirm, Settings, Results), `Raid/*` (Compass, ObjectiveLine, InteractPrompt, Subtitles, CommandWheel, InventoryScreen, LootScreen, PauseMenu, MagCheckText, ScannerScreen).
 - `Rendering/`: `VhsController` (intensity setting, damage/flash glitch pulses), `RecOverlay`.
-- `Audio/`: `AudioService` (pooled one-shots, picks indoor/outdoor variants by `RoomZone`), `FootstepPlayer` (`SurfaceTag` on colliders), `PlatformAudio` (see §8).
+- `Audio/`: `GameAudio` (static: pooled 3D one-shots, ambience and tinnitus loops, volumes from settings, picks the distant shot clip past `distantShotMeters`), `AudioBank` (Resources asset of named clip lists, built by Tools ▸ Audio ▸ Build Audio Bank), `Footsteps` (one step per stride, surface from `SoundRules.SurfaceAt`). Clip choice and volume rules are in `Core/SoundRules.cs`. Placeholder clips come from `tools/generate_audio.py` (standard library Python, fixed seeds).
 
 ### 3.4 Data: ScriptableObjects with stable string ids
 

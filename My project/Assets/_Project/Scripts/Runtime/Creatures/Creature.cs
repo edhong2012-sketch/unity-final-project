@@ -21,7 +21,7 @@ namespace LowSignal
         IRandom random;
         Mode mode;
         Vector3 home, lastKnown;
-        float noticed, attackTimer, retreatTimer, wanderTimer, stunTimer, bob;
+        float noticed, attackTimer, retreatTimer, wanderTimer, stunTimer, bob, callTimer;
         bool started;
 
         public override bool IsDown => mode == Mode.Down;
@@ -38,6 +38,9 @@ namespace LowSignal
 
         void Awake()
         {
+            var steps = GetComponent<Footsteps>() ?? gameObject.AddComponent<Footsteps>();
+            steps.creature = true;
+            steps.stride = 1.1f;
             agent = GetComponent<NavMeshAgent>();
             hitCollider = GetComponent<CapsuleCollider>();
             if (!player || !definition) { enabled = false; return; }
@@ -130,6 +133,13 @@ namespace LowSignal
                 return;
             }
             if (agent.isOnNavMesh) agent.isStopped = false;
+            // Stalkers click, crawlers breathe: the player hears them before seeing them (GDD 10.3).
+            callTimer -= dt;
+            if (callTimer <= 0)
+            {
+                callTimer = (definition.kind == CreatureKind.Stalker ? 3f : 2.5f) + random.Value() * 3f;
+                GameAudio.At(definition.kind == CreatureKind.Stalker ? "stalker_click" : "crawler_breath", AimPoint, .9f, 18f, .12f);
+            }
 
             Vector3 eye = transform.position + Vector3.up * (definition.kind == CreatureKind.Crawler ? .5f : 1.6f);
             Vector3 toPlayer = player.worldCamera.transform.position - eye;
@@ -182,6 +192,7 @@ namespace LowSignal
             attackTimer -= dt;
             if (attackTimer > 0 || (transform.position - player.transform.position).magnitude > definition.meleeRange) return;
             attackTimer = definition.meleeInterval;
+            GameAudio.At("creature_attack", AimPoint, 1, 15);
             if (definition.kind == CreatureKind.Crawler)
             {
                 // Grabs a leg: lower-leg damage, a chance to fracture, and the player is pulled into a crouch.

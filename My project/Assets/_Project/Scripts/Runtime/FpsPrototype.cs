@@ -36,6 +36,7 @@ namespace LowSignal
         internal float FlashBlind { get; set; }
         RaidHud hud;
         public SquadController Squad { get; private set; }
+        Footsteps steps;
         // Test-only: agents drive the editor while it is in the background, where focus and pointer
         // lock are lost. When set, those two conditions no longer pause the game. Off by default.
         public static bool KeepRunningUnfocused;
@@ -83,6 +84,7 @@ namespace LowSignal
                 Loadout = RaidSession.Carried ?? InventoryRules.BasicKit();
                 vision = new RaidVision(worldCamera);
                 Squad = new SquadController(this);
+                steps = gameObject.AddComponent<Footsteps>();
                 EquipFromLoadout();
                 ApplySettings(ProfileService.Load(balance).settings);
             }
@@ -107,7 +109,7 @@ namespace LowSignal
             look.InvertY = settings.invertY;
             look.HeadBob = settings.headBob;
             worldFov = settings.fov;
-            AudioListener.volume = settings.master;
+            GameAudio.Configure(settings, balance);
         }
 
         // Builds runtime weapons for the primary and sidearm slots and armor pieces from the loadout.
@@ -178,6 +180,7 @@ namespace LowSignal
         public void ReceiveHospitalHit(float damage, float penetration = 15)
         {
             if (damage <= 0 || !hospital || Paused) return;
+            GameAudio.Flat("hit_flesh", .8f);
             var region = (BodyRegion)Mathf.Min(14, Mathf.FloorToInt(rng.Value() * 15));
             ReceiveHit(region, damage, penetration, rng.Value() < .5f);
         }
@@ -321,7 +324,11 @@ namespace LowSignal
             Cursor.visible = true;
         }
 
-        void OnDestroy() => vision?.Dispose();
+        void OnDestroy()
+        {
+            vision?.Dispose();
+            GameAudio.StopLoops();
+        }
 
         void OnApplicationFocus(bool focus)
         {
@@ -387,6 +394,14 @@ namespace LowSignal
             else muzzle.enabled = false;
             hud.Update(aim.Remaining, Stamina.Value, Condition, !InInventory);
             hud.Flash(FlashBlind);
+            if (steps) steps.volume = SoundRules.StepVolume(motor.Stance, Sprinting) * .5f;
+            if (hospital)
+            {
+                Vector3 ear = worldCamera.transform.position;
+                var room = RoomZone.At(ear);
+                GameAudio.Ambience(!room ? "amb_outside" : ear.y < -2f ? "amb_lab" : "amb_hospital");
+                GameAudio.Ears(Condition.EarsDestroyed > 0);
+            }
             if (hospital) hud.Squad(Squad, RadioService.Current(Time.time, balance.radioLineSeconds));
             rec.text = "<color=#d05d4d>●</color> REC  " + System.TimeSpan.FromSeconds(elapsed).ToString(@"hh\:mm\:ss");
             compass.text = $"{Mathf.Repeat(look.Yaw, 360):000}°   /   ST. ALDRIC";
@@ -421,9 +436,14 @@ namespace LowSignal
                 Fire.Auto = !Fire.Auto;
                 Notify(Fire.Auto ? "Automatic" : "Semi automatic");
             }
-            if (input.MagazineCheckStarted) Notify(Fire.Check());
+            if (input.MagazineCheckStarted)
+            {
+                Notify(Fire.Check());
+                GameAudio.Flat("mag_check", .6f);
+            }
             if (input.Reload && treatmentLeft <= 0 && !grenadeReady && Fire.Rounds < weapon.capacity && Fire.ReloadLeft == 0)
             {
+                GameAudio.At("reload", transform.position + Vector3.up, .7f, balance.reloadNoiseRadius);
                 if (!hospital) Fire.Reload();
                 else
                 {
@@ -469,6 +489,7 @@ namespace LowSignal
         {
             if (Paused || InInventory || treatmentLeft > 0 || grenadeReady || motor.BlocksFiring || !Fire.Fire()) return;
             if (hospital) hospital.HearShot(transform.position, weapon.loudness);
+            GameAudio.Shot(weapon.weaponClass, weapon.loudness, transform.position + Vector3.up * 1.4f, worldCamera.transform.position);
 
             var ammo = LoadedAmmo;
             int pellets = ammo && ammo.pelletDamage > 0 ? ammo.pellets : weapon.pellets;

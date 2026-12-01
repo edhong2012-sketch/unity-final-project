@@ -92,7 +92,7 @@ namespace LowSignal
             button.colors = colors;
             Text(rect, text, new Rect(0, 0, 1280, 720), titleSize, clicked == null ? Muted : Foreground,
                 FontStyles.Bold).margin = new Vector4(16, 0, 10, 0);
-            if (clicked != null) button.onClick.AddListener(() => clicked());
+            if (clicked != null) button.onClick.AddListener(() => { GameAudio.Flat("ui_click", .5f); clicked(); });
             return button;
         }
     }
