@@ -57,8 +57,9 @@ Status legend: `[ ]` todo · `[~]` in progress (add who and the date) · `[x]` d
 - [ ] **T06 — Core damage model** *(needs T01)*
   - `BodyRegion`, `BodyGraph`, `BodyModel`, `WoundModel`, `BodyEffects`, `ArmorResolver`, `IRandom` (GDD §5).
   - **Done when:** every test listed in TECH §9 for these classes passes. This is pure C#, so it can run **in parallel** with T04/T05 if the other agent isn't touching the editor.
-- [~] **T07 — Graybox hospital** (Codex, 2026-11-24) *(needs T01)*
-  - Write `hospital_L0.txt` and `hospital_B1.txt` from GDD §9.1 (parking lot → ground floor → admin wing → hidden stairs → basement lab → loading dock at the far end) using the TECH §6 format.
+- [~] **T07 — Graybox hospital** (Codex, 2026-11-30) *(needs T01)*
+  - [x] Level 2 patient wing (2026-11-30). Added four reachable rooms above Emergency and verified the staircase in both directions in Play Mode.
+  - Write `hospital_L0.txt`, `hospital_L1.txt` and `hospital_B1.txt` from GDD §9.1 (parking lot → ground floor → admin wing → hidden stairs → basement lab → loading dock at the far end) using the TECH §6 format.
   - Write `LevelBuilder` (ProBuilder graybox, RoomZones, door prefabs, stairs connection) and bake the NavMesh.
   - **Done when:** `Tools ▸ Level ▸ Build Hospital` regenerates the level from the text files with no errors, you can walk start → extraction, and every room is reachable on the NavMesh.
 - [ ] **A01 — Art style test + modular hospital kit v1** *(Blender MCP; see ASSET-PIPELINE.md)*

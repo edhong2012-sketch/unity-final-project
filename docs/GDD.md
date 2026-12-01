@@ -295,7 +295,9 @@ Fuse 3.5 s (tune). LMB throws overhand, RMB rolls underhand. Grenades take inven
 5. **Basement lab (biopunk).** Clean-room look that contrasts with the decayed hospital above: specimen tanks, an operating theatre, a cold storage room. Creatures, plus a few guards and technicians. The **sample case** (mission item) is in cold storage.
 6. **Loading dock / service tunnel (far end).** The **extraction point** for both modes.
 
-Size target: about 120 m × 80 m footprint across 2 levels. Corridors 2.4–3 m wide, ceilings 3 m. It should feel tight.
+**Level 2 (optional).** A stair at the back of Emergency leads to the Patient Ward, Isolation Ward, Rehabilitation and Staff Supplies. The Clean Room objectives follow the ground-floor and basement route.
+
+Size target: about 120 m × 80 m footprint across 3 levels, including the smaller Level 2 wing. Corridors 2.4–3 m wide, ceilings 3 m. It should feel tight.
 
 ### 9.2 Mission: "Clean Room" (story mission 1)
 

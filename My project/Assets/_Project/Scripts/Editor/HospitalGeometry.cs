@@ -17,6 +17,7 @@ namespace LowSignal.Editor
         const string MeshPath = Root + "Data/Levels/HospitalGeometry.asset";
         const float Ceiling = 3f;
         const float Basement = -4.8f;
+        const float UpperFloor = 3.45f;
         const int Sector = 12;
 
         internal sealed class Layout
@@ -24,7 +25,7 @@ namespace LowSignal.Editor
             public Vector3 Spawn, Entry, Keycard, Lab, Sample, Extraction, LockedDoor;
             public float LockedDoorYaw => 0f;
             public Vector3 LockedDoorSize => new Vector3(2.9f, 2.2f, .2f);
-            public IReadOnlyList<Vector3> RoomAnchors;
+            public IReadOnlyList<(string Name, Vector3 Position)> RoomAnchors;
             public IReadOnlyList<Vector3> Entrances;
             public IReadOnlyList<(Vector3 Start, Vector3 End)> Patrols;
         }
@@ -45,6 +46,7 @@ namespace LowSignal.Editor
                 new List<(string Kind, Vector3 Position, float Yaw)>();
             public readonly List<(string Text, Vector3 Position, float Yaw)> Signs =
                 new List<(string Text, Vector3 Position, float Yaw)>();
+            public readonly List<(Vector3 Position, float Strength)> Lights = new List<(Vector3, float)>();
             public Vector3 Position(int x, int z) => new Vector3(x, Height, z);
 
             public FloorPlan(string name, float height)
@@ -90,6 +92,7 @@ namespace LowSignal.Editor
                     case "!patrol": Patrols.Add((Point(head, 1), Point(head, 3))); break;
                     case "!prop": Props.Add((head[1], Point(head, 2), Number(head[4]))); break;
                     case "!sign": Signs.Add((fields[1].Trim(), Point(head, 1), Number(head[3]))); break;
+                    case "!light": Lights.Add((Point(head, 1), Number(head[3]))); break;
                     default: throw new InvalidDataException($"Unexpected hospital layout directive: {line}");
                 }
             }
@@ -103,6 +106,7 @@ namespace LowSignal.Editor
         Transform collisionRoot;
         readonly Mesh cube;
         readonly Mesh cylinder;
+        bool upperSectors;
         readonly Dictionary<Vector3Int, Dictionary<Material, List<CombineInstance>>> chunks =
             new Dictionary<Vector3Int, Dictionary<Material, List<CombineInstance>>>();
 
@@ -118,11 +122,15 @@ namespace LowSignal.Editor
         internal static Layout Build(Transform generated)
         {
             var ground = new FloorPlan("hospital_L0", 0);
+            var upper = new FloorPlan("hospital_L1", UpperFloor);
             var lab = new FloorPlan("hospital_B1", Basement);
             var builder = new HospitalGeometry(generated);
             builder.BuildFloor(ground, false);
             builder.BuildFloor(lab, true);
-            builder.BuildStairs(ground, lab);
+            builder.BuildStairs(ground, lab, false);
+            builder.upperSectors = true;
+            builder.BuildFloor(upper, false);
+            builder.BuildStairs(upper, ground, true);
             builder.FlushMeshes();
 
             return new Layout
@@ -134,7 +142,8 @@ namespace LowSignal.Editor
                 Lab = lab.Points["Lab"],
                 Sample = lab.Points["Sample"],
                 Extraction = lab.Points["Extraction"],
-                RoomAnchors = ground.Rooms.Values.Concat(lab.Rooms.Values).Select(room => room.Anchor).ToArray(),
+                RoomAnchors = ground.Rooms.Values.Concat(lab.Rooms.Values).Concat(upper.Rooms.Values)
+                    .Select(room => (room.Name, room.Anchor)).ToArray(),
                 Entrances = ground.Entrances,
                 Patrols = ground.Patrols.Concat(lab.Patrols).ToArray()
             };
@@ -153,7 +162,7 @@ namespace LowSignal.Editor
                     Box("Asphalt", p + Vector3.down * .13f, new Vector3(width, .26f, 1), asphalt, true));
                 BuildRuns(plan, z, tile => IsInterior(tile) && tile != 'S', (p, width) =>
                     Box("Floor slab", p + Vector3.down * .13f, new Vector3(width, .26f, 1), floor, true));
-                BuildRuns(plan, z, IsInterior, (p, width) =>
+                BuildRuns(plan, z, tile => IsInterior(tile) && tile != 'R', (p, width) =>
                     Box("Ceiling panel", p + Vector3.up * (Ceiling + .08f), new Vector3(width, .16f, 1), ceiling, true));
                 BuildRuns(plan, z, tile => tile == '#', (p, width) => Wall(p, width, upper, lower));
                 BuildRuns(plan, z, IsDoor, (p, width) =>
@@ -169,9 +178,9 @@ namespace LowSignal.Editor
                     char tile = plan.At(x, z);
                     var p = plan.Position(x, z);
                     if (tile == 'W') BarredWindow(p, upper, lower);
-                    if (tile == '.' && (lab ? z == 65 && x % 8 == 0 : z == 40 && x % 8 == 0))
+                    if (!upperSectors && tile == '.' && (lab ? z == 65 && x % 8 == 0 : z == 40 && x % 8 == 0))
                         Fixture(p, lab, lab ? .32f : .27f);
-                    if (tile == '.' && IsHallCenter(x, z, lab))
+                    if (!upperSectors && tile == '.' && IsHallCenter(x, z, lab))
                     {
                         bool horizontal = lab || z == 40;
                         var edge = horizontal ? new Vector3(0, .006f, -.85f) : new Vector3(-.85f, .006f, 0);
@@ -185,11 +194,13 @@ namespace LowSignal.Editor
 
             foreach (var room in plan.Rooms.Values)
                 Fixture(room.Anchor, lab, room.Ambient);
+            foreach (var light in plan.Lights)
+                Fixture(light.Position, lab, light.Strength);
             foreach (var prop in plan.Props)
                 Dress(prop.Kind, prop.Position, prop.Yaw);
             foreach (var sign in plan.Signs)
-                Sign(sign.Text, sign.Position, sign.Yaw, sign.Position.z == 20 && !lab);
-            if (!lab) DressParking();
+                Sign(sign.Text, sign.Position, sign.Yaw, plan.Height == 0 && sign.Position.z == 20);
+            if (plan.Height == 0) DressParking();
         }
 
         static bool IsInterior(char tile) => tile != ' ' && tile != ',' && tile != 'F' && tile != 'P';
@@ -234,32 +245,49 @@ namespace LowSignal.Editor
                 Box("Iron window bar", p + new Vector3(x, 1.84f, z), new Vector3(.045f, 1.35f, .045f), frame);
         }
 
-        void BuildStairs(FloorPlan upper, FloorPlan lower)
+        // The upper plan owns the run. An above-ground stair also needs a matching opening
+        // in the lower plan's ceiling, while the basement stair descends into an open void.
+        void BuildStairs(FloorPlan upper, FloorPlan lower, bool needsCeilingOpening)
         {
             var stairTiles = new List<Vector3>();
             for (int z = 0; z < upper.Depth; z++)
             for (int x = 0; x < upper.Width; x++)
                 if (upper.At(x, z) == 'S') stairTiles.Add(upper.Position(x, z));
-            if (stairTiles.Count == 0) throw new InvalidDataException("Hospital ground plan is missing the stair run.");
+            if (stairTiles.Count == 0) throw new InvalidDataException($"{upper.Name} is missing the stair run.");
 
             int start = (int)stairTiles.Min(p => p.z);
             int end = (int)stairTiles.Max(p => p.z);
             int left = (int)stairTiles.Min(p => p.x);
             int right = (int)stairTiles.Max(p => p.x);
-            if (stairTiles.Count != (end - start + 1) * (right - left + 1) ||
-                lower.At(left, end) != '.' || lower.At(right, end) != '.')
-                throw new InvalidDataException("Hospital stairs need a rectangular run and a basement landing.");
-            collisionRoot = Node("Stairwell", root);
+            if (stairTiles.Count != (end - start + 1) * (right - left + 1))
+                throw new InvalidDataException($"{upper.Name} needs a rectangular stair run.");
+            for (int x = left; x <= right; x++)
+            {
+                if (!IsLanding(upper.At(x, start - 1)) || !IsLanding(lower.At(x, end + 1)))
+                    throw new InvalidDataException($"{upper.Name} stairs need walkable landings on both floors.");
+            }
+            if (needsCeilingOpening)
+            {
+                for (int z = 0; z < lower.Depth; z++)
+                for (int x = 0; x < lower.Width; x++)
+                {
+                    bool belowStair = upper.At(x, z) == 'S';
+                    if ((lower.At(x, z) == 'R') != belowStair)
+                        throw new InvalidDataException($"{lower.Name} ceiling opening must match {upper.Name} stairs at ({x}, {z}).");
+                }
+            }
+            collisionRoot = Node(needsCeilingOpening ? "Patient wing stairwell" : "Stairwell", root);
             float width = right - left + 1;
             float length = end - start + 1;
             Vector3 top = new Vector3((left + right) / 2f, upper.Height, start - .5f);
             Vector3 bottom = new Vector3(top.x, lower.Height, end + .5f);
             Quaternion slant = Quaternion.LookRotation(bottom - top);
+            float stairHeight = upper.Height - lower.Height;
             Box("Stair movement ramp", (top + bottom) / 2 + slant * Vector3.down * .09f,
                 new Vector3(width, .18f, Vector3.Distance(top, bottom) + .02f), null, true, slant);
 
-            int steps = Mathf.CeilToInt((upper.Height - lower.Height) / .16f);
-            float rise = (upper.Height - lower.Height) / steps;
+            int steps = Mathf.CeilToInt(stairHeight / .16f);
+            float rise = stairHeight / steps;
             for (int step = 0; step < steps; step++)
             {
                 Vector3 p = Vector3.Lerp(top, bottom, (step + .5f) / steps);
@@ -271,10 +299,16 @@ namespace LowSignal.Editor
             foreach (int side in new[] { -1, 1 })
             {
                 float x = top.x + side * (width / 2 + .12f);
-                var wallCenter = new Vector3(x, lower.Height / 2, (top.z + bottom.z) / 2);
-                Box("Below grade stairwell wall", wallCenter, new Vector3(.24f, -lower.Height, length), plaster, true);
+                var wallCenter = new Vector3(x, lower.Height + stairHeight / 2, (top.z + bottom.z) / 2);
+                Box("Stairwell wall", wallCenter, new Vector3(.24f, stairHeight, length), plaster, true);
                 var railCenter = new Vector3(x - side * .24f, wallCenter.y + 1.03f, wallCenter.z);
                 Box("Stair handrail", railCenter, new Vector3(.06f, .08f, Vector3.Distance(top, bottom)), frame, false, slant);
+            }
+
+            if (needsCeilingOpening)
+            {
+                var wallCenter = top + new Vector3(0, -stairHeight / 2, -.12f);
+                Box("Under-stair enclosure", wallCenter, new Vector3(width + .48f, stairHeight, .24f), plaster, true);
             }
 
             for (int i = 1; i <= 3; i++)
@@ -285,6 +319,8 @@ namespace LowSignal.Editor
                 Lamp("Maintenance sconce", p + Vector3.right * .16f, SodiumLight, .9f, 4.2f);
             }
         }
+
+        static bool IsLanding(char tile) => IsInterior(tile) && tile != '#' && tile != 'W' && tile != 'S';
 
         void Box(string name, Vector3 position, Vector3 size, Material material, bool collide = false,
             Quaternion? rotation = null) => Shape(name, cube, position, size, material, collide, rotation ?? Quaternion.identity);
@@ -299,7 +335,8 @@ namespace LowSignal.Editor
             }
 
             if (material == null) return;
-            var key = new Vector3Int(Mathf.FloorToInt(position.x / Sector), position.y < -1 ? -1 : 0,
+            int floorSector = upperSectors ? 1 : position.y < -1 ? -1 : 0;
+            var key = new Vector3Int(Mathf.FloorToInt(position.x / Sector), floorSector,
                 Mathf.FloorToInt(position.z / Sector));
             if (!chunks.TryGetValue(key, out var submeshes))
             {

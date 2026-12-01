@@ -8,7 +8,7 @@ Edwin's Unity final project (Coding Minds). Planned engine: Unity 6 LTS 6000.0.8
 
 Open **`My project/`** in Unity **6000.6.7f1**. Open `Assets/_Project/Scenes/Hospital.unity`, press **Play**, and click **Deploy**.
 
-**Clean Room** starts outside St. Aldric. Pick an entrance, find the director's keycard, get past security into the basement, recover the sample case, and hold **F** at the loading dock to extract. Five guards patrol the hospital and lab. The two floors include 19 named rooms with signage, props, and lighting.
+**Clean Room** starts outside St. Aldric. Pick an entrance, find the director's keycard, get past security into the basement, recover the sample case, and hold **F** at the loading dock to extract. Five guards patrol the hospital and lab. Take the stairs at the back of Emergency to explore the optional Level 2 patient wing. The hospital has 23 named rooms across three levels.
 
 `Sandbox_Combat.unity` is still available for practicing stances, movement, and the Halden K7. See the [controls and rebuilding guide](docs/HOW-TO-PLAY-PROTOTYPE.md).
 

@@ -163,7 +163,7 @@ Use plain C# `event`s on components (`Health.OnDamaged`) plus a small static `Ga
 
 ## 6. ASCII level layouts (agent-friendly level building)
 
-The hospital floor plans live as text in `Assets/_Project/Data/Levels/hospital_L0.txt` (ground floor + parking lot) and `hospital_B1.txt` (basement lab). A menu item **Tools ▸ Level ▸ Build Hospital** (`LevelBuilder`) reads them and rebuilds the `Hospital/Generated` root in the scene, using ProBuilder graybox now and the art kit later (same layout, swapped prefabs). **Never hand-edit objects under `Generated`.** Change the text file and rebuild instead. Hand-placed things (props, lights, cover points, spawns) go under `Hospital/Authored`.
+The hospital floor plans live as text in `Assets/_Project/Data/Levels/hospital_L0.txt` (ground floor + parking lot), `hospital_L1.txt` (Level 2 patient wing), and `hospital_B1.txt` (basement lab). A menu item **Tools ▸ Level ▸ Build Hospital** (`LevelBuilder`) reads them and rebuilds the `Hospital/Generated` root in the scene, using ProBuilder graybox now and the art kit later (same layout, swapped prefabs). **Never hand-edit objects under `Generated`.** Change the text file and rebuild instead. Hand-placed things (props, lights, cover points, spawns) go under `Hospital/Authored`.
 
 Format (1 character = 1 m cell):
 
@@ -189,6 +189,7 @@ Format (1 character = 1 m cell):
 | `.` | Floor that belongs to no room (corridors get their own letter if they should be checkable) |
 | `a`–`z` | Floor that belongs to the room declared in the legend. Its bounds become the `RoomZone` |
 | `S` / `E` | Stairs / elevator shaft (connects to the same position on the other floor) |
+| `R` | Ground-floor stairwell tile with a floor and an open ceiling |
 | `P` / `1` / `2` | Player / Alpha / Bravo spawn |
 | `X` | Extraction cell |
 | `,` | Outdoor ground (parking lot) |
@@ -196,7 +197,7 @@ Format (1 character = 1 m cell):
 
 The production builder should merge runs of wall cells into longer meshes, turn door cells into door prefabs facing the open side, create `RoomZone` trigger volumes from each letter's bounds, set their `ambient`, and report unreachable rooms. Ceiling height is 3 m.
 
-The P02 implementation uses `!room <letter> | <name> | <x> <z> | <ambient>` for named anchors and fixture intensity. `!point`, `!entrance`, `!patrol`, `!prop`, and `!sign` add placements above the ASCII grid. `F` marks a parking barrier. Grid indices start at zero and increase along Unity's positive X and Z axes. The ground-floor grid defines the stair run, and the basement grid defines its landing.
+The P02 implementation uses `!room <letter> | <name> | <x> <z> | <ambient>` for named anchors and fixture intensity. `!point`, `!entrance`, `!patrol`, `!prop`, `!sign`, and `!light <x> <z> <strength>` add placements above the ASCII grid. `F` marks a parking barrier. Grid indices start at zero and increase along Unity's positive X and Z axes. The higher of each pair of grids defines the rectangular stair run with `S`. The lower grid defines the landing. Level 2 sits 3.45 m above the ground floor and its stair run requires a matching `R` opening in the ground-floor ceiling.
 
 ## 7. Editor tooling (agents should build and run these)
 
@@ -302,8 +303,8 @@ Editor verification covered stance speeds, heights and transition timing, dive d
 
 ## 15. P02 Clean Room prototype (2026-11-24)
 
-`Hospital.unity` starts the prototype encounter. `LevelBuilder` saves generated content in `Hospital/Generated` and preserves `Hospital/Authored`. `HospitalGeometry` reads the two one-metre ASCII grids plus metadata headers for room names and anchors, points, patrol pairs, signs, and props. It combines the visuals by 12 m sector and material, and bakes a `NavMeshSurface` from the separate collision volumes. The maintenance stairs use a continuous slope collider. The locked shutter carves the navigation mesh in Play Mode so guards stay on their side until the shutter opens. Each guard enables its NavMeshAgent in Start after the surface registers its baked data. The validator checks the open route to 19 room anchors and extraction and checks all five patrol paths.
+`Hospital.unity` starts the prototype encounter. `LevelBuilder` saves generated content in `Hospital/Generated` and preserves `Hospital/Authored`. `HospitalGeometry` reads the three one-metre ASCII grids plus metadata headers for room names and anchors, points, patrol pairs, signs, and props. It combines the visuals by 12 m sector and material, and bakes a `NavMeshSurface` from the separate collision volumes. Both stairwells use continuous slope colliders. The locked shutter carves the navigation mesh in Play Mode so guards stay on their side until the shutter opens. Each guard enables its NavMeshAgent in Start after the surface registers its baked data. The validator checks the open route to 23 named room anchors and extraction and checks all five patrol paths.
 
 Both playable scenes reuse the same FPS controller, K7 and GameControls. `HospitalEncounter` adapts interaction, mission objects, guard damage and UI to pure-C# `HospitalRun` rules. The mission has success, extraction without the case, and KIA outcomes with scene reload for redeployment. The light and damage cues use the existing HUD and original geometry. `HospitalGuard` adapts the pure `HospitalGuardRules` state machine to NavMesh steering, line of sight, movement and wound-free prototype damage. `HalvorsenGuard.asset` and `GameBalance.asset` expose the encounter tuning.
 
-This layout is approximately 92 m × 78 m with 19 named navigation anchors. Production T07 room trigger zones and door prefabs, baked lighting, T14 shared perception, T15 cover tactics and loot, and T19 inventory-backed mission state are pending. The standalone Mac build passed a headless startup check. Web performance and the browser build are pending H01/T02.
+This layout is approximately 92 m × 78 m with 23 named navigation anchors across the ground floor, Level 2 and the basement. Production T07 room trigger zones and door prefabs, baked lighting, T14 shared perception, T15 cover tactics and loot, and T19 inventory-backed mission state are pending. The standalone Mac build passed a headless startup check. Web performance and the browser build are pending H01/T02.

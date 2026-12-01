@@ -85,6 +85,7 @@
 !sign 64 38 180 | RADIOLOGY
 !sign 24 38 180 | EMERGENCY
 !sign 47 38 180 | RECEPTION
+!sign 32.01 35 90 | STAIRS / LEVEL 2
     FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
     F,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,F
     F,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,F
@@ -111,16 +112,16 @@
           #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
           #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
           #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
-          #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
-          #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
-          #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
-          #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
-          #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
-          #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
-          #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
-          #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
-          #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
-          #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
+          #aaaaaaaaaaaaaaaaaaRRRaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
+          #aaaaaaaaaaaaaaaaaaRRRaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
+          #aaaaaaaaaaaaaaaaaaRRRaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
+          #aaaaaaaaaaaaaaaaaaRRRaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
+          #aaaaaaaaaaaaaaaaaaRRRaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
+          #aaaaaaaaaaaaaaaaaaRRRaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
+          #aaaaaaaaaaaaaaaaaaRRRaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
+          #aaaaaaaaaaaaaaaaaaRRRaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
+          #aaaaaaaaaaaaaaaaaaRRRaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
+          #aaaaaaaaaaaaaaaaaaRRRaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
           #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
           #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#
           #aaaaaaaaaaaaaaaaaaaaaaaa#bbbbbbbbbbbbbbbbbbb#cccccccccccccccccccc#jjjjjjjjjjjj#

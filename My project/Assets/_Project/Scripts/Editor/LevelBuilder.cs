@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Linq;
 using Unity.AI.Navigation;
 using UnityEditor;
@@ -51,7 +52,7 @@ namespace LowSignal.Editor
             var markers = Child("Route markers", Vector3.zero, generated);
             var rooms = Child("Room navigation anchors", Vector3.zero, markers);
             foreach (var anchor in layout.RoomAnchors)
-                Child($"Room {rooms.childCount + 1}", anchor, rooms);
+                Child(anchor.Name, anchor.Position, rooms);
             var entrances = layout.Entrances.Select((point, index) =>
                 Child($"Entrance {index + 1}", point, markers)).ToArray();
             var lab = Child("Lab arrival", layout.Lab, markers);
@@ -121,6 +122,7 @@ namespace LowSignal.Editor
         {
             var baked = surface.navMeshData;
             if (!baked) throw new InvalidOperationException("Hospital NavMesh bake did not produce any data.");
+            baked.name = Path.GetFileNameWithoutExtension(NavMeshPath);
             var existing = AssetDatabase.LoadAssetAtPath<NavMeshData>(NavMeshPath);
             if (!existing)
             {

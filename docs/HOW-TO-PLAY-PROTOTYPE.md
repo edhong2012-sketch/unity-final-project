@@ -12,7 +12,9 @@ Open `My project` in Unity, then open `Assets/_Project/Scenes/Hospital.unity`. P
 
 Guards investigate nearby footsteps and gunfire. A lit flashlight helps you see around corners and makes you easier to spot. Guards visibly raise their weapons before firing. The mission uses the same reload and magazine-check controls as the firing range.
 
-To regenerate the hospital, save current scene edits and use **Tools > Level > Build Hospital**, then **Validate Hospital**. The builder uses the two ASCII plans in `Assets/_Project/Data/Levels/`.
+For the optional Level 2 patient wing, enter through Emergency and take the stairs at the back of the department. The stairs return to Emergency.
+
+To regenerate the hospital, save current scene edits and use **Tools > Level > Build Hospital**, then **Validate Hospital**. The builder uses the three ASCII plans in `Assets/_Project/Data/Levels/`.
 
 ## Firing range
 

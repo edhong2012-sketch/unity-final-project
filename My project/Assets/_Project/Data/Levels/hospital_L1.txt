@@ -1,0 +1,62 @@
+!room a | Patient Ward | 21 30 | 0.19
+!room b | Isolation Ward | 25 31 | 0.11
+!room c | Rehabilitation | 36 30 | 0.21
+!room e | Staff Supplies | 44 32 | 0.14
+!light 23 24 0.23
+!light 30 24 0.26
+!light 37 24 0.23
+!light 45 24 0.20
+!prop bed 20 28 0
+!prop bed 20 34 180
+!prop bed 26 34 180
+!prop trolley 26 28 0
+!prop bench 37 35 0
+!prop bench 38 28 90
+!prop trolley 34 34 0
+!prop shelves 43 35 180
+!prop shelves 46 35 180
+!prop counter 46 29 90
+!sign 21 26 0 | PATIENT WARD
+!sign 25 26 0 | ISOLATION
+!sign 36 26 0 | REHABILITATION
+!sign 44 26 0 | STAFF SUPPLIES
+!sign 30 22 180 | LEVEL 2 / PATIENT WING
+!sign 32 27 90 | DOWN TO EMERGENCY
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                  ################################
+                  #..............................#
+                  #..............................#
+                  #..............................#
+                  ##===#===##SSS###===#####===####
+                  #aaaa#bbbb#SSS#ccccccc#eeeeeeee#
+                  #aaaa#bbbb#SSS#ccccccc#eeeeeeee#
+                  #aaaa#bbbb#SSS#ccccccc#eeeeeeee#
+                  #aaaa#bbbb#SSS#ccccccc#eeeeeeee#
+                  #aaaa#bbbb#SSS#ccccccc#eeeeeeee#
+                  #aaaa#bbbb#SSS#ccccccc#eeeeeeee#
+                  #aaaa#bbbb#SSS#ccccccc#eeeeeeee#
+                  #aaaa#bbbb#SSS#ccccccc#eeeeeeee#
+                  #aaaa#bbbb#SSS#ccccccc#eeeeeeee#
+                  #aaaa#bbbb#####ccccccc#eeeeeeee#
+                  ##W#W##W########W#W#W###W#W#W#W#
