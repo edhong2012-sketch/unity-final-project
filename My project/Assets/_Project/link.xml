@@ -1,0 +1,8 @@
+<linker>
+  <!-- Keep Newtonsoft JSON reflection targets when IL2CPP strips code (TECH section 8). -->
+  <assembly fullname="Newtonsoft.Json" preserve="all"/>
+  <assembly fullname="Game.Core" preserve="all"/>
+  <assembly fullname="UnityEngine.WebGLModule">
+    <type fullname="UnityEngine.WebGLInput" preserve="all"/>
+  </assembly>
+</linker>

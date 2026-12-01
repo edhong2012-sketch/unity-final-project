@@ -4,7 +4,7 @@ You are building **LOW SIGNAL** (working title), a single-player tactical FPS in
 
 ## Current checkout (updated 2026-11-30)
 
-- The repository root holds these instructions and `docs/`. The actual Unity project is **`My project/`**; its `ProjectSettings/ProjectVersion.txt` specifies **6000.6.7f1**. The planned engine remains 6000.0.81f1 (DECISIONS D4). This difference has not been approved as a permanent migration. Work with the existing project; do not move it or change editor/package versions without human direction.
+- The repository root holds these instructions and `docs/`. The actual Unity project is **`My project/`**; its `ProjectSettings/ProjectVersion.txt` specifies **6000.6.7f1**. Edwin chose to keep 6000.6.7f1 on 2026-12-01 (DECISIONS D4). Do not move the project or change editor/package versions without human direction.
 - Asset paths in these rules are relative to the Unity project, so our files currently go in `My project/Assets/_Project/`.
 - **P03 adds the Operations title, loadout, survival and injury systems.** Start in `Assets/_Project/Scenes/MainMenu.unity` or rebuild it through **Tools ▸ Operations ▸ Build Title**. See `docs/OPERATIONS-UPDATE.md` for the feature checklist.
 - **P02 adds a playable Clean Room prototype:** open `Assets/_Project/Scenes/Hospital.unity`, then Play and Deploy. The 23-room hospital and five guards are rebuilt with **Tools ▸ Level ▸ Build Hospital** and checked with **Validate Hospital**. The three ASCII plans under `Data/Levels` drive the generated map. Level 2 is an optional patient wing reached by stairs from Emergency. Production T07/T14/T15/T19 work remains pending.

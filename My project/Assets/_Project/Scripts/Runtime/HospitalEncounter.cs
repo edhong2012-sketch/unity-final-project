@@ -68,7 +68,7 @@ namespace LowSignal
         {
             launchedFromMenu = OperationsMenu.ConsumeDeployment();
             survival = launchedFromMenu && OperationsMenu.Mode == OperationMode.Survival;
-            supplies = new RaidSupplies(transform, guards);
+            supplies = new RaidSupplies(transform, guards, SceneMaterial(sample));
             var gasMarker = new GameObject("Contaminated air");
             gasMarker.transform.SetParent(sample.parent, true);
             gasMarker.transform.position = sample.position + Vector3.up * 1.15f;
@@ -91,6 +91,12 @@ namespace LowSignal
             var ui = new DeskUi(player.rec.font);
             ui.Button(player.pausePanel.transform, "Main Menu", new Rect(50, 620, 225, 48), ReturnToMenu);
             if (launchedFromMenu) StartOrRestart();
+        }
+
+        internal static Material SceneMaterial(Transform source)
+        {
+            var renderer = source ? source.GetComponentInChildren<Renderer>(true) : null;
+            return renderer ? renderer.sharedMaterial : null;
         }
 
         public void ReturnToMenu()

@@ -9,7 +9,7 @@ Source: `Edwin Unity Final Project.pdf` (design text plus 5 mood images), follow
 | D1 | Who builds | **AI agents (Codex / Claude Code) write the code and make the assets.** Julian and Edwin direct and playtest. |
 | D2 | Timeline | **5 weeks** (Nov 2 → about Dec 6, 2026). |
 | D3 | Scope | **Vertical slice + Survival:** 1 map, 1 story mission, Survival on the same map, the full combat model, squad, menu hub with Storage/Loadout/Game Start. Apartment and extra maps are stretch goals. |
-| D4 | Engine | **Unity 6 LTS 6000.0.81f1 + URP.** |
+| D4 | Engine | **Unity 6000.6.7f1 + URP** (the version `My project/` uses). Changed from the planned 6000.0.81f1 by Edwin on 2026-12-01. |
 | D5 | Art | **AI-made assets through Blender MCP.** Rigs and animations through Mixamo, with a CC0 base humanoid. |
 | D6 | Audio | Free CC0 / royalty-free packs + freesound + generated UI sounds. |
 | D7 | Platforms | **Mac + Web.** Web is **required** (every milestone must run in a browser), hosted on itch.io. |
@@ -59,3 +59,7 @@ Source: `Edwin Unity Final Project.pdf` (design text plus 5 mood images), follow
 Edwin requested a grey title menu with Storage, Gear Shop and Customization on the left, plus Operations at the bottom right. The local Mission and Survival choices each go through map selection and a pre-deployment loadout. Customization and Online are placeholders.
 
 The gameplay HUD now includes arm and leg stamina, a color-coded body silhouette, and adjacent active debuff indicators. The silhouette is a condition display. The no-health-bars rule remains in force. See [the request checklist](OPERATIONS-UPDATE.md) and [GDD §15](GDD.md#15-operations-and-injury-update).
+
+### 2026-12-01 — Editor version and pace
+
+Edwin chose to stay on Unity 6000.6.7f1, the editor the project already uses, including for Web builds. The 6000.0.81f1 migration is dropped. Edwin also asked agents to work through the whole roadmap at a basic level without stopping between tasks, and approved the P03 Operations update after testing it.

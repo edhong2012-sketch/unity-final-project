@@ -29,11 +29,15 @@ namespace LowSignal
         }
 
         readonly List<Source> sources = new();
+        readonly Material material;
         Source target;
         float heldFor;
 
-        public RaidSupplies(Transform encounter, HospitalGuard[] guards)
+        // Runtime primitives get the pipeline default material, which Web builds strip.
+        // Callers pass a scene material so the cases render.
+        public RaidSupplies(Transform encounter, HospitalGuard[] guards, Material sceneMaterial)
         {
+            material = sceneMaterial;
             var roomRoot = encounter.parent.Find("Route markers/Room navigation anchors");
             Add(roomRoot, "Reception", "Desk drawer", RaidItem.Bandage);
             Add(roomRoot, "Emergency", "Medical case", RaidItem.Medkit, RaidItem.Bandage);
@@ -55,6 +59,7 @@ namespace LowSignal
             container.transform.localPosition = new Vector3(.6f, .33f, -.55f);
             container.transform.localScale = new Vector3(.72f, .52f, .50f);
             var renderer = container.GetComponent<Renderer>();
+            if (material) renderer.sharedMaterial = material;
             var tint = new MaterialPropertyBlock();
             tint.SetColor("_BaseColor", label == "Medical case" ? new Color(.45f, .16f, .15f) : new Color(.22f, .27f, .22f));
             renderer.SetPropertyBlock(tint);

@@ -51,11 +51,8 @@ namespace LowSignal.Editor
             AssetDatabase.SaveAssets();
         }
 
-        static EditorBuildSettingsScene[] Ordered(EditorBuildSettingsScene[] current) => new[]
-            {
-                new EditorBuildSettingsScene(OperationsMenu.MenuScene, true),
-                new EditorBuildSettingsScene(OperationsMenu.HospitalScene, true)
-            }.Concat(current.Where(scene =>
-                scene.path != OperationsMenu.MenuScene && scene.path != OperationsMenu.HospitalScene)).ToArray();
+        static EditorBuildSettingsScene[] Ordered(EditorBuildSettingsScene[] current) =>
+            BuildScripts.Scenes.Select(path => new EditorBuildSettingsScene(path, true))
+                .Concat(current.Where(scene => !BuildScripts.Scenes.Contains(scene.path))).ToArray();
     }
 }

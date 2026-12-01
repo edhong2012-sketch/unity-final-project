@@ -27,11 +27,11 @@ Status legend: `[ ]` todo · `[~]` in progress (add who and the date) · `[x]` d
 
 ## Operations playtest update
 
-- [~] **P03 — Operations, inventory and injuries** (Codex, 2026-11-30; Claude Code, 2026-12-01). Live checklist in [OPERATIONS-UPDATE.md](OPERATIONS-UPDATE.md). The standalone prototype spans portions of T06, T10–T13 and T21–T23. The full production criteria below still apply.
+- [x] **P03 — Operations, inventory and injuries** (Codex, 2026-11-30; Claude Code, 2026-12-01; approved by Edwin 2026-12-01). Live checklist in [OPERATIONS-UPDATE.md](OPERATIONS-UPDATE.md). The standalone prototype spans portions of T06, T10–T13 and T21–T23. The full production criteria below still apply.
 
 ## Week 1 — Foundation and feel (Nov 2–8)
 
-- [ ] **H01 — Install Web Build Support** for Unity `6000.0.81f1` in Unity Hub. *Blocks T02.* Installed for the current editor 6000.6.7f1 on 2026-12-01, which unblocks T02 on the current project. Tick this once the editor version decision is made.
+- [x] **H01 — Install Web Build Support** for the project editor, 6000.6.7f1 (2026-12-01, DECISIONS D4).
 - [x] **T01 — Project bootstrap** (Codex, 2026-11-09; existing nested project retained per AGENTS.md)
   - Bootstrap the existing Unity URP project in **`My project/`** per the current checkout instructions. The originally planned root layout / 6000.0.81f1 remains a pending human decision; this task does not approve migration.
   - Packages: Input System, AI Navigation, ProBuilder, Test Framework, Newtonsoft JSON, `com.unity.pipeline` (`unity pipeline install`).
@@ -41,7 +41,7 @@ Status legend: `[ ]` todo · `[~]` in progress (add who and the date) · `[x]` d
   - `GameControls.inputactions` with every binding in GDD §3.4.
   - One trivial EditMode test.
   - **Done when:** the project opens with zero console errors, `unity status` reports `ready`, the EditMode test passes, and `.gitignore` keeps `Library/` out of git.
-- [ ] **T02 — Build pipeline** *(needs T01, H01)*
+- [~] **T02 — Build pipeline** (Claude Code, 2026-12-01) *(needs T01, H01)*
   - `BuildScripts.BuildMac/BuildWeb` (menu items + `-executeMethod`).
   - Custom WebGL template with click-to-start / focus overlay.
   - Web settings per TECH §8.

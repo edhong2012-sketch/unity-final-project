@@ -56,3 +56,6 @@ test-results.xml
 /My project/[Bb]uilds/
 /My project/[Uu]ser[Ss]ettings/
 /My project/.vs/
+
+# Burst output written by Web builds
+/My project/Data/

@@ -67,7 +67,9 @@ namespace LowSignal
             hud = new RaidHud(this, hospital);
             hud.Update(1, 1, Condition, false);
 #if UNITY_WEBGL && !UNITY_EDITOR
-            WebGLInput.stickyCursorLock = false;
+            // WebGLInput is in an engine module our assemblies do not reference; link.xml keeps it.
+            System.Type.GetType("UnityEngine.WebGLInput, UnityEngine.WebGLModule")
+                ?.GetProperty("stickyCursorLock")?.SetValue(null, false);
 #endif
             UpdateHeadBobLabel();
         }

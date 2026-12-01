@@ -15,6 +15,8 @@ namespace LowSignal
             grenade.name = "Blast grenade";
             grenade.transform.position = player.eye.position + direction * .4f;
             grenade.transform.localScale = Vector3.one * .13f;
+            var material = HospitalEncounter.SceneMaterial(player.gun);
+            if (material) grenade.GetComponent<Renderer>().sharedMaterial = material;
             Physics.IgnoreCollision(grenade.GetComponent<Collider>(), player.GetComponent<CharacterController>());
             var rigidbody = grenade.AddComponent<Rigidbody>();
             rigidbody.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
