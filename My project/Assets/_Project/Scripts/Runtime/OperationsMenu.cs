@@ -133,8 +133,8 @@ namespace LowSignal
         public void ShowTitle()
         {
             Screen("Title");
-            ui.Text(content, "LOW", new Rect(44, 137, 540, 104), 98, style: FontStyles.Bold);
-            ui.Text(content, "SIGNAL", new Rect(44, 228, 540, 104), 98, style: FontStyles.Bold);
+            ui.Text(content, "LOW", new Rect(44, 120, 700, 130), 98, style: FontStyles.Bold).overflowMode = TextOverflowModes.Overflow;
+            ui.Text(content, "SIGNAL", new Rect(44, 222, 700, 130), 98, style: FontStyles.Bold).overflowMode = TextOverflowModes.Overflow;
             ui.Button(content, "Storage", new Rect(50, 400, 292, 55), ShowStorage);
             ui.Button(content, "Gear Shop", new Rect(50, 465, 292, 55), ShowShop);
             ui.Button(content, "Customization", new Rect(50, 530, 292, 55), null);

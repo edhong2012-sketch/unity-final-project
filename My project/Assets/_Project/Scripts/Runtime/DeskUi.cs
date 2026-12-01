@@ -65,7 +65,7 @@ namespace LowSignal
             label.color = color ?? Foreground;
             label.raycastTarget = false;
             label.textWrappingMode = TextWrappingModes.NoWrap;
-            label.overflowMode = TextOverflowModes.Ellipsis;
+            label.overflowMode = TextOverflowModes.Truncate; // the prototype font has no ellipsis glyph
             return label;
         }
 
@@ -75,7 +75,8 @@ namespace LowSignal
             var image = rect.gameObject.AddComponent<Image>();
             var button = rect.gameObject.AddComponent<Button>();
             button.targetGraphic = image;
-            button.colors = new ColorBlock
+            button.interactable = clicked != null;
+            var colors = new ColorBlock
             {
                 normalColor = primary ? new Color(.31f, .36f, .32f) : new Color(.225f, .24f, .25f),
                 highlightedColor = new Color(.38f, .41f, .42f),
@@ -83,11 +84,14 @@ namespace LowSignal
                 pressedColor = new Color(.46f, .51f, .46f),
                 disabledColor = new Color(.14f, .15f, .16f),
                 colorMultiplier = 1,
-                fadeDuration = .12f
+                fadeDuration = 0
             };
+            // Apply the first tint instantly so rebuilt screens do not fade in from white.
+            button.colors = colors;
+            colors.fadeDuration = .12f;
+            button.colors = colors;
             Text(rect, text, new Rect(0, 0, 1280, 720), titleSize, clicked == null ? Muted : Foreground,
                 FontStyles.Bold).margin = new Vector4(16, 0, 10, 0);
-            button.interactable = clicked != null;
             if (clicked != null) button.onClick.AddListener(() => clicked());
             return button;
         }

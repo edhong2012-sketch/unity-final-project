@@ -44,13 +44,18 @@ namespace LowSignal.Editor
 
         internal static void RegisterScenes()
         {
-            var existing = EditorBuildSettings.scenes.Where(scene =>
-                scene.path != OperationsMenu.MenuScene && scene.path != OperationsMenu.HospitalScene);
-            EditorBuildSettings.scenes = new[]
+            // Unity 6 keeps a global scene list (ProjectSettings/EditorBuildSettings.asset) and a
+            // per-profile list. Write both so the tracked list and the active profile agree.
+            EditorBuildSettings.globalScenes = Ordered(EditorBuildSettings.globalScenes);
+            EditorBuildSettings.scenes = Ordered(EditorBuildSettings.scenes);
+            AssetDatabase.SaveAssets();
+        }
+
+        static EditorBuildSettingsScene[] Ordered(EditorBuildSettingsScene[] current) => new[]
             {
                 new EditorBuildSettingsScene(OperationsMenu.MenuScene, true),
                 new EditorBuildSettingsScene(OperationsMenu.HospitalScene, true)
-            }.Concat(existing).ToArray();
-        }
+            }.Concat(current.Where(scene =>
+                scene.path != OperationsMenu.MenuScene && scene.path != OperationsMenu.HospitalScene)).ToArray();
     }
 }

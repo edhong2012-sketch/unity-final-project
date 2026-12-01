@@ -38,7 +38,7 @@ namespace LowSignal
             legs = Stamina("LEGS", 617);
             arms = Stamina("ARMS", 649);
             if (!hasBody) return;
-            ui.Panel(hud, "Body backing", new Rect(1090, 20, 164, 129), new Color(.06f, .07f, .075f, .9f));
+            ui.Panel(hud, "Body backing", new Rect(1040, 20, 214, 129), new Color(.06f, .07f, .075f, .9f));
             for (int i = 0; i < regions.Length; i++)
                 regions[i] = ui.Panel(hud, ((BodyRegion)i).ToString(), BodyShapes[i], DeskUi.Accent).GetComponent<Image>();
             pain = Badge("!  Pain", 29);
@@ -56,7 +56,7 @@ namespace LowSignal
         }
 
         TMP_Text Badge(string label, int y) => ui.Text(hud, label,
-            new Rect(1101, y, 82, 23), 17, new Color(1f, .65f, .46f), FontStyles.Bold);
+            new Rect(1050, y, 128, 23), 17, new Color(1f, .65f, .46f), FontStyles.Bold);
 
         public void Update(float armValue, float legValue, BodyCondition body, bool visible)
         {

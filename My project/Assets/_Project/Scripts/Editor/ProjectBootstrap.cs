@@ -15,6 +15,7 @@ namespace LowSignal.Editor
     public static class ProjectBootstrap
     {
         const string Root = "Assets/_Project/";
+        const string PostProcessDataPath = "Packages/com.unity.render-pipelines.universal/Runtime/Data/PostProcessData.asset";
         static readonly string[] Scenes = { "Boot", "MainMenu", "Hospital", "Sandbox_Combat", "Sandbox_AI" };
         static readonly string[] Presets = { "Web_Low", "Web_Medium", "Mac_High" };
 
@@ -116,6 +117,9 @@ namespace LowSignal.Editor
                 var rendererSettings = new SerializedObject(renderer);
                 rendererSettings.FindProperty("m_RenderingMode").intValue = 0; // Forward, not Forward+.
                 rendererSettings.ApplyModifiedPropertiesWithoutUndo();
+                // Without post-process data URP skips the pain, shock and gas volume effects.
+                renderer.postProcessData = AssetDatabase.LoadAssetAtPath<PostProcessData>(PostProcessDataPath);
+                EditorUtility.SetDirty(renderer);
                 var pipelinePath = Root + "Rendering/" + Presets[i] + ".asset";
                 var pipeline = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>(pipelinePath);
                 if (!pipeline)
@@ -186,6 +190,8 @@ namespace LowSignal.Editor
                 var renderer = AssetDatabase.LoadAssetAtPath<UniversalRendererData>(Root + "Rendering/" + Presets[i] + "_Renderer.asset");
                 if (!renderer || new SerializedObject(renderer).FindProperty("m_RenderingMode").intValue != 0 || renderer.rendererFeatures.Count != 0)
                     throw new InvalidOperationException("Expected Forward renderer without effects: " + Presets[i]);
+                if (!renderer.postProcessData)
+                    throw new InvalidOperationException("Post-processing disabled on renderer: " + Presets[i]);
                 if (pipeline.supportsMainLightShadows || !pipeline.supportsAdditionalLightShadows ||
                     (i < 2 && pipeline.additionalLightsShadowmapResolution != 1024))
                     throw new InvalidOperationException("Invalid shadow settings: " + Presets[i]);

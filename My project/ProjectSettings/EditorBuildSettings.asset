@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_Project/Scenes/MainMenu.unity
+    guid: d04766a7fe2594f71a0e132fe90686b4
+  - enabled: 1
     path: Assets/_Project/Scenes/Hospital.unity
     guid: b62f747a8b1624587a57df5a808803ef
   - enabled: 1
