@@ -51,6 +51,47 @@ namespace LowSignal.Editor
             return new[] { guard, officer, technician };
         }
 
+        // Alpha (K7) and Bravo (Mercer 12P), GDD 8.4: fixed kits, vest and helmet.
+        public static HospitalGuardDef[] LoadTeammates()
+        {
+            var guard = LoadDefinition();
+            HospitalGuardDef Mate(string name, Color color, float damage, float interval, float range) =>
+                LoadDefinition(AssetRoot + $"Data/Archetypes/Teammate{name}.asset", def =>
+                {
+                    EditorUtility.CopySerialized(guard, def);
+                    def.displayName = name;
+                    def.uniformColor = color;
+                    def.damage = damage;
+                    def.attackInterval = interval;
+                    def.attackRange = range;
+                    def.closeAccuracy = .75f;
+                    def.farAccuracy = .35f;
+                    def.helmetId = "armor.helmet.patrol";
+                    def.vestId = "armor.vest.plate";
+                    def.weaponId = name == "Alpha" ? "wpn.halden_k7" : "wpn.mercer_12p";
+                });
+            return new[] { Mate("Alpha", new Color(.24f, .3f, .22f), 22f, .7f, 24f), Mate("Bravo", new Color(.3f, .27f, .2f), 45f, 1.4f, 14f) };
+        }
+
+        // Builds a guard-shaped body, then swaps the guard brain for a teammate brain.
+        public static Teammate BuildTeammate(Transform parent, Vector3 position, FpsPrototype player, HospitalGuardDef definition, int slot)
+        {
+            var guard = Build(parent, position, position + Vector3.forward, player, definition, definition.displayName);
+            var serialized = new SerializedObject(guard);
+            Transform Field(string name) => serialized.FindProperty(name).objectReferenceValue as Transform;
+            var body = Field("body");
+            var torso = Field("upperBody");
+            var arms = Field("arms");
+            var left = Field("leftLeg");
+            var right = Field("rightLeg");
+            var flash = serialized.FindProperty("flash").objectReferenceValue as GameObject;
+            var go = guard.gameObject;
+            Object.DestroyImmediate(guard);
+            var mate = go.AddComponent<Teammate>();
+            mate.Configure(player, definition, definition.displayName, slot, body, torso, arms, left, right, flash);
+            return mate;
+        }
+
         static HospitalGuardDef LoadDefinition(string path, System.Action<HospitalGuardDef> create)
         {
             var definition = AssetDatabase.LoadAssetAtPath<HospitalGuardDef>(path);

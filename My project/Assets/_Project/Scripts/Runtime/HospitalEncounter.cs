@@ -1,3 +1,4 @@
+using System.Linq;
 using LowSignal.Core;
 using TMPro;
 using UnityEngine;
@@ -114,6 +115,13 @@ namespace LowSignal
                 return;
             }
 
+            if (!deployed)
+            {
+                RoomZone.ResetChecks();
+                int index = 0;
+                foreach (var mate in Teammate.Active.ToArray())
+                    mate.Deploy(player.transform.position - player.transform.forward * 1.5f + player.transform.right * (index++ == 0 ? -1.2f : 1.2f));
+            }
             deployed = true;
             player.Resume();
         }
@@ -285,6 +293,7 @@ namespace LowSignal
                 if (prompt != null) text += "\n" + prompt;
                 if (found != null) player.OpenInventory(found);
             }
+            if (player.Squad?.Prompt != null) text += "\n" + player.Squad.Prompt;
             if (InGas) text += "\nContaminated air";
             player.objective.text = text;
             flashTime = Mathf.Max(0, flashTime - dt);

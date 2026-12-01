@@ -73,6 +73,11 @@ namespace LowSignal.Editor
                     $"{def.displayName} {index + 1:00}");
             }).ToArray();
 
+            var squadRoot = Child("Squad", Vector3.zero, authoredRun);
+            var mates = HospitalGuardBuilder.LoadTeammates();
+            for (int i = 0; i < mates.Length; i++)
+                HospitalGuardBuilder.BuildTeammate(squadRoot, layout.Spawn + new Vector3(i == 0 ? -1.2f : 1.2f, 0, -1.5f), player, mates[i], i);
+
             var encounter = authoredRun.gameObject.AddComponent<HospitalEncounter>();
             encounter.Configure(player, entrances, keycard, gate, lab, sample, extraction, guards);
             player.AttachHospital(encounter);

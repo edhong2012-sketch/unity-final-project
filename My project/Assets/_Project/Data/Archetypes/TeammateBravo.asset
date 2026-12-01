@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54c30e544f99546a1a9336e36a9fac1e, type: 3}
+  m_Name: TeammateBravo
+  m_EditorClassIdentifier: Game.Core::LowSignal.Core.HospitalGuardDef
+  displayName: Bravo
+  uniformColor: {r: 0.3, g: 0.27, b: 0.2, a: 1}
+  flees: 0
+  lootTable: enemy.guard
+  weaponId: wpn.mercer_12p
+  helmetId: armor.helmet.patrol
+  vestId: armor.vest.plate
+  penetration: 15
+  flashStunSeconds: 4
+  sightRange: 35
+  fieldOfView: 110
+  noticeSeconds: 1.15
+  detectionDecay: 0.55
+  distanceExposureFloor: 0.23
+  crouchExposure: 0.65
+  proneExposure: 0.4
+  sprintExposure: 1.45
+  flashlightExposure: 1.7
+  darkExposure: 0.35
+  shotHearingRadius: 32
+  sprintHearingRadius: 15
+  walkHearingRadius: 6
+  crouchHearingRadius: 3
+  proneHearingRadius: 1
+  hearingHeight: 2.4
+  footstepSeconds: 0.48
+  footstepMinSpeed: 0.15
+  patrolSpeed: 1.5
+  searchSpeed: 2.35
+  investigateSeconds: 6
+  searchSeconds: 7.5
+  routeUpdateSeconds: 0.25
+  sampleRadius: 1.2
+  stoppingDistance: 0.45
+  searchTurnSpeed: 90
+  aimTurnSpeed: 400
+  durability: 65
+  attackRange: 14
+  warningSeconds: 1.05
+  attackInterval: 1.4
+  damage: 45
+  closeAccuracy: 0.75
+  farAccuracy: 0.35
+  crouchAccuracy: 0.8
+  proneAccuracy: 0.65
+  sprintAccuracy: 0.65
+  flashSeconds: 0.07
+  flinchSeconds: 0.23

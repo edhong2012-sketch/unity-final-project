@@ -26,6 +26,9 @@ namespace LowSignal
         readonly TMP_Text pain, bleeding, lungs, shock;
         RectTransform inventory;
         MedicalDef treatment;
+        TMP_Text radio, wheelTarget;
+        RectTransform wheel;
+        Button[] wheelOptions;
         Image whiteout;
         string feedback;
 
@@ -48,6 +51,19 @@ namespace LowSignal
             lungs = Badge("~  Lungs", 83);
             shock = Badge("*  Shock", 110);
             whiteout = ui.Panel(canvas, "Flash whiteout", new Rect(0, 0, 1280, 720), new Color(1, 1, 1, 0)).GetComponent<Image>();
+            radio = ui.Text(hud, "", new Rect(300, 560, 680, 30), 19, DeskUi.Accent, alignment: TextAlignmentOptions.Center);
+            wheel = ui.Box(canvas, "Command wheel", new Rect(0, 0, 1280, 720));
+            wheelTarget = ui.Text(wheel, "", new Rect(540, 345, 200, 30), 18, DeskUi.Foreground, FontStyles.Bold, TextAlignmentOptions.Center);
+            wheelOptions = new Button[SquadController.Orders.Length];
+            for (int i = 0; i < wheelOptions.Length; i++)
+            {
+                float angle = i * 72f * Mathf.Deg2Rad;
+                var center = new Vector2(640 + Mathf.Sin(angle) * 170, 360 - Mathf.Cos(angle) * 150);
+                wheelOptions[i] = ui.Button(wheel, SquadController.Label(SquadController.Orders[i]),
+                    new Rect(center.x - 95, center.y - 22, 190, 44), () => { }, titleSize: 18);
+                wheelOptions[i].interactable = false;
+            }
+            wheel.gameObject.SetActive(false);
             ui.Button(player.pausePanel.transform, "Inventory  [Tab]", new Rect(916, 620, 314, 48), player.ToggleInventory);
         }
 
@@ -60,6 +76,17 @@ namespace LowSignal
 
         TMP_Text Badge(string label, int y) => ui.Text(hud, label,
             new Rect(1050, y, 128, 23), 17, new Color(1f, .65f, .46f), FontStyles.Bold);
+
+        public void Squad(SquadController squad, string line)
+        {
+            if (radio) radio.text = line ?? "";
+            if (!wheel || squad == null) return;
+            wheel.gameObject.SetActive(squad.WheelOpen);
+            if (!squad.WheelOpen) return;
+            wheelTarget.text = "Order  /  " + squad.Target;
+            for (int i = 0; i < wheelOptions.Length; i++)
+                wheelOptions[i].targetGraphic.color = i == squad.Selected ? new Color(.46f, .51f, .46f) : new Color(.14f, .15f, .16f, .92f);
+        }
 
         public void Flash(float amount)
         {

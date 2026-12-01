@@ -211,9 +211,22 @@ namespace LowSignal
                 Vector3 sightLine = player.worldCamera.transform.position - eye;
                 float distance = sightLine.magnitude;
                 bool visible = CanSee(eye, sightLine, distance);
+                // A closer visible teammate becomes the target instead of the player.
+                Teammate mate = null;
+                foreach (var candidate in Teammate.Active)
+                {
+                    if (candidate.Down || candidate.Gone) continue;
+                    Vector3 line = candidate.Eye - eye;
+                    if ((visible && line.magnitude >= distance) || !CanSee(eye, line, line.magnitude, candidate.transform)) continue;
+                    mate = candidate;
+                    sightLine = line;
+                    distance = line.magnitude;
+                    target = candidate.transform.position;
+                    visible = true;
+                }
                 var previousState = State;
-                bool shoot = rules.Tick(deltaTime, visible, distance, player.CurrentStance, player.Sprinting,
-                    player.flashlight.enabled, LightAt(target));
+                bool shoot = rules.Tick(deltaTime, visible, distance, mate ? Stance.Stand : player.CurrentStance,
+                    !mate && player.Sprinting, !mate && player.flashlight.enabled, LightAt(target));
                 if (State == HospitalGuardState.Combat && visible) lastKnownPosition = target;
                 if (previousState != State)
                 {
@@ -225,7 +238,11 @@ namespace LowSignal
                 if (shoot)
                 {
                     flashTimer = definition.flashSeconds;
-                    if (rules.AttackHits(distance, player.CurrentStance, player.Sprinting))
+                    if (mate)
+                    {
+                        if (rules.AttackHits(distance, Stance.Stand, false)) mate.ReceiveHit(definition.damage, definition.penetration);
+                    }
+                    else if (rules.AttackHits(distance, player.CurrentStance, player.Sprinting))
                         player.ReceiveHospitalHit(definition.damage, definition.penetration);
                 }
             }
@@ -261,7 +278,7 @@ namespace LowSignal
         public float Detection => rules?.Detection ?? 0f;
         public string Archetype => definition ? definition.displayName : "Guard";
 
-        bool CanSee(Vector3 eye, Vector3 sightLine, float distance)
+        bool CanSee(Vector3 eye, Vector3 sightLine, float distance, Transform targetRoot = null)
         {
             if (distance <= Mathf.Epsilon || distance > definition.sightRange) return false;
             Vector3 direction = sightLine / distance;
@@ -269,6 +286,9 @@ namespace LowSignal
                 return false;
 
             // The ray ends at the player eye. Lean and stance therefore affect what a guard can see.
+            if (targetRoot)
+                return !Physics.Raycast(eye, direction, out var hit, distance, ~(1 << player.gameObject.layer),
+                    QueryTriggerInteraction.Ignore) || hit.transform.IsChildOf(targetRoot);
             return !Physics.Raycast(eye, direction, distance, ~(1 << player.gameObject.layer),
                 QueryTriggerInteraction.Ignore);
         }

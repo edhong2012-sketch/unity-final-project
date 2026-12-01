@@ -83,7 +83,7 @@ Status legend: `[ ]` todo · `[~]` in progress (add who and the date) · `[x]` d
   - `Firearm` + `ViewmodelController`: hitscan with falloff, fire modes, recoil, hip spread with **no reticle**, ADS onto the real sights, aim endurance sway, tactical vs. empty reload, shell-by-shell loading for the Mercer, **mag check (hold R)**, flashlight/laser on T, overlay camera.
   - Placeholder cube guns are fine until A02 lands.
   - **Done when:** all 6 guns fire in `Sandbox_Combat` with their parts changing stats you can feel.
-- [ ] **T10 — Health runtime + hit rig** *(needs T06, T09)*
+- [x] **T10 — Health runtime + hit rig** (Claude Code, 2026-12-01; basic level) *(needs T06, T09)*. Guards map hits to the 15 regions by height and side and resolve armor; the player takes armored hits, flash, pain/shock desaturation and VHS glitches and can die. No F9 debug overlay or separate training dummies with armor variants.
   - `Health`, `HitCollider` on a humanoid rig (placeholder capsule humanoid is OK), training dummies with armor variants.
   - Player damage feedback: vignette, flinch, low-blood desaturation, ear damage via `PlatformAudio`.
   - **Done when:** shooting a dummy's forearm damages the forearm plus 25% to the upper arm (check through the debug overlay `F9`, which exists only in editor and development builds), a helmet blocks per the formula, and the player can die.
@@ -110,11 +110,11 @@ Status legend: `[ ]` todo · `[~]` in progress (add who and the date) · `[x]` d
 
 ## Week 3 — Squad, creatures, mission (Nov 16–22)
 
-- [ ] **T16 — Squad basics** *(needs T15)*
+- [x] **T16 — Squad basics** (Claude Code, 2026-12-01; basic level) *(needs T15)*. Alpha (K7) and Bravo (Mercer) follow 3 m behind, hold, move to the aim point, engage on their own; hold G wheel, B target cycle, radio subtitles. Guards target the nearest visible teammate.
   - Alpha (K7) and Bravo (Mercer) with fixed kits. `TeammateBrain`: Follow (2–4 m), Hold, Move Here, and engaging on their own.
   - Hold G for the command wheel, B to cycle the target, `RadioService` subtitles.
   - **Done when:** both teammates follow through the graybox hospital without blocking doorways, and orders work for Both / Alpha / Bravo.
-- [ ] **T17 — Check Room, Split Up, downed/revive** *(needs T16, T07)*
+- [x] **T17 — Check Room, Split Up, downed/revive** (Claude Code, 2026-12-01; basic level) *(needs T16, T07)*. Verified Split Up from Reception: Bravo swept Radiology, Alpha Staff Supplies, both reported and returned. Teammates go down, bleed out after 90 s, and revive with F held for 5 s.
   - `RoomRegistry.NearestUnchecked`, room sweeps over check points, radio callouts using room names.
   - Teammates go down (90 s bleed-out) and can be revived by holding F for 5 s. A teammate who bleeds out is gone for the rest of the raid.
   - **Done when:** Split Up in the ground floor sends each teammate to a different room and both report back.

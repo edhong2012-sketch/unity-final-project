@@ -35,6 +35,10 @@ namespace LowSignal
         internal bool InInventory => hud?.IsOpen == true;
         internal float FlashBlind { get; set; }
         RaidHud hud;
+        public SquadController Squad { get; private set; }
+        // Test-only: agents drive the editor while it is in the background, where focus and pointer
+        // lock are lost. When set, those two conditions no longer pause the game. Off by default.
+        public static bool KeepRunningUnfocused;
         RaidVision vision;
         MedicalDef treatment;
         BodyRegion treatmentRegion;
@@ -78,6 +82,7 @@ namespace LowSignal
                 Items = ItemDatabase.Instance;
                 Loadout = RaidSession.Carried ?? InventoryRules.BasicKit();
                 vision = new RaidVision(worldCamera);
+                Squad = new SquadController(this);
                 EquipFromLoadout();
                 ApplySettings(ProfileService.Load(balance).settings);
             }
@@ -314,7 +319,7 @@ namespace LowSignal
 
         void OnApplicationFocus(bool focus)
         {
-            if (!focus && isActiveAndEnabled) SetPaused(true);
+            if (!focus && isActiveAndEnabled && !KeepRunningUnfocused) SetPaused(true);
         }
 
         void Update()
@@ -330,7 +335,7 @@ namespace LowSignal
                 OpenInventory(null);
                 return;
             }
-            if (!InInventory && (input.Pause || Cursor.lockState != CursorLockMode.Locked))
+            if (!InInventory && (input.Pause || (Cursor.lockState != CursorLockMode.Locked && !KeepRunningUnfocused)))
             {
                 SetPaused(true);
                 return;
@@ -358,7 +363,9 @@ namespace LowSignal
                     balance.injurySaturation, balance.shockBlur);
             }
             Aiming = !InInventory && !grenadeReady && treatmentLeft == 0 && input.Aim && Fire.ReloadLeft == 0 && !motor.Diving;
-            if (!InInventory) look.Turn(input.Look);
+            Squad?.Tick(dt, !InInventory && input.CommandWheel, input.CommandWheelReleased, !InInventory && input.CycleOrderTarget,
+                input.Look, !InInventory && input.InteractHeld);
+            if (!InInventory && Squad?.WheelOpen != true) look.Turn(input.Look);
             bool sprint = !InInventory && input.Sprint && Condition?.Pain != true && Condition?.CanSprint != false && treatmentLeft == 0;
             motor.Tick(dt, InInventory ? Vector2.zero : input.Move, sprint, Aiming,
                 !InInventory && input.Crouch, !InInventory && input.ProneDive,
@@ -374,6 +381,7 @@ namespace LowSignal
             else muzzle.enabled = false;
             hud.Update(aim.Remaining, Stamina.Value, Condition, !InInventory);
             hud.Flash(FlashBlind);
+            if (hospital) hud.Squad(Squad, RadioService.Current(Time.time, balance.radioLineSeconds));
             rec.text = "<color=#d05d4d>●</color> REC  " + System.TimeSpan.FromSeconds(elapsed).ToString(@"hh\:mm\:ss");
             compass.text = $"{Mathf.Repeat(look.Yaw, 360):000}°   /   ST. ALDRIC";
             if (hospital) hospital.Tick(dt, !InInventory && input.InteractPressed, !InInventory && input.InteractHeld);
