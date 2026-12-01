@@ -5,6 +5,14 @@ namespace LowSignal.Core
     [CreateAssetMenu(menuName = "LOW SIGNAL/Prototype Hospital Guard")]
     public sealed class HospitalGuardDef : ScriptableObject
     {
+        [Header("Gear (item ids)")]
+        public string lootTable = "enemy.guard";
+        public string weaponId = "wpn.varn_p9";
+        public string helmetId = "";
+        public string vestId = "armor.vest.soft";
+        [Min(0f)] public float penetration = 15f;
+        [Min(0f)] public float flashStunSeconds = 4f;
+
         [Header("Perception")]
         [Min(.1f)] public float sightRange = 35f;
         [Range(0f, 360f)] public float fieldOfView = 110f;

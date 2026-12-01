@@ -12,6 +12,15 @@ Newest entry first. One entry per agent session. Format:
 
 ---
 
+## 2026-12-01 — T02, T05, T06, T07, T08, T09, T11, T12, T13, T21, T22 (basic level) — Claude Code
+
+- Edwin chose to stay on Unity 6000.6.7f1 and asked for the whole roadmap at a basic level without stopping between tasks (DECISIONS 2026-12-01). P03 is approved and closed.
+- Changed: `b58c1cf` T02 build scripts, Boot click-to-start, WebGL template. `ee6c200` T05 VHS renderer feature, intensity setting, glitch pulses, live date; restored `_EMISSION` on six emissive materials. `579fd27` T06 armor resolver and destroyed-region rules. `02e01a1` T07 RoomZone triggers for 23 rooms. `ba75c3d` T08 80 item defs, generator, Validate All. This commit: item-id inventory and loadout, profile v2 with migration, raid settlement, loot tables, menu hub rewrite (Storage, Gear Shop, Customization bench, Settings, Game Start), primary/sidearm weapons with parts and ammo types, three grenade types, seven medical items, guard armor and loot.
+- Verified this session: 85/85 EditMode tests, zero compile errors and warnings, Validate Foundation, Validate Hospital, Validate FPS Sandbox and the item validator. Web build (12 MB) served locally and loaded in headless Chromium: Boot, title, menu and a live raid at 60 fps with the VHS pass. Mac build ran 10 s headless without exceptions. In Play Mode: bought a K7 and suppressor, installed it on the bench (loudness 45 -> 13.5 m), equipped K7, P9, vest and rig (capacity 8, 9.0 kg), deployed, switched weapons and fired, looted a rolled desk drawer, extracted with the case: +10,000 cr, loot to storage, equipment kept, case consumed, result banner on the title.
+- Known issues: real keyboard input in raids is untested by agents (editor focus). Safari not checked. VHS cost not profiled per pass. Viewmodel is a scaled cube per class. Doors are open doorways. The flashlight works without a light part (kept for playability in the dark map). Bleeding follows the §15 local model, not the §5.3 blood pool.
+- Questions for humans: should the flashlight require the tactical light part, as GDD 6.2 implies?
+- Next step: T14 perception, T15 enemy archetypes, T16-T17 squad, T18 creatures, T20 population, T23 survival director, T24 audio.
+
 ## 2026-12-01 — P03 Operations, inventory and injuries — Claude Code
 
 - Changed in `1686f1b`: widened the LOW SIGNAL logotype and the debuff badge column so neither clips. Desk UI text now truncates without an ellipsis, because the prototype font lacks that glyph. Rebuilt buttons apply their tint instantly instead of flashing white. Found that all three URP renderers had no `PostProcessData`, so pain, shock and gas desaturation and blur never drew. Assigned URP's default data, made Bootstrap Foundation set it and Validate Foundation check it. `OperationsMenuBuilder.RegisterScenes` now writes `EditorBuildSettings.globalScenes` and the profile list, so the tracked list starts MainMenu, Hospital.

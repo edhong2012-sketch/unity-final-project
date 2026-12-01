@@ -25,6 +25,11 @@ namespace LowSignal
         public HospitalGuardState State => rules?.State ?? HospitalGuardState.Patrol;
         public Vector3 PatrolEnd => patrolEnd;
         public bool IsDown => State == HospitalGuardState.Down;
+        public string LootTable => definition ? definition.lootTable : "enemy.guard";
+        public string WeaponId => definition ? definition.weaponId : null;
+        ArmorPiece helmet, vest;
+        IRandom armorRandom;
+        float stunTimer;
 
         public void Configure(FpsPrototype target, HospitalGuardDef tuning, Vector3 start, Vector3 end,
             Transform visual, Transform torso, Transform weaponArms, Transform left, Transform right, GameObject muzzleFlash)
@@ -63,6 +68,10 @@ namespace LowSignal
             condition = new BodyCondition(player.balance);
             int seed = Mathf.RoundToInt(patrolStart.x * 397f + patrolStart.z * 101f + patrolStart.y * 347f);
             rules = new HospitalGuardRules(definition, new SeededRandom(seed + wave));
+            armorRandom = new SeededRandom(seed * 7 + wave);
+            var items = ItemDatabase.Instance;
+            helmet = items ? items.Get<ArmorDef>(definition.helmetId)?.CreatePiece() : null;
+            vest = items ? items.Get<ArmorDef>(definition.vestId)?.CreatePiece() : null;
         }
 
         void Start()
@@ -81,6 +90,15 @@ namespace LowSignal
 
         public void HearShot(Vector3 source) => Hear(source, definition ? definition.shotHearingRadius : 0f);
 
+        public void HearNoise(Vector3 source, float radius) => Hear(source, radius);
+
+        // Flashbang: the guard loses its target and stands still for a few seconds (GDD 7).
+        public void Stun(float seconds)
+        {
+            if (IsDown) return;
+            stunTimer = Mathf.Max(stunTimer, seconds);
+        }
+
         public void ResetForWave()
         {
             if (!IsDown) return;
@@ -98,7 +116,7 @@ namespace LowSignal
 
         public void ReceiveHit(float damage) => ReceiveHit(damage, transform.position + Vector3.up, transform.forward);
 
-        public void ReceiveHit(float damage, Vector3 point, Vector3 direction)
+        public void ReceiveHit(float damage, Vector3 point, Vector3 direction, float penetration = 15f)
         {
             if (rules == null || IsDown || damage <= 0f) return;
             var local = transform.InverseTransformPoint(point);
@@ -115,7 +133,16 @@ namespace LowSignal
                 ? BodyRegion.LowerBack : BodyRegion.Abdomen;
             else if (height > .23f) region = left ? BodyRegion.LeftThigh : BodyRegion.RightThigh;
             else region = left ? BodyRegion.LeftLeg : BodyRegion.RightLeg;
-            condition.Hit(region, damage);
+            bool headTop = height > .94f;
+            var armor = helmet != null && helmet.Covers(region, headTop) ? helmet : vest != null && vest.Covers(region, headTop) ? vest : null;
+            bool bleed = true;
+            if (armor != null)
+            {
+                var result = ArmorResolver.Resolve(damage, penetration, armor, armorRandom, player.balance);
+                damage = result.Damage;
+                bleed = !result.Blunt;
+            }
+            condition.Hit(region, damage, bleed);
             AfterDamage();
         }
 
@@ -171,6 +198,13 @@ namespace LowSignal
                     AfterDamage();
                     return;
                 }
+                if (stunTimer > 0f)
+                {
+                    stunTimer -= deltaTime;
+                    if (agent.isOnNavMesh) agent.isStopped = true;
+                    Animate(deltaTime);
+                    return;
+                }
                 Vector3 target = player.transform.position;
                 ListenForFootsteps(target, deltaTime);
                 Vector3 eye = transform.position + Vector3.up * (hitCollider.height * .88f);
@@ -192,7 +226,7 @@ namespace LowSignal
                 {
                     flashTimer = definition.flashSeconds;
                     if (rules.AttackHits(distance, player.CurrentStance, player.Sprinting))
-                        player.ReceiveHospitalHit(definition.damage);
+                        player.ReceiveHospitalHit(definition.damage, definition.penetration);
                 }
             }
 

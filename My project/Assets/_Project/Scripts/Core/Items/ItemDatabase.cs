@@ -9,6 +9,7 @@ namespace LowSignal.Core
     {
         public const string ResourcePath = "ItemDatabase";
         public List<ItemDef> items = new();
+        public List<LootTable> lootTables = new();
         Dictionary<string, ItemDef> byId;
 
         static ItemDatabase loaded;
@@ -26,6 +27,8 @@ namespace LowSignal.Core
         }
 
         public T Get<T>(string id) where T : ItemDef => Get(id) as T;
+
+        public LootTable Table(string id) => lootTables.Find(table => table && table.id == id);
 
         public IEnumerable<T> All<T>() where T : ItemDef
         {

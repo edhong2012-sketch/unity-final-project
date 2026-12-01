@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using LowSignal.Core;
 using UnityEngine;
 
@@ -13,7 +14,7 @@ namespace LowSignal
             public readonly HospitalGuard Guard;
             public readonly List<string> Items = new();
 
-            public Source(string name, Transform point, HospitalGuard guard, params RaidItem[] items)
+            public Source(string name, Transform point, HospitalGuard guard, IEnumerable<string> items)
             {
                 Name = name;
                 Point = point;
@@ -21,10 +22,10 @@ namespace LowSignal
                 Restock(items);
             }
 
-            public void Restock(params RaidItem[] items)
+            public void Restock(IEnumerable<string> items)
             {
                 Items.Clear();
-                foreach (var item in items) Items.Add(item.ToString());
+                Items.AddRange(items);
             }
         }
 
@@ -35,24 +36,57 @@ namespace LowSignal
 
         // Runtime primitives get the pipeline default material, which Web builds strip.
         // Callers pass a scene material so the cases render.
-        public RaidSupplies(Transform encounter, HospitalGuard[] guards, Material sceneMaterial)
+        readonly IRandom random;
+        readonly ItemDatabase database;
+
+        // Runtime primitives get the pipeline default material, which Web builds strip.
+        // Callers pass a scene material so the cases render.
+        public RaidSupplies(Transform encounter, HospitalGuard[] guards, Material sceneMaterial, IRandom rng)
         {
             material = sceneMaterial;
-            var roomRoot = encounter.parent.Find("Route markers/Room navigation anchors");
-            Add(roomRoot, "Reception", "Desk drawer", RaidItem.Bandage);
-            Add(roomRoot, "Emergency", "Medical case", RaidItem.Medkit, RaidItem.Bandage);
-            Add(roomRoot, "Staff Supplies", "Supply case", RaidItem.SurgicalKit);
-            Add(roomRoot, "Security", "Ammo case", RaidItem.Ammunition, RaidItem.Ammunition);
-            Add(roomRoot, "Records", "Weapon parts case", RaidItem.WeaponPart);
-            Add(roomRoot, "Loading Dock", "Weapon case", RaidItem.Carbine, RaidItem.Grenade);
+            random = rng;
+            database = ItemDatabase.Instance;
+            var zones = encounter.parent.Find("Room zones");
+            var anchors = encounter.parent.Find("Route markers/Room navigation anchors");
+            if (anchors)
+                foreach (Transform anchor in anchors)
+                    Add(anchor, RoomTable(anchor.name));
             foreach (var guard in guards)
-                sources.Add(new Source("Search body", guard.transform, guard, RaidItem.Ammunition, RaidItem.Bandage));
+                sources.Add(new Source("Search body", guard.transform, guard, BodyLoot(guard)));
         }
 
-        void Add(Transform rooms, string room, string label, params RaidItem[] items)
+        // Room type from the room name (GDD T20: pharmacy -> meds, security -> ammo/armor, lab -> rare).
+        static string RoomTable(string room) => room switch
         {
-            var anchor = rooms ? rooms.Find(room) : null;
-            if (!anchor) return;
+            "Emergency" or "Pharmacy" or "Nurses Station" or "Patient Ward" or "Isolation Ward" or "Rehabilitation" or "Staff Supplies" => "room.medical",
+            "Security" => "room.security",
+            "Director" or "Records" or "Reception" or "Staff Room" => "room.office",
+            "Specimen Lab" or "Cold Storage" or "Lab Control" or "Operating Theatre" or "Observation" or "Decontamination" => "room.lab",
+            "Loading Dock" or "Service Entrance" => "room.dock",
+            _ => "room.ward"
+        };
+
+        // What a guard carries is what you can loot (GDD 8.2): its gun plus a table roll.
+        List<string> BodyLoot(HospitalGuard guard)
+        {
+            var loot = Roll(guard.LootTable);
+            if (!string.IsNullOrEmpty(guard.WeaponId)) loot.Insert(0, guard.WeaponId);
+            return loot;
+        }
+
+        List<string> Roll(string table) => database?.Table(table)?.Roll(random) ?? new List<string>();
+
+        void Add(Transform anchor, string table)
+        {
+            string label = table switch
+            {
+                "room.medical" => "Medical case",
+                "room.security" => "Ammo locker",
+                "room.office" => "Desk drawer",
+                "room.lab" => "Specimen cabinet",
+                "room.dock" => "Parts crate",
+                _ => "Bedside cabinet"
+            };
             var container = GameObject.CreatePrimitive(PrimitiveType.Cube);
             container.name = label;
             container.transform.SetParent(anchor, false);
@@ -63,13 +97,13 @@ namespace LowSignal
             var tint = new MaterialPropertyBlock();
             tint.SetColor("_BaseColor", label == "Medical case" ? new Color(.45f, .16f, .15f) : new Color(.22f, .27f, .22f));
             renderer.SetPropertyBlock(tint);
-            sources.Add(new Source(label, container.transform, null, items));
+            sources.Add(new Source(label, container.transform, null, Roll(table)));
         }
 
         public void RestockGuards()
         {
             foreach (var source in sources)
-                if (source.Guard) source.Restock(RaidItem.Ammunition, RaidItem.Bandage);
+                if (source.Guard) source.Restock(BodyLoot(source.Guard));
         }
 
         public Source Search(FpsPrototype player, bool held, float dt, out string prompt)

@@ -38,6 +38,7 @@ namespace LowSignal.Editor
                 AssetDatabase.CreateAsset(database, DatabasePath);
             }
             database.items = made.OrderBy(item => item.category).ThenBy(item => item.id).ToList();
+            database.lootTables = LootTables();
             EditorUtility.SetDirty(database);
             AssetDatabase.SaveAssets();
             Validate();
@@ -74,6 +75,9 @@ namespace LowSignal.Editor
                 if (!database.All<MagazineDef>().Any(mag => mag.calibre == gun.calibre)) errors.Add(gun.id + " has no magazine");
             foreach (var mag in database.All<MagazineDef>())
                 if (!calibres.Contains(mag.calibre)) errors.Add(mag.id + " fits no gun");
+            foreach (var table in database.lootTables)
+                foreach (var entry in table.entries)
+                    if (!ids.Contains(entry.itemId)) errors.Add($"loot table {table.id} names unknown item {entry.itemId}");
             foreach (var old in new[] { "Bandage", "Medkit", "SurgicalKit", "Ammunition", "WeaponPart", "Carbine", "Grenade" })
                 if (!ids.Contains(ItemDatabase.Migrate(old))) errors.Add("migration target missing for " + old);
             if (errors.Count > 0) throw new InvalidOperationException("Item database invalid: " + string.Join("; ", errors));
@@ -274,6 +278,39 @@ namespace LowSignal.Editor
                 ("furn.clock", "Wall clock", 900), ("furn.poster", "Clinic poster", 400), ("furn.shelf", "Steel shelf", 1500), ("furn.tv", "CRT television", 3000)
             })
                 Make<ItemDef>(id, name, "Furniture for the apartment. Stored for now.", ItemCategory.Furniture, 0, value);
+        }
+
+        // Loot by room type and enemy archetype (GDD 8.2, T20). Weights are relative.
+        static List<LootTable> LootTables() => new List<LootTable>
+        {
+            Table("room.medical", 1, 3, ("med.bandage", 4, 1, 2), ("med.medkit", 2, 1, 1), ("med.splint", 2, 1, 1), ("med.hemostatic", 2, 1, 1), ("med.painkillers", 2, 1, 1), ("med.surgical", .6f, 1, 1), ("loot.morphine", 1, 1, 1)),
+            Table("room.security", 1, 3, ("mag.9mm.fmj", 4, 1, 2), ("mag.45.fmj", 2, 1, 1), ("mag.9mm.ap", 1, 1, 1), ("shells.12.buck", 2, 1, 1), ("armor.vest.soft", .8f, 1, 1), ("armor.helmet.patrol", .6f, 1, 1), ("gren.flash", 1, 1, 1), ("gren.blast", .8f, 1, 1), ("loot.radio", 1, 1, 1)),
+            Table("room.office", 1, 2, ("loot.documents", 3, 1, 1), ("loot.drive", 1.5f, 1, 1), ("loot.tablet", 1.5f, 1, 1), ("loot.watch", 1, 1, 1), ("loot.keyring", 2, 1, 1), ("med.painkillers", 1, 1, 1)),
+            Table("room.ward", 1, 2, ("med.bandage", 3, 1, 2), ("loot.morphine", 1, 1, 1), ("mag.9mm.fmj", 1, 1, 1), ("loot.radio", 1, 1, 1), ("furn.clock", .3f, 1, 1)),
+            Table("room.lab", 1, 3, ("loot.vials", 3, 1, 2), ("loot.tissue", 1, 1, 1), ("med.hemostim", 1.5f, 1, 1), ("med.surgical", 1, 1, 1), ("mag.9mm.ap", 1, 1, 1), ("mag.45.ap", 1, 1, 1), ("gren.shrapnel", 1, 1, 1)),
+            Table("room.dock", 1, 2, ("part.smg.grip_vertical", 1, 1, 1), ("part.optic.reddot", 1, 1, 1), ("part.tactical.flashlight", 1.5f, 1, 1), ("part.muzzle.compensator", 1, 1, 1), ("loot.gpu", 1, 1, 1), ("shells.12.slug", 1, 1, 1)),
+            Table("enemy.guard", 1, 2, ("mag.9mm.fmj", 4, 1, 2), ("med.bandage", 3, 1, 1), ("loot.radio", 1, 1, 1), ("gren.blast", .4f, 1, 1)),
+            Table("enemy.officer", 2, 3, ("mag.45.fmj", 3, 1, 2), ("shells.12.buck", 2, 1, 1), ("med.medkit", 1.5f, 1, 1), ("gren.flash", 1, 1, 1), ("armor.helmet.patrol", .5f, 1, 1)),
+            Table("enemy.technician", 1, 2, ("loot.vials", 2, 1, 1), ("loot.documents", 2, 1, 1), ("med.hemostim", 1, 1, 1), ("loot.drive", 1, 1, 1)),
+            Table("enemy.creature", 1, 1, ("loot.tissue", 5, 1, 1), ("med.hemostim", 1, 1, 1))
+        };
+
+        static LootTable Table(string id, int min, int max, params (string Item, float Weight, int Min, int Max)[] entries)
+        {
+            EnsureFolder("Assets/_Project/Data/Loot");
+            string path = "Assets/_Project/Data/Loot/" + id + ".asset";
+            var table = AssetDatabase.LoadAssetAtPath<LootTable>(path);
+            if (!table)
+            {
+                table = ScriptableObject.CreateInstance<LootTable>();
+                AssetDatabase.CreateAsset(table, path);
+            }
+            table.id = id;
+            table.rollsMin = min;
+            table.rollsMax = max;
+            table.entries = entries.Select(entry => new LootEntry { itemId = entry.Item, weight = entry.Weight, min = entry.Min, max = entry.Max }).ToArray();
+            EditorUtility.SetDirty(table);
+            return table;
         }
 
         static T Make<T>(string id, string name, string text, ItemCategory category, float weight, int value) where T : ItemDef

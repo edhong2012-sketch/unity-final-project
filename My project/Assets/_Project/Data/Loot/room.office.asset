@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a88c28f9135dc471baf00f0efc5cb4ad, type: 3}
+  m_Name: room.office
+  m_EditorClassIdentifier: Game.Core::LowSignal.Core.LootTable
+  id: room.office
+  rollsMin: 1
+  rollsMax: 2
+  entries:
+  - itemId: loot.documents
+    weight: 3
+    min: 1
+    max: 1
+  - itemId: loot.drive
+    weight: 1.5
+    min: 1
+    max: 1
+  - itemId: loot.tablet
+    weight: 1.5
+    min: 1
+    max: 1
+  - itemId: loot.watch
+    weight: 1
+    min: 1
+    max: 1
+  - itemId: loot.keyring
+    weight: 2
+    min: 1
+    max: 1
+  - itemId: med.painkillers
+    weight: 1
+    min: 1
+    max: 1

@@ -66,9 +66,9 @@ namespace LowSignal
 
         void Start()
         {
-            launchedFromMenu = OperationsMenu.ConsumeDeployment();
-            survival = launchedFromMenu && OperationsMenu.Mode == OperationMode.Survival;
-            supplies = new RaidSupplies(transform, guards, SceneMaterial(sample));
+            launchedFromMenu = RaidSession.ConsumeDeployment();
+            survival = launchedFromMenu && RaidSession.Mode == RaidMode.Survival;
+            supplies = new RaidSupplies(transform, guards, SceneMaterial(sample), new SeededRandom(System.Environment.TickCount));
             var gasMarker = new GameObject("Contaminated air");
             gasMarker.transform.SetParent(sample.parent, true);
             gasMarker.transform.position = sample.position + Vector3.up * 1.15f;
@@ -102,7 +102,7 @@ namespace LowSignal
         public void ReturnToMenu()
         {
             if (deployed && run.Result == HospitalResult.InProgress)
-                OperationsMenu.Complete(player.balance, HospitalResult.Killed, waves);
+                RaidSession.Complete(player.balance, HospitalResult.Killed, waves);
             SceneManager.LoadScene(OperationsMenu.MenuScene);
         }
 
@@ -136,9 +136,14 @@ namespace LowSignal
             };
         }
 
-        public void HearShot(Vector3 source)
+        public void HearShot(Vector3 source, float loudness)
         {
-            foreach (var guard in guards) guard.HearShot(source);
+            foreach (var guard in guards) guard.HearNoise(source, loudness);
+        }
+
+        public void HearNoise(Vector3 source, float radius)
+        {
+            foreach (var guard in guards) guard.HearNoise(source, radius);
         }
 
         internal void OnConditionDamage(bool flash = true)
@@ -159,7 +164,7 @@ namespace LowSignal
             if (!savedResult)
             {
                 savedResult = true;
-                OperationsMenu.Complete(player.balance, run.Result, waves);
+                RaidSession.Complete(player.balance, run.Result, waves);
             }
             player.SetPaused(true);
         }
@@ -200,10 +205,14 @@ namespace LowSignal
             else if (pressed && nearSample && run.Stage == HospitalStage.Sample)
             {
                 run.TakeSample();
+                player.Carried.Add(RaidSettlement.SampleCase);
                 sample.gameObject.SetActive(false);
                 nearSample = false;
             }
 
+            bool carrying = player.Carried.Contains(RaidSettlement.SampleCase);
+            if (run.HasSample && !carrying) run.LoseSample();
+            else if (!run.HasSample && carrying && run.Stage == HospitalStage.Sample) run.TakeSample();
             run.TickExtraction(dt, held && nearExtraction);
             if (run.Result != HospitalResult.InProgress)
             {

@@ -35,6 +35,9 @@ namespace LowSignal
             ResizeCapsule(balance.standHeight);
         }
 
+        // Total carried weight; above 20 kg it slows movement and shortens sprint (GDD 3.2).
+        public float CarriedWeightKg { get; set; }
+
         public void Tick(float dt, Vector2 move, bool sprintHeld, bool aiming, bool crouch, bool proneDive,
             float speedMultiplier = 1, float speedLimit = float.PositiveInfinity)
         {
@@ -61,7 +64,7 @@ namespace LowSignal
             }
 
             Sprinting = Sprinting && Stance == Stance.Stand && !Transitioning && !Diving;
-            float sprintTime = Sprinting ? Stamina.ConsumeSprint(dt) : 0;
+            float sprintTime = Sprinting ? Stamina.ConsumeSprint(dt, CarriedWeightKg) : 0;
             if (Sprinting && Stamina.Value <= 0) sprintExhausted = true;
             Stamina.Tick(dt - sprintTime, false);
 
@@ -69,9 +72,9 @@ namespace LowSignal
             UpdateStance(dt);
             Vector3 direction = transform.right * move.x + transform.forward * move.y;
             float moveTime = dt - Mathf.Min(dt, diveRemaining);
-            float speed = StanceRules.Speed(balance, Stance, aiming, false);
+            float speed = StanceRules.Speed(balance, Stance, aiming, false, CarriedWeightKg);
             speed = Mathf.Min(speed * speedMultiplier, speedLimit);
-            Vector3 displacement = direction * (speed * moveTime + (balance.sprint - speed) * sprintTime);
+            Vector3 displacement = direction * (speed * moveTime + (StanceRules.Speed(balance, Stance.Stand, false, true, CarriedWeightKg) - speed) * sprintTime);
 
             if (Diving)
             {

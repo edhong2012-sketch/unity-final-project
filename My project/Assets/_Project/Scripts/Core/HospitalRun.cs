@@ -46,6 +46,12 @@ namespace LowSignal.Core
                 Stage = HospitalStage.Extraction;
         }
 
+        // The case left the player's inventory (moved into a container): go back to the sample objective.
+        public void LoseSample()
+        {
+            if (Stage == HospitalStage.Extraction && Result == HospitalResult.InProgress) Stage = HospitalStage.Sample;
+        }
+
         public void TickExtraction(float dt, bool holding, bool survival = false)
         {
             if (Result != HospitalResult.InProgress) return;

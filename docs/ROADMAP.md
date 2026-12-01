@@ -79,7 +79,7 @@ Status legend: `[ ]` todo · `[~]` in progress (add who and the date) · `[x]` d
   - All `ItemDef` types (TECH §3.4), the 6 guns, about 25 parts, magazines, 5 ammo types, armor, rigs, backpacks, meds and grenades as SO assets with GDD values.
   - `WeaponStatsCalculator` + tests, `ItemDatabase` + generator, `Tools ▸ Validate ▸ All`.
   - **Done when:** validation passes and the stat tests pass.
-- [ ] **T09 — Firearms runtime** *(needs T04, T08)*
+- [x] **T09 — Firearms runtime** (Claude Code, 2026-12-01; basic level) *(needs T04, T08)*. Primary/sidearm on 1/2 built from item defs and parts, pellets, shell-by-shell Mercer reload, ammo type from the loaded magazine, fire-mode cycling only on automatic guns. Viewmodel is the placeholder cube scaled per class until A02.
   - `Firearm` + `ViewmodelController`: hitscan with falloff, fire modes, recoil, hip spread with **no reticle**, ADS onto the real sights, aim endurance sway, tactical vs. empty reload, shell-by-shell loading for the Mercer, **mag check (hold R)**, flashlight/laser on T, overlay camera.
   - Placeholder cube guns are fine until A02 lands.
   - **Done when:** all 6 guns fire in `Sandbox_Combat` with their parts changing stats you can feel.
@@ -87,13 +87,13 @@ Status legend: `[ ]` todo · `[~]` in progress (add who and the date) · `[x]` d
   - `Health`, `HitCollider` on a humanoid rig (placeholder capsule humanoid is OK), training dummies with armor variants.
   - Player damage feedback: vignette, flinch, low-blood desaturation, ear damage via `PlatformAudio`.
   - **Done when:** shooting a dummy's forearm damages the forearm plus 25% to the upper arm (check through the debug overlay `F9`, which exists only in editor and development builds), a helmet blocks per the formula, and the player can die.
-- [ ] **T11 — Grenades** *(needs T10)*
+- [x] **T11 — Grenades** (Claude Code, 2026-12-01; basic level) *(needs T10)*. Blast, shrapnel (80 fixed rays hitting real regions) and flashbang (facing and distance blind, guard stun). 3 cycles types, LMB overhand, RMB roll.
   - Blast (equal to every region, LOS-blocked), Shrapnel (80 fragment rays), Flashbang (blind/deafen by facing; AI stun hook). Throw overhand/underhand, cycle type with 3.
   - **Done when:** a prone dummy takes the same blast damage as a standing one, and shrapnel hits a dummy's facing side more.
-- [ ] **T12 — Inventory and looting** *(needs T08)*
+- [x] **T12 — Inventory and looting** (Claude Code, 2026-12-01; basic level) *(needs T08)*. `Loadout`, `InventoryRules` (pockets + rig + backpack slots, weight into the motor), loot tables per room type and enemy, bodies carry their gun. Containers are the P03 hold-F sources; no world item pickup yet.
   - `InventoryRules` (+ tests), the player `Loadout` at runtime, Tab inventory screen, `WorldItem` pickup, `LootContainer`, the two-panel loot transfer screen (game keeps running), `LootTable` rolls, weight → movement.
   - **Done when:** you can loot a container and a dead dummy, and being overweight slows you as in GDD §3.2.
-- [ ] **T13 — Medical + Diagnostic Scanner** *(needs T10, T12)*
+- [x] **T13 — Medical + Diagnostic Scanner** (Claude Code, 2026-12-01; basic level) *(needs T10, T12)*. All 7 med items. Key 4 or Tab with the scanner opens region treatment; without it only H quick heal (25% slower). The scanner screen is the HUD silhouette plus the inventory list, not yet a world-space device.
   - The 7 med items, use timings, the scanner as an equippable with a **world-space silhouette screen**, click-a-region to apply, H quick heal (25% slower without the scanner).
   - **Done when:** every wound type can be seen on the scanner and treated.
 - [ ] **T14 — Noise, light and perception** *(needs T06)*
@@ -139,10 +139,10 @@ Status legend: `[ ]` todo · `[~]` in progress (add who and the date) · `[x]` d
 
 ## Week 4 — Meta loop + Survival (Nov 23–29; Thanksgiving week, plan for less time)
 
-- [ ] **T21 — Save, profile, loss rules** *(needs T12, T19)*
+- [x] **T21 — Save, profile, loss rules** (Claude Code, 2026-12-01; basic level) *(needs T12, T19)*. `ProfileData` (schema 2, migrates P03 saves), `ProfileService`, `RaidSettlement` (+tests). Browser reload persistence not yet checked.
   - `ProfileData` + `SaveService` (PlayerPrefs JSON, schema version), `LossRules` (+ tests), the free basic kit, ₡12,000 starting credits, a settings save.
   - **Done when:** state survives a browser reload, KIA removes the carried gear, and extraction moves loot into Storage.
-- [ ] **T22 — Menu hub** *(needs T21)*
+- [x] **T22 — Menu hub** (Claude Code, 2026-12-01; basic level) *(needs T21)*. Storage (filters, sort, paging, sell), Gear Shop (buy), Customization = weapon bench with stat comparison, Settings, Game Start loadout with equipment slots, result banner on the title. No 3D weapon preview.
   - MainMenu with the hospital backdrop.
   - **Storage** (list, sort and filter, Buy/Sell tabs, prices per GDD §11.2).
   - **Apartment** (locked, "Coming soon").

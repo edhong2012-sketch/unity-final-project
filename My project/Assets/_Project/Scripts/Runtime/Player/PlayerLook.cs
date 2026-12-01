@@ -11,6 +11,8 @@ namespace LowSignal
 
         public float Yaw { get; private set; }
         public bool HeadBob { get; set; }
+        public float Sensitivity { get; set; } = 1;
+        public bool InvertY { get; set; }
 
         public void Initialize(GameBalance tuning, Transform pivot)
         {
@@ -22,8 +24,9 @@ namespace LowSignal
 
         public void Turn(Vector2 delta)
         {
-            Yaw += delta.x * balance.lookSensitivity;
-            pitch = Mathf.Clamp(pitch - delta.y * balance.lookSensitivity, -balance.pitchLimit, balance.pitchLimit);
+            float scale = balance.lookSensitivity * Sensitivity;
+            Yaw += delta.x * scale;
+            pitch = Mathf.Clamp(pitch - delta.y * scale * (InvertY ? -1 : 1), -balance.pitchLimit, balance.pitchLimit);
             transform.rotation = Quaternion.Euler(0, Yaw, 0);
         }
 

@@ -8,8 +8,6 @@ namespace LowSignal.Core
         LeftArm, RightArm, LeftForearm, RightForearm, LeftThigh, RightThigh, LeftLeg, RightLeg
     }
 
-    public enum RaidItem { Bandage, Medkit, SurgicalKit, Ammunition, WeaponPart, Carbine, Grenade }
-
     public sealed class BodyCondition
     {
         static readonly int[][] Neighbors =
@@ -26,7 +24,7 @@ namespace LowSignal.Core
         readonly float[] maximum;
         readonly bool[] bleeding = new bool[15];
         readonly bool[] fractured = new bool[15];
-        float pain, shock, lungs, lungTick;
+        float pain, shock, lungs, lungTick, painkiller, stim;
 
         public BodyCondition(GameBalance tuning)
         {
@@ -36,7 +34,8 @@ namespace LowSignal.Core
         }
 
         public bool Dead => hp[0] <= 0 || hp[3] <= 0 || hp[4] <= 0;
-        public bool Pain => pain > 0 || Array.Exists(fractured, value => value);
+        public bool Pain => painkiller <= 0 && (pain > 0 || Array.Exists(fractured, value => value));
+        public bool Painkillers => painkiller > 0;
         public bool Shock => shock > 0;
         public bool LungDamage => lungs > 0;
         public bool Bleeding => Array.Exists(bleeding, value => value);
@@ -44,12 +43,13 @@ namespace LowSignal.Core
         public float Fraction(BodyRegion region) => Hp(region) / maximum[(int)region];
         public bool Fractured(BodyRegion region) => fractured[(int)region];
         public bool Wounded(BodyRegion region) => bleeding[(int)region];
-        public float MovementMultiplier => (hp[11] <= 0 || hp[12] <= 0 || hp[13] <= 0 || hp[14] <= 0) ? tuning.injuredLegSpeed : 1;
+        public float MovementMultiplier => painkiller <= 0 && (hp[11] <= 0 || hp[12] <= 0 || hp[13] <= 0 || hp[14] <= 0) ? tuning.injuredLegSpeed : 1;
 
         public float SwayMultiplier
         {
             get
             {
+                if (painkiller > 0) return 1;
                 float multiplier = 1;
                 for (int i = (int)BodyRegion.LeftArm; i <= (int)BodyRegion.RightForearm; i++)
                     if (fractured[i]) multiplier *= hp[i] <= 0 ? tuning.destroyedArmSway : tuning.fracturedArmSway;
@@ -62,6 +62,7 @@ namespace LowSignal.Core
         {
             get
             {
+                if (painkiller > 0) return true;
                 for (int i = (int)BodyRegion.LeftThigh; i <= (int)BodyRegion.RightLeg; i++)
                     if (hp[i] <= 0 || fractured[i]) return false;
                 return hp[(int)BodyRegion.Abdomen] > 0 && hp[(int)BodyRegion.LowerBack] > 0;
@@ -135,6 +136,14 @@ namespace LowSignal.Core
             if (dt <= 0 || Dead) return false;
             pain = Math.Max(0, pain - dt);
             shock = Math.Max(0, shock - dt);
+            painkiller = Math.Max(0, painkiller - dt);
+            if (stim > 0)
+            {
+                float heal = Math.Min(dt, stim) * tuning.hemoStimHealPerSecond;
+                stim = Math.Max(0, stim - dt);
+                for (int i = 0; i < hp.Length; i++)
+                    if (hp[i] > 0) hp[i] = Math.Min(maximum[i], hp[i] + heal);
+            }
             if (gas) lungs = tuning.lungAfterExposure;
             float exposure = gas ? dt : Math.Min(dt, lungs);
             if (!gas) lungs = Math.Max(0, lungs - dt);
@@ -162,38 +171,73 @@ namespace LowSignal.Core
             return damage;
         }
 
-        public bool CanTreat(RaidItem item, BodyRegion region)
+        // Body-wide items (painkillers, Hemo-Stim) target the torso entry in the region list.
+        public static bool BodyWide(MedicalKind kind) => kind == MedicalKind.Painkillers || kind == MedicalKind.HemoStim;
+
+        public bool CanTreat(MedicalKind kind, BodyRegion region)
         {
             int index = (int)region;
-            return !Dead && (item switch
+            if (Dead) return false;
+            if (BodyWide(kind)) return region == BodyRegion.Torso;
+            return kind switch
             {
-                RaidItem.Bandage => bleeding[index],
-                RaidItem.Medkit => hp[index] > 0 && hp[index] < maximum[index],
-                RaidItem.SurgicalKit => fractured[index],
+                MedicalKind.Bandage => bleeding[index],
+                MedicalKind.Hemostatic => bleeding[index],
+                MedicalKind.Splint => fractured[index] && hp[index] > 0,
+                MedicalKind.Medkit => hp[index] > 0 && (hp[index] < maximum[index] || bleeding[index]),
+                MedicalKind.Surgical => fractured[index] || hp[index] <= 0,
                 _ => false
-            });
+            };
         }
 
-        public bool Treat(RaidItem item, BodyRegion region)
+        public bool Treat(MedicalKind kind, BodyRegion region, float amount = 0)
         {
-            if (!CanTreat(item, region)) return false;
+            if (!CanTreat(kind, region)) return false;
             int index = (int)region;
-            switch (item)
+            switch (kind)
             {
-                case RaidItem.Bandage: bleeding[index] = false; break;
-                case RaidItem.Medkit:
-                    hp[index] = Math.Min(maximum[index], hp[index] + tuning.medkitHeal);
+                case MedicalKind.Bandage: bleeding[index] = false; break;
+                case MedicalKind.Hemostatic:
+                    bleeding[index] = false;
+                    foreach (int neighbor in Neighbors[index]) bleeding[neighbor] = false;
                     break;
-                case RaidItem.SurgicalKit:
+                case MedicalKind.Splint: fractured[index] = false; break;
+                case MedicalKind.Medkit:
+                    hp[index] = Math.Min(maximum[index], hp[index] + (amount > 0 ? amount : tuning.medkitHeal));
+                    bleeding[index] = false;
+                    break;
+                case MedicalKind.Surgical:
                     fractured[index] = false;
-                    if (hp[index] == 0)
+                    if (hp[index] <= 0)
                     {
                         maximum[index] *= tuning.surgicalMaxHp;
                         hp[index] = maximum[index] * tuning.surgicalRestore;
                     }
                     break;
+                case MedicalKind.Painkillers: painkiller = amount > 0 ? amount : tuning.painkillerSeconds; break;
+                case MedicalKind.HemoStim:
+                    Array.Clear(bleeding, 0, bleeding.Length);
+                    stim = amount > 0 ? amount : 30;
+                    break;
             }
             return true;
+        }
+
+        // The most urgent valid target for quick heal: bleeding first, then destroyed, fractured, most hurt.
+        public BodyRegion? MostUrgent(MedicalKind kind)
+        {
+            BodyRegion? best = null;
+            float bestScore = float.MinValue;
+            for (int i = 0; i < hp.Length; i++)
+            {
+                var region = (BodyRegion)i;
+                if (!CanTreat(kind, region)) continue;
+                float score = (bleeding[i] ? 1000 : 0) + (hp[i] <= 0 ? 500 : 0) + (fractured[i] ? 200 : 0) + (1 - hp[i] / maximum[i]) * 100;
+                if (score <= bestScore) continue;
+                bestScore = score;
+                best = region;
+            }
+            return best;
         }
     }
 }

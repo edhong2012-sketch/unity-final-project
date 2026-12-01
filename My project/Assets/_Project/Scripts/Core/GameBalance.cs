@@ -20,6 +20,9 @@ public sealed class GameBalance : ScriptableObject, IMovementBalance {
      fractureDamage=30, injuredLegSpeed=.6f, fracturedArmSway=1.5f, destroyedArmSway=2;
  public float armorClassStep=10, armorPenOffset=10, armorPenRange=20, armorDamageReductionPerClass=.08f,
      armorPenetratedWear=.5f, armorBlockedWear=1, armorBluntFraction=.25f, destroyedArmReload=1.4f;
+ public float grenadeHearingRadius=60, flashBlindSeconds=3, flashStunSeconds=4;
+ public int pocketSlots=4, sellPercent=50, survivalMilestoneEvery=5;
+ public float quickHealSlowdown=1.25f, painkillerSeconds=90, hemoStimHealPerSecond=1;
  public float bandageSeconds=3, medkitSeconds=2, surgicalSeconds=8, medkitHeal=20,
      surgicalMaxHp=.7f, surgicalRestore=1f/3, injurySaturation=-85, shockBlur=1.2f;
  public float lootSearchSeconds=.45f, grenadeFuse=3.5f, grenadeRadius=6, grenadeThrowSpeed=9,

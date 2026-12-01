@@ -93,3 +93,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 82ffc6acec74843e29e3393dc45d799a, type: 2}
   - {fileID: 11400000, guid: 630ec34fc786645d191d3d35b4ae26c2, type: 2}
   - {fileID: 11400000, guid: 96fe3ed573ab949e29d613c730aa9290, type: 2}
+  lootTables:
+  - {fileID: 11400000, guid: 16536e7ccd1054b64acca74865640401, type: 2}
+  - {fileID: 11400000, guid: 54f0d1d1b1e8d4c0a98f4121a5ef3697, type: 2}
+  - {fileID: 11400000, guid: 0cbb1c290046b47d2ae83c90f4c52734, type: 2}
+  - {fileID: 11400000, guid: 902d23c1d7e114159863c83f6486b7fc, type: 2}
+  - {fileID: 11400000, guid: 6ebbe09e0a31d4c6e8b0b497785741cc, type: 2}
+  - {fileID: 11400000, guid: e411b94cb3ec340b6a6c85ff2b936610, type: 2}
+  - {fileID: 11400000, guid: ace6ed08d76e44c6ca4e8be9cd64cefb, type: 2}
+  - {fileID: 11400000, guid: 111dddc58ea4044e2b536bf7a166706c, type: 2}
+  - {fileID: 11400000, guid: 7c38ee53c247a41638b4ae3dd4231c6b, type: 2}
+  - {fileID: 11400000, guid: 523510230108143829c289c47befe6ba, type: 2}
