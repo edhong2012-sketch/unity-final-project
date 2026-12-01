@@ -19,7 +19,7 @@ How the game in [GDD.md](GDD.md) is built. If this doc and the code disagree, fi
 | Editor control for agents | **Unity CLI** (`~/.unity/bin/unity`) + **`com.unity.pipeline`** package | Agents can enter Play mode, run C#, read the console and take screenshots |
 | Targets | **macOS (Apple Silicon)** and **Web (WebGL2)** | Web is required. Every milestone build must run in a browser |
 
-Web needs the **Web Build Support** module for `6000.0.81f1`. It is **not installed yet**: see [SETUP.md](SETUP.md).
+Web needs the **Web Build Support** module. It is installed for the current editor, 6000.6.7f1, but not for the planned `6000.0.81f1`: see [SETUP.md](SETUP.md).
 
 ## 2. Project layout
 
@@ -255,7 +255,7 @@ The user-opened project currently lives in `My project/` and uses Unity 6000.6.7
 
 `Tools > Prototype > Build FPS Sandbox` regenerates `Assets/_Project/Scenes/Sandbox_Combat.unity`; `Validate FPS Sandbox` checks prototype references. `Game.Core` holds stamina, aim endurance, stance rules and firearm cadence/reload/falloff. `Game.Runtime` connects these to CharacterController, Input System, hitscan targets and a URP overlay viewmodel. `GameBalance.asset` and `HaldenK7.asset` hold tuning values. The prototype has one gun, infinite training reloads, simple resettable target durability, no limb system, and no audio/VHS pass yet. Full item validation and production firearm runtime are tracked in T08 and T09.
 
-Web Build Support is absent for the open editor. No Web build was produced for P01; T02 remains undone.
+Web Build Support is installed for 6000.6.7f1 (2026-12-01). No Web build has been produced yet; T02 remains undone.
 
 Current implementation map (paths relative to `My project/Assets/_Project/`):
 
@@ -277,7 +277,7 @@ The sandbox reads gameplay actions from `Input/GameControls.inputactions` throug
 
 `Tools > Project > Bootstrap Foundation` creates missing folders, scene placeholders and controls; configures serialization/input; and reapplies the named rendering/quality presets. It preserves existing scenes and controls. `Validate Foundation` checks scene/control assets, browser-safe bindings, Forward renderers, light/shadow limits and required packages. It is separate from T08 item validation.
 
-`Rendering/{Web_Low,Web_Medium,Mac_High}` each have a pipeline and renderer, without renderer features. Web presets use 4 additional lights per object and a 1024 shadow atlas; Mac uses 8 and 2048. Only additional-light shadows are enabled for the player flashlight. MSAA is 1×/2×/4×; HDR is enabled for Mac only. Web defaults to Low; Standalone defaults to High. These settings have editor rendering verification, not browser performance verification.
+`Rendering/{Web_Low,Web_Medium,Mac_High}` each have a pipeline and renderer, without renderer features. Each renderer uses URP's default `PostProcessData`, which the pain, shock and gas volume effects need (Validate Foundation checks this). Web presets use 4 additional lights per object and a 1024 shadow atlas; Mac uses 8 and 2048. Only additional-light shadows are enabled for the player flashlight. MSAA is 1×/2×/4×; HDR is enabled for Mac only. Web defaults to Low; Standalone defaults to High. These settings have editor rendering verification, not browser performance verification.
 
 At T01, Boot, MainMenu, Hospital and Sandbox_AI were empty placeholders. P02 fills Hospital and puts it first in the build scene list. Boot, MainMenu and Sandbox_AI remain placeholders. Installed direct foundation packages: Input System 1.20.1, AI Navigation 2.0.16, ProBuilder 6.1.4, Test Framework 1.4.6, Newtonsoft JSON 3.2.1, Pipeline 0.9.1-exp.1 and URP 17.6.0. Editor/package upgrades were not performed.
 

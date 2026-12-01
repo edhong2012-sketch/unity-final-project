@@ -27,11 +27,11 @@ Status legend: `[ ]` todo · `[~]` in progress (add who and the date) · `[x]` d
 
 ## Operations playtest update
 
-- [~] **P03 — Operations, inventory and injuries** (Codex, 2026-11-30). Live checklist in [OPERATIONS-UPDATE.md](OPERATIONS-UPDATE.md). The standalone prototype spans portions of T06, T10–T13 and T21–T23. The full production criteria below still apply.
+- [~] **P03 — Operations, inventory and injuries** (Codex, 2026-11-30; Claude Code, 2026-12-01). Live checklist in [OPERATIONS-UPDATE.md](OPERATIONS-UPDATE.md). The standalone prototype spans portions of T06, T10–T13 and T21–T23. The full production criteria below still apply.
 
 ## Week 1 — Foundation and feel (Nov 2–8)
 
-- [ ] **H01 — Install Web Build Support** for Unity `6000.0.81f1` in Unity Hub. *Blocks T02.*
+- [ ] **H01 — Install Web Build Support** for Unity `6000.0.81f1` in Unity Hub. *Blocks T02.* Installed for the current editor 6000.6.7f1 on 2026-12-01, which unblocks T02 on the current project. Tick this once the editor version decision is made.
 - [x] **T01 — Project bootstrap** (Codex, 2026-11-09; existing nested project retained per AGENTS.md)
   - Bootstrap the existing Unity URP project in **`My project/`** per the current checkout instructions. The originally planned root layout / 6000.0.81f1 remains a pending human decision; this task does not approve migration.
   - Packages: Input System, AI Navigation, ProBuilder, Test Framework, Newtonsoft JSON, `com.unity.pipeline` (`unity pipeline install`).
@@ -61,7 +61,7 @@ Status legend: `[ ]` todo · `[~]` in progress (add who and the date) · `[x]` d
 - [ ] **T06 — Core damage model** *(needs T01)*
   - `BodyRegion`, `BodyGraph`, `BodyModel`, `WoundModel`, `BodyEffects`, `ArmorResolver`, `IRandom` (GDD §5).
   - **Done when:** every test listed in TECH §9 for these classes passes. This is pure C#, so it can run **in parallel** with T04/T05 if the other agent isn't touching the editor.
-- [~] **T07 — Graybox hospital** (Codex, 2026-11-30) *(needs T01)*
+- [~] **T07 — Graybox hospital** (Codex, 2026-11-30; Claude Code, 2026-12-01) *(needs T01)*
   - [x] Level 2 patient wing (2026-11-30). Added four reachable rooms above Emergency and verified the staircase in both directions in Play Mode.
   - Write `hospital_L0.txt`, `hospital_L1.txt` and `hospital_B1.txt` from GDD §9.1 (parking lot → ground floor → admin wing → hidden stairs → basement lab → loading dock at the far end) using the TECH §6 format.
   - Write `LevelBuilder` (ProBuilder graybox, RoomZones, door prefabs, stairs connection) and bake the NavMesh.

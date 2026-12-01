@@ -12,7 +12,7 @@ Open **`My project/`** in Unity **6000.6.7f1**. Open `Assets/_Project/Scenes/Mai
 
 `Sandbox_Combat.unity` is still available for practicing stances, movement, and the Halden K7. See the [controls and rebuilding guide](docs/HOW-TO-PLAY-PROTOTYPE.md).
 
-The project uses 6000.6.7f1 while the planned Unity 6 LTS version awaits a migration decision. The current operations prototype includes regional injuries and treatment, stash and loadout, and looting. Full production equipment, squad AI, creatures, audio, and VHS filtering remain roadmap work. Browser testing depends on Web Build Support and T02.
+The project uses 6000.6.7f1 while the planned Unity 6 LTS version awaits a migration decision. The current operations prototype includes regional injuries and treatment, stash and loadout, and looting. Full production equipment, squad AI, creatures, audio, and VHS filtering remain roadmap work. Browser testing depends on T02. Web Build Support is installed for 6000.6.7f1.
 
 ## Project docs
 
