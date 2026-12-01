@@ -5,6 +5,11 @@ namespace LowSignal.Core
     [CreateAssetMenu(menuName = "LOW SIGNAL/Prototype Hospital Guard")]
     public sealed class HospitalGuardDef : ScriptableObject
     {
+        [Header("Archetype")]
+        public string displayName = "Guard";
+        public Color uniformColor = new(.23f, .28f, .32f);
+        [Tooltip("Lab technicians run from the player instead of fighting.")] public bool flees;
+
         [Header("Gear (item ids)")]
         public string lootTable = "enemy.guard";
         public string weaponId = "wpn.varn_p9";
@@ -23,6 +28,8 @@ namespace LowSignal.Core
         [Min(0f)] public float proneExposure = .4f;
         [Min(0f)] public float sprintExposure = 1.45f;
         [Min(0f)] public float flashlightExposure = 1.7f;
+        [Tooltip("Exposure multiplier when the target stands in complete darkness (light level 0).")]
+        [Range(0f, 1f)] public float darkExposure = .35f;
         [Min(0f)] public float shotHearingRadius = 32f;
         [Min(0f)] public float sprintHearingRadius = 15f;
         [Min(0f)] public float walkHearingRadius = 6f;

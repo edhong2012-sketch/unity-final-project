@@ -63,10 +63,15 @@ namespace LowSignal.Editor
             var sample = BuildSample(layout.Sample, authoredRun);
 
             var guardRoot = Child("Halvorsen Security", Vector3.zero, authoredRun);
-            var guardDef = HospitalGuardBuilder.LoadDefinition();
+            // Ground patrols: guard, officer, guard. Lab patrols: officer, technician.
+            var archetypes = HospitalGuardBuilder.LoadArchetypes();
+            int[] roster = { 0, 1, 0, 1, 2 };
             var guards = layout.Patrols.Select((patrol, index) =>
-                HospitalGuardBuilder.Build(guardRoot, patrol.Start, patrol.End, player, guardDef,
-                    $"Guard {index + 1:00}")).ToArray();
+            {
+                var def = archetypes[roster[index % roster.Length]];
+                return HospitalGuardBuilder.Build(guardRoot, patrol.Start, patrol.End, player, def,
+                    $"{def.displayName} {index + 1:00}");
+            }).ToArray();
 
             var encounter = authoredRun.gameObject.AddComponent<HospitalEncounter>();
             encounter.Configure(player, entrances, keycard, gate, lab, sample, extraction, guards);

@@ -12,14 +12,52 @@ namespace LowSignal.Editor
         const string AssetRoot = "Assets/_Project/";
         const string DefinitionPath = AssetRoot + "Data/Archetypes/HalvorsenGuard.asset";
 
-        public static HospitalGuardDef LoadDefinition()
+        public static HospitalGuardDef LoadDefinition() => LoadDefinition(DefinitionPath, null);
+
+        // Archetypes (GDD 8.2). The guard asset keeps its tuned values; the others are created once
+        // from it and then edited as data.
+        public static HospitalGuardDef[] LoadArchetypes()
         {
-            var definition = AssetDatabase.LoadAssetAtPath<HospitalGuardDef>(DefinitionPath);
-            if (!definition)
+            var guard = LoadDefinition();
+            var officer = LoadDefinition(AssetRoot + "Data/Archetypes/SecurityOfficer.asset", def =>
             {
-                definition = ScriptableObject.CreateInstance<HospitalGuardDef>();
-                AssetDatabase.CreateAsset(definition, DefinitionPath);
-            }
+                EditorUtility.CopySerialized(guard, def);
+                def.displayName = "Security Officer";
+                def.uniformColor = new Color(.16f, .17f, .2f);
+                def.weaponId = "wpn.halden_k7";
+                def.helmetId = "armor.helmet.patrol";
+                def.vestId = "armor.vest.plate";
+                def.lootTable = "enemy.officer";
+                def.durability = 90f;
+                def.damage = 20f;
+                def.attackInterval = 1.1f;
+                def.penetration = 20f;
+            });
+            var technician = LoadDefinition(AssetRoot + "Data/Archetypes/LabTechnician.asset", def =>
+            {
+                EditorUtility.CopySerialized(guard, def);
+                def.displayName = "Lab Technician";
+                def.uniformColor = new Color(.72f, .76f, .74f);
+                def.weaponId = "";
+                def.helmetId = "";
+                def.vestId = "";
+                def.lootTable = "enemy.technician";
+                def.flees = true;
+                def.damage = 0f;
+                def.durability = 45f;
+                def.searchSpeed = 3.2f;
+            });
+            if (guard.displayName != "Guard") { guard.displayName = "Guard"; EditorUtility.SetDirty(guard); }
+            return new[] { guard, officer, technician };
+        }
+
+        static HospitalGuardDef LoadDefinition(string path, System.Action<HospitalGuardDef> create)
+        {
+            var definition = AssetDatabase.LoadAssetAtPath<HospitalGuardDef>(path);
+            if (definition) return definition;
+            definition = ScriptableObject.CreateInstance<HospitalGuardDef>();
+            create?.Invoke(definition);
+            AssetDatabase.CreateAsset(definition, path);
             return definition;
         }
 
@@ -45,7 +83,7 @@ namespace LowSignal.Editor
             collider.radius = .28f;
             collider.center = Vector3.up * .9f;
 
-            Material cloth = Material("GuardUniform", new Color(.23f, .28f, .32f));
+            Material cloth = Material(definition.displayName.Replace(" ", "") + "Uniform", definition.uniformColor);
             Material plating = Material("GuardPlating", new Color(.10f, .12f, .14f));
             Material marker = Material("GuardReflector", new Color(.79f, .46f, .20f));
             Material visor = Material("GuardVisor", new Color(.34f, .42f, .45f));

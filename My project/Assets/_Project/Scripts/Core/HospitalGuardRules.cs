@@ -37,8 +37,10 @@ namespace LowSignal.Core
             if (durability == 0f) Enter(HospitalGuardState.Down);
         }
 
+        public float Detection => detection;
+
         public bool Tick(float deltaTime, bool visible, float distance, Stance stance, bool sprinting,
-            bool flashlight)
+            bool flashlight, float light = 1f)
         {
             if (State == HospitalGuardState.Down || deltaTime <= 0f) return false;
 
@@ -58,11 +60,7 @@ namespace LowSignal.Core
 
             if (State != HospitalGuardState.Combat)
             {
-                var exposure = StanceMultiplier(stance, definition.crouchExposure, definition.proneExposure);
-                if (sprinting) exposure *= definition.sprintExposure;
-                if (flashlight) exposure *= definition.flashlightExposure;
-                exposure *= Math.Max(definition.distanceExposureFloor, 1f - distance / definition.sightRange);
-                detection += deltaTime * exposure / definition.noticeSeconds;
+                detection += deltaTime * DetectionModel.Rate(definition, distance, stance, sprinting, flashlight, light);
                 if (State != HospitalGuardState.Search && detection < 1f) return false;
 
                 Enter(HospitalGuardState.Combat);
@@ -77,7 +75,7 @@ namespace LowSignal.Core
             }
 
             shotDelay -= deltaTime;
-            if (shotDelay > 0f) return false;
+            if (shotDelay > 0f || definition.flees || definition.damage <= 0f) return false;
 
             shotDelay = definition.attackInterval;
             return true;
@@ -98,7 +96,7 @@ namespace LowSignal.Core
             timeInState = 0f;
         }
 
-        static float StanceMultiplier(Stance stance, float crouch, float prone)
+        internal static float StanceMultiplier(Stance stance, float crouch, float prone)
         {
             switch (stance)
             {

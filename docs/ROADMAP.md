@@ -96,10 +96,10 @@ Status legend: `[ ]` todo · `[~]` in progress (add who and the date) · `[x]` d
 - [x] **T13 — Medical + Diagnostic Scanner** (Claude Code, 2026-12-01; basic level) *(needs T10, T12)*. All 7 med items. Key 4 or Tab with the scanner opens region treatment; without it only H quick heal (25% slower). The scanner screen is the HUD silhouette plus the inventory list, not yet a world-space device.
   - The 7 med items, use timings, the scanner as an equippable with a **world-space silhouette screen**, click-a-region to apply, H quick heal (25% slower without the scanner).
   - **Done when:** every wound type can be seen on the scanner and treated.
-- [ ] **T14 — Noise, light and perception** *(needs T06)*
+- [x] **T14 — Noise, light and perception** (Claude Code, 2026-12-01; basic level) *(needs T06)*. `DetectionModel` (+tests) adds the light level at the target (room ambient from `RoomZone`, or open air) to stance, sprint, flashlight and distance. Footsteps, shots (weapon loudness), reloads (5 m) and grenades (60 m) are heard. `HospitalGuard.Detection` exposes the meter; no gizmo yet.
   - `NoiseSystem` + `NoiseEmitter` (footsteps, shots with weapon loudness, reloads, blasts), `LightSensorRegistry`, `DetectionModel` (+ tests), `AiPerception`.
   - **Done when:** a debug gizmo shows detection building faster when the player's flashlight is on or they're sprinting, and slower when prone in the dark.
-- [ ] **T15 — Human enemy AI v1** *(needs T09, T10, T14)*
+- [x] **T15 — Human enemy AI v1** (Claude Code, 2026-12-01; basic level) *(needs T09, T10, T14)*. Guard, Security Officer and Lab Technician (flees, never shoots) as `HospitalGuardDef` assets with gear ids, armor and loot tables; bodies are lootable. States are the P02 Patrol/Investigate/Combat/Search. Cover points, peeking and AI grenades are not implemented.
   - `AiAgent` state machine: Patrol / Investigate / Combat / Search. `CoverPoint`s, peek-and-shoot, repositioning, rare grenade use, an accuracy model, archetypes Guard / Security Officer / Lab Technician (flees).
   - Gear rolled from the archetype loot table. A dead enemy becomes a lootable body.
   - **Done when:** in `Sandbox_AI`, 3 guards patrol, react to noise, take cover, and can be looted.

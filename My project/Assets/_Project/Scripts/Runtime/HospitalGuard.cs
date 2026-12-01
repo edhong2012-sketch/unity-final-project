@@ -213,7 +213,7 @@ namespace LowSignal
                 bool visible = CanSee(eye, sightLine, distance);
                 var previousState = State;
                 bool shoot = rules.Tick(deltaTime, visible, distance, player.CurrentStance, player.Sprinting,
-                    player.flashlight.enabled);
+                    player.flashlight.enabled, LightAt(target));
                 if (State == HospitalGuardState.Combat && visible) lastKnownPosition = target;
                 if (previousState != State)
                 {
@@ -221,7 +221,7 @@ namespace LowSignal
                     hasDestination = false;
                 }
 
-                Move(deltaTime, State == HospitalGuardState.Combat && distance <= definition.attackRange);
+                Move(deltaTime, State == HospitalGuardState.Combat && distance <= definition.attackRange && !definition.flees);
                 if (shoot)
                 {
                     flashTimer = definition.flashSeconds;
@@ -250,6 +250,16 @@ namespace LowSignal
             lastFootstepPosition = target;
             footstepTimer = 0f;
         }
+
+        // Light at the target: the room's ambient level, or open-air light outside any room.
+        float LightAt(Vector3 target)
+        {
+            var room = RoomZone.At(target + Vector3.up);
+            return room ? DetectionModel.LightFromAmbient(room.Ambient, player.balance.litAmbient) : player.balance.outdoorLight;
+        }
+
+        public float Detection => rules?.Detection ?? 0f;
+        public string Archetype => definition ? definition.displayName : "Guard";
 
         bool CanSee(Vector3 eye, Vector3 sightLine, float distance)
         {
@@ -305,6 +315,13 @@ namespace LowSignal
             routeTimer = definition.routeUpdateSeconds;
             agent.speed = onPatrol ? definition.patrolSpeed : definition.searchSpeed;
             Vector3 goal = onPatrol ? (headingToEnd ? patrolEnd : patrolStart) : lastKnownPosition;
+            if (definition.flees && State == HospitalGuardState.Combat)
+            {
+                // Technicians run directly away from the last place they saw the player.
+                Vector3 away = transform.position - lastKnownPosition;
+                away.y = 0f;
+                goal = transform.position + away.normalized * 8f;
+            }
             hasDestination = NavMesh.SamplePosition(goal, out var hit, definition.sampleRadius, agent.areaMask) &&
                 agent.SetDestination(hit.position);
         }

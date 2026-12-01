@@ -54,6 +54,7 @@ namespace LowSignal
         IRandom rng;
         float noticeUntil, elapsed, kick, flashUntil;
         float? timeScaleBeforePause;
+        float worldFov;
         string notice = "";
 
         readonly Vector3 hip = new Vector3(.23f, -.24f, .45f);
@@ -67,6 +68,7 @@ namespace LowSignal
             motor.Initialize(balance);
             look.Initialize(balance, eye);
             input.Initialize(balance.magHold);
+            worldFov = balance.worldFov;
             aim = new AimEnduranceModel(balance);
             Fire = new FireModel(weapon);
             rng = new SeededRandom(417);
@@ -99,7 +101,7 @@ namespace LowSignal
             look.Sensitivity = settings.sensitivity;
             look.InvertY = settings.invertY;
             look.HeadBob = settings.headBob;
-            balance.worldFov = settings.fov;
+            worldFov = settings.fov;
             AudioListener.volume = settings.master;
         }
 
@@ -366,7 +368,7 @@ namespace LowSignal
             kick = Mathf.MoveTowards(kick, 0, dt * weapon.recovery);
             look.PositionEye(dt, motor, input.Lean, Aiming, kick);
             worldCamera.fieldOfView = Mathf.Lerp(worldCamera.fieldOfView,
-                Aiming ? balance.adsFov : balance.worldFov, dt / balance.adsTime);
+                Aiming ? balance.adsFov : worldFov, dt / balance.adsTime);
 
             if (!InInventory) UpdateWeapon(dt);
             else muzzle.enabled = false;
@@ -418,6 +420,7 @@ namespace LowSignal
                         Carried.Remove(mag);
                         slotAmmo[activeSlot] = Items.Get<MagazineDef>(mag);
                         Fire.Reload(Condition.ReloadMultiplier);
+                        hospital.HearNoise(transform.position, balance.reloadNoiseRadius);
                     }
                     else Notify("No spare magazines");
                 }
