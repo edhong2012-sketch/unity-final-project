@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c140d28791b6d4dd2a8cac5fb1cc38ac, type: 3}
+  m_Name: mag.9mm.hp
+  m_EditorClassIdentifier: Game.Core::LowSignal.Core.MagazineDef
+  id: mag.9mm.hp
+  displayName: 9 mm magazine (HP)
+  description: A loaded magazine for 9mm guns.
+  category: 2
+  weightKg: 0.35
+  baseValue: 350
+  freeKit: 0
+  calibre: 9mm
+  penetration: 5
+  damageMultiplier: 1.25
+  bleedMultiplier: 1.6
+  pellets: 1
+  pelletDamage: 0

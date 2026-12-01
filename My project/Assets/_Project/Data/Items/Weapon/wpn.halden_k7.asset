@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d30afb4b926e7473d89f9d088883785b, type: 3}
+  m_Name: wpn.halden_k7
+  m_EditorClassIdentifier: Game.Core::LowSignal.Core.FirearmDef
+  id: wpn.halden_k7
+  displayName: Halden K7
+  description: Fast 9 mm SMG with low recoil.
+  category: 0
+  weightKg: 2.6
+  baseValue: 6000
+  freeKit: 0
+  weaponClass: 1
+  calibre: 9mm
+  stats:
+    damage: 24
+    rpm: 800
+    capacity: 30
+    reload: 2.2
+    emptyReload: 2.8
+    adsTime: 0.22
+    hipSpread: 2.5
+    adsSpread: 0.08
+    recoil: 1.1
+    recoilSide: 0.3
+    recovery: 9
+    sway: 1
+    range: 30
+    maxRange: 100
+    farDamage: 0.5
+    loudness: 45
+    weightKg: 2.6
+    pellets: 1
+    automatic: 1
+    shellByShell: 0
+    light: 0
+    laser: 0

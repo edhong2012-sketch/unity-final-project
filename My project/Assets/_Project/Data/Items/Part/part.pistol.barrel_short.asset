@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38db8c8dfee53493495ed275fa725821, type: 3}
+  m_Name: part.pistol.barrel_short
+  m_EditorClassIdentifier: Game.Core::LowSignal.Core.PartDef
+  id: part.pistol.barrel_short
+  displayName: Pistol short barrel
+  description: Barrel part.
+  category: 1
+  weightKg: 0.2
+  baseValue: 300
+  freeKit: 0
+  slot: 0
+  fits: 00000000i
+  modifiers:
+  - stat: 4
+    multiply: 1
+    value: 0.9
+  - stat: 10
+    multiply: 1
+    value: 0.85
+  - stat: 5
+    multiply: 1
+    value: 0.9
+  light: 0
+  laser: 0

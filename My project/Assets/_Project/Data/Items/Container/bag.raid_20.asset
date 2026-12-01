@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c17a300aec874fbe8d670a624ba5ad4, type: 3}
+  m_Name: bag.raid_20
+  m_EditorClassIdentifier: Game.Core::LowSignal.Core.ContainerDef
+  id: bag.raid_20
+  displayName: Raid pack
+  description: 20 slots.
+  category: 4
+  weightKg: 2
+  baseValue: 4000
+  freeKit: 0
+  kind: 1
+  slots: 20

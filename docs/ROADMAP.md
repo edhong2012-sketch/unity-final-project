@@ -75,7 +75,7 @@ Status legend: `[ ]` todo · `[~]` in progress (add who and the date) · `[x]` d
 
 ## Week 2 — Combat core (Nov 9–15)
 
-- [ ] **T08 — Weapon and item data** *(needs T06)*
+- [x] **T08 — Weapon and item data** (Claude Code, 2026-12-01; basic level) *(needs T06)*. 80 defs from `Tools ▸ Items ▸ Generate Item Database` into `Data/Items`, database at `Resources/ItemDatabase.asset`, `Tools ▸ Validate ▸ All`. Magazines are per calibre and ammo type and fit every gun of that calibre.
   - All `ItemDef` types (TECH §3.4), the 6 guns, about 25 parts, magazines, 5 ammo types, armor, rigs, backpacks, meds and grenades as SO assets with GDD values.
   - `WeaponStatsCalculator` + tests, `ItemDatabase` + generator, `Tools ▸ Validate ▸ All`.
   - **Done when:** validation passes and the stat tests pass.
