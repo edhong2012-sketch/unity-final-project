@@ -58,7 +58,7 @@ Status legend: `[ ]` todo · `[~]` in progress (add who and the date) · `[x]` d
   - URP Full Screen Pass Renderer Feature + VHS shader (scanlines, chroma bleed, noise, tracking wobble, colour crush, vignette).
   - `VhsController` intensity 0.3–1.0. `RecOverlay` with REC ● timer and date stamp.
   - **Done when:** it shows in the Editor, Mac and Web builds, the intensity changes live, and it costs less than 1.5 ms on Web.
-- [ ] **T06 — Core damage model** *(needs T01)*
+- [x] **T06 — Core damage model** (Claude Code, 2026-12-01; basic level) *(needs T01)*. `BodyCondition` (P03) holds the 15 regions, one-hop spread, overflow, fractures and treatment. Added `ArmorResolver`/`ArmorPiece` (§5.4), `CanSprint`, `ReloadMultiplier` and blunt hits. Bleeding follows Edwin's §15 local-HP model instead of the §5.3 blood pool.
   - `BodyRegion`, `BodyGraph`, `BodyModel`, `WoundModel`, `BodyEffects`, `ArmorResolver`, `IRandom` (GDD §5).
   - **Done when:** every test listed in TECH §9 for these classes passes. This is pure C#, so it can run **in parallel** with T04/T05 if the other agent isn't touching the editor.
 - [~] **T07 — Graybox hospital** (Codex, 2026-11-30; Claude Code, 2026-12-01) *(needs T01)*

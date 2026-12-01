@@ -259,7 +259,7 @@ namespace LowSignal
             }
             Aiming = !InInventory && !grenadeReady && treatmentLeft == 0 && input.Aim && Fire.ReloadLeft == 0 && !motor.Diving;
             if (!InInventory) look.Turn(input.Look);
-            bool sprint = !InInventory && input.Sprint && Condition?.Pain != true && treatmentLeft == 0;
+            bool sprint = !InInventory && input.Sprint && Condition?.Pain != true && Condition?.CanSprint != false && treatmentLeft == 0;
             motor.Tick(dt, InInventory ? Vector2.zero : input.Move, sprint, Aiming,
                 !InInventory && input.Crouch, !InInventory && input.ProneDive,
                 Condition?.MovementMultiplier ?? 1, treatmentLeft > 0 ? balance.crouchWalk : float.PositiveInfinity);

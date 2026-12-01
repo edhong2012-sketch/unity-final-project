@@ -57,6 +57,47 @@ namespace LowSignal.Core
             }
         }
 
+        // Legs or lower torso destroyed, or a fractured leg: no sprint and no dive (GDD 5.1, 5.3).
+        public bool CanSprint
+        {
+            get
+            {
+                for (int i = (int)BodyRegion.LeftThigh; i <= (int)BodyRegion.RightLeg; i++)
+                    if (hp[i] <= 0 || fractured[i]) return false;
+                return hp[(int)BodyRegion.Abdomen] > 0 && hp[(int)BodyRegion.LowerBack] > 0;
+            }
+        }
+
+        public float ReloadMultiplier
+        {
+            get
+            {
+                for (int i = (int)BodyRegion.LeftArm; i <= (int)BodyRegion.RightForearm; i++)
+                    if (hp[i] <= 0) return tuning.destroyedArmReload;
+                return 1;
+            }
+        }
+
+        // Ears destroyed: 0, 1 or 2. The audio layer muffles that side.
+        public int EarsDestroyed => (hp[(int)BodyRegion.LeftEar] <= 0 ? 1 : 0) + (hp[(int)BodyRegion.RightEar] <= 0 ? 1 : 0);
+
+        // Blunt damage (armor stopped the round) hurts without opening a wound.
+        public void Hit(BodyRegion region, float damage, bool canBleed)
+        {
+            if (canBleed) Hit(region, damage);
+            else if (damage > 0 && !Dead)
+            {
+                int index = (int)region;
+                pain = tuning.painSeconds;
+                if (hp[index] <= 0) Hurt(Overflow[index], damage * tuning.destroyedOverflow);
+                else
+                {
+                    Hurt(index, damage);
+                    foreach (int neighbor in Neighbors[index]) Hurt(neighbor, damage * tuning.bodyDamageSpread);
+                }
+            }
+        }
+
         public void Hit(BodyRegion region, float damage)
         {
             if (damage <= 0 || Dead) return;
