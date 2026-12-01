@@ -94,11 +94,28 @@ namespace LowSignal.Editor
             player.AttachHospital(encounter);
             PrototypeBuilder.BuildUI(player, encounter, authoredRun);
 
+            BakeOcclusion(generated);
             EditorSceneManager.SaveScene(scene);
             AssetDatabase.SaveAssets();
             OperationsMenuBuilder.RegisterScenes();
             Selection.activeGameObject = hospital;
             ValidateHospital();
+        }
+
+        // Walls hide most of the building from any one room. Baked occlusion culling skips what they
+        // hide, which keeps Web draw calls near the TECH 8 budget (T26). Only generated geometry is
+        // static; guards, teammates, loot and the shutter stay dynamic.
+        static void BakeOcclusion(Transform generated)
+        {
+            // Sign text meshes have no normals, which the bake cannot read; they stay dynamic.
+            foreach (var renderer in generated.GetComponentsInChildren<MeshRenderer>(true))
+                if (!renderer.GetComponent<TMPro.TMP_Text>())
+                    GameObjectUtility.SetStaticEditorFlags(renderer.gameObject,
+                        StaticEditorFlags.OccluderStatic | StaticEditorFlags.OccludeeStatic);
+            StaticOcclusionCulling.smallestOccluder = 1.5f;
+            StaticOcclusionCulling.smallestHole = .25f;
+            StaticOcclusionCulling.backfaceThreshold = 100;
+            StaticOcclusionCulling.Compute();
         }
 
         [MenuItem("Tools/Level/Validate Hospital")]
