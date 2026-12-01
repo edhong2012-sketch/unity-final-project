@@ -61,7 +61,7 @@ Status legend: `[ ]` todo · `[~]` in progress (add who and the date) · `[x]` d
 - [x] **T06 — Core damage model** (Claude Code, 2026-12-01; basic level) *(needs T01)*. `BodyCondition` (P03) holds the 15 regions, one-hop spread, overflow, fractures and treatment. Added `ArmorResolver`/`ArmorPiece` (§5.4), `CanSprint`, `ReloadMultiplier` and blunt hits. Bleeding follows Edwin's §15 local-HP model instead of the §5.3 blood pool.
   - `BodyRegion`, `BodyGraph`, `BodyModel`, `WoundModel`, `BodyEffects`, `ArmorResolver`, `IRandom` (GDD §5).
   - **Done when:** every test listed in TECH §9 for these classes passes. This is pure C#, so it can run **in parallel** with T04/T05 if the other agent isn't touching the editor.
-- [~] **T07 — Graybox hospital** (Codex, 2026-11-30; Claude Code, 2026-12-01) *(needs T01)*
+- [x] **T07 — Graybox hospital** (Codex, 2026-11-30; Claude Code, 2026-12-01; basic level) *(needs T01)*. The builder now makes a `RoomZone` trigger with check points for each of the 23 rooms. Doorways stay open; swinging door prefabs are deferred until A01 provides the art kit.
   - [x] Level 2 patient wing (2026-11-30). Added four reachable rooms above Emergency and verified the staircase in both directions in Play Mode.
   - Write `hospital_L0.txt`, `hospital_L1.txt` and `hospital_B1.txt` from GDD §9.1 (parking lot → ground floor → admin wing → hidden stairs → basement lab → loading dock at the far end) using the TECH §6 format.
   - Write `LevelBuilder` (ProBuilder graybox, RoomZones, door prefabs, stairs connection) and bake the NavMesh.

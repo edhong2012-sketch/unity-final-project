@@ -26,6 +26,7 @@ namespace LowSignal.Editor
             public float LockedDoorYaw => 0f;
             public Vector3 LockedDoorSize => new Vector3(2.9f, 2.2f, .2f);
             public IReadOnlyList<(string Name, Vector3 Position)> RoomAnchors;
+            public IReadOnlyList<(string Name, Bounds Bounds, float Ambient, Vector3 Anchor)> RoomZones;
             public IReadOnlyList<Vector3> Entrances;
             public IReadOnlyList<(Vector3 Start, Vector3 End)> Patrols;
         }
@@ -48,6 +49,7 @@ namespace LowSignal.Editor
                 new List<(string Text, Vector3 Position, float Yaw)>();
             public readonly List<(Vector3 Position, float Strength)> Lights = new List<(Vector3, float)>();
             public Vector3 Position(int x, int z) => new Vector3(x, Height, z);
+            public readonly Dictionary<char, Bounds> RoomBounds = new Dictionary<char, Bounds>();
 
             public FloorPlan(string name, float height)
             {
@@ -66,6 +68,14 @@ namespace LowSignal.Editor
                     if (tile == 'X' && !Points.ContainsKey("Extraction")) Points.Add("Extraction", Position(x, z));
                     if (tile >= 'a' && tile <= 'z' && tile != 'd' && !Rooms.ContainsKey(tile))
                         throw new InvalidDataException($"{name} has no legend for '{tile}' at ({x}, {z}).");
+                    if (tile >= 'a' && tile <= 'z' && tile != 'd')
+                    {
+                        // Each cell is 1 m; the zone spans the cell plus the 3 m ceiling height.
+                        var cell = new Bounds(Position(x, z) + Vector3.up * 1.5f, new Vector3(1, 3, 1));
+                        if (RoomBounds.TryGetValue(tile, out var bounds)) bounds.Encapsulate(cell);
+                        else bounds = cell;
+                        RoomBounds[tile] = bounds;
+                    }
                 }
                 foreach (var room in Rooms)
                 {
@@ -144,6 +154,9 @@ namespace LowSignal.Editor
                 Extraction = lab.Points["Extraction"],
                 RoomAnchors = ground.Rooms.Values.Concat(lab.Rooms.Values).Concat(upper.Rooms.Values)
                     .Select(room => (room.Name, room.Anchor)).ToArray(),
+                RoomZones = new[] { ground, lab, upper }.SelectMany(plan => plan.Rooms
+                    .Where(room => plan.RoomBounds.ContainsKey(room.Key))
+                    .Select(room => (room.Value.Name, plan.RoomBounds[room.Key], room.Value.Ambient, room.Value.Anchor))).ToArray(),
                 Entrances = ground.Entrances,
                 Patrols = ground.Patrols.Concat(lab.Patrols).ToArray()
             };

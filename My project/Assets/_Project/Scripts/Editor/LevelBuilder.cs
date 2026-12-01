@@ -53,6 +53,7 @@ namespace LowSignal.Editor
             var rooms = Child("Room navigation anchors", Vector3.zero, markers);
             foreach (var anchor in layout.RoomAnchors)
                 Child(anchor.Name, anchor.Position, rooms);
+            BuildRoomZones(layout, Child("Room zones", Vector3.zero, generated));
             var entrances = layout.Entrances.Select((point, index) =>
                 Child($"Entrance {index + 1}", point, markers)).ToArray();
             var lab = Child("Lab arrival", layout.Lab, markers);
@@ -105,6 +106,10 @@ namespace LowSignal.Editor
                 !HasPath(guard.transform.position, guard.PatrolEnd, path, .8f)))
                 throw new InvalidOperationException("Hospital guard routes are missing or disconnected.");
 
+            var zones = root.GetComponentsInChildren<RoomZone>();
+            if (zones.Length != rooms.childCount || zones.Any(zone => zone.CheckPoints.Length == 0))
+                throw new InvalidOperationException($"Expected {rooms.childCount} room zones with check points, found {zones.Length}.");
+
             Debug.Log($"Hospital validated with {rooms.childCount} reachable rooms, a route to extraction, and {guards.Length} guard patrols.");
         }
 
@@ -134,6 +139,28 @@ namespace LowSignal.Editor
             surface.navMeshData = existing;
             surface.AddData();
             UnityEngine.Object.DestroyImmediate(baked);
+        }
+
+        static void BuildRoomZones(HospitalGeometry.Layout layout, Transform parent)
+        {
+            int ignore = LayerMask.NameToLayer("Ignore Raycast");
+            foreach (var room in layout.RoomZones)
+            {
+                var zone = Child(room.Name, room.Bounds.center, parent);
+                zone.gameObject.layer = ignore;
+                var trigger = zone.gameObject.AddComponent<BoxCollider>();
+                trigger.isTrigger = true;
+                trigger.size = room.Bounds.size;
+                // Check points: the anchor plus the four inset corners that sit on the NavMesh.
+                var points = new[] { room.Anchor, new Vector3(-1, 0, -1), new Vector3(1, 0, -1), new Vector3(-1, 0, 1), new Vector3(1, 0, 1) }
+                    .Select((offset, index) => index == 0 ? offset : new Vector3(
+                        room.Bounds.center.x + offset.x * Mathf.Max(0, room.Bounds.extents.x - 1.2f),
+                        room.Anchor.y,
+                        room.Bounds.center.z + offset.z * Mathf.Max(0, room.Bounds.extents.z - 1.2f)))
+                    .Where(point => NavMesh.SamplePosition(point, out _, .8f, NavMesh.AllAreas))
+                    .Select(point => Child("Check point", point, zone)).ToArray();
+                zone.gameObject.AddComponent<RoomZone>().Configure(room.Name, room.Ambient, points);
+            }
         }
 
         static Transform BuildGate(Vector3 position, float yaw, Transform parent)
