@@ -93,6 +93,7 @@ namespace LowSignal
             container.transform.localPosition = new Vector3(.6f, .33f, -.55f);
             container.transform.localScale = new Vector3(.72f, .52f, .50f);
             var renderer = container.GetComponent<Renderer>();
+            renderer.allowOcclusionWhenDynamic = false;
             if (material) renderer.sharedMaterial = material;
             var tint = new MaterialPropertyBlock();
             tint.SetColor("_BaseColor", label == "Medical case" ? new Color(.45f, .16f, .15f) : new Color(.22f, .27f, .22f));

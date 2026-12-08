@@ -19,6 +19,7 @@ namespace LowSignal
             grenade.transform.position = roll ? player.transform.position + Vector3.up * .3f + player.transform.forward * .4f
                 : player.eye.position + direction * .4f;
             grenade.transform.localScale = Vector3.one * .13f;
+            grenade.GetComponent<Renderer>().allowOcclusionWhenDynamic = false;
             var material = HospitalEncounter.SceneMaterial(player.gun);
             if (material) grenade.GetComponent<Renderer>().sharedMaterial = material;
             Physics.IgnoreCollision(grenade.GetComponent<Collider>(), player.GetComponent<CharacterController>());

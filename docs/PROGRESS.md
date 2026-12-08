@@ -10,6 +10,13 @@ Newest entry first. One entry per agent session. Format:
 - Questions for humans: …
 ```
 
+## 2026-12-07 — Fix: weapons and guards vanishing — Claude Code
+- Changed: the occlusion data baked in T26 was hiding moving objects (the held weapon, guards, loot) while they were still in view. `FpsPrototype.LimitOcclusionToLevel` now turns occlusion culling off on the viewmodel camera and sets `allowOcclusionWhenDynamic = false` on every renderer outside `Hospital/Generated` at raid start. Thrown grenades and supply containers set the same flag when created. `PrototypeBuilder` also builds the viewmodel camera without occlusion culling. The static level is still occlusion culled, so the T26 draw call savings stay.
+- Verified by: batch EditMode 95/95 and PlayMode 3/3 pass with the editor closed. Not checked in play mode by hand or in a Web build this session.
+- Known issues: the diagnosis comes from the code, the problem was not reproduced on screen. If objects still vanish, test with occlusion culling off on `WorldCamera` to rule the bake in or out.
+- Questions for humans: does the held weapon and do the guards still disappear in a playtest?
+- Next: playtest the hospital raid and make a Web build to confirm draw calls stay near the T26 numbers.
+
 ---
 
 ## 2026-12-01 — T14-T20, T23, T24, T26, T27, T28 (basic level) — Claude Code

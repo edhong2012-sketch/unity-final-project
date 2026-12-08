@@ -65,6 +65,23 @@ namespace LowSignal
         readonly Vector3 hip = new Vector3(.23f, -.24f, .45f);
         readonly Vector3 ads = new Vector3(0, -.095f, .36f);
 
+        // The baked occlusion data (T26) describes the static level only. Guards, weapons and loot tested
+        // against it were hidden while still in view, so only the generated level is occlusion culled.
+        void LimitOcclusionToLevel()
+        {
+            foreach (var camera in eye.GetComponentsInChildren<Camera>(true))
+                if (camera != worldCamera) camera.useOcclusionCulling = false;
+            foreach (var renderer in FindObjectsByType<Renderer>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                if (!InGeneratedLevel(renderer.transform)) renderer.allowOcclusionWhenDynamic = false;
+        }
+
+        static bool InGeneratedLevel(Transform t)
+        {
+            for (; t; t = t.parent)
+                if (t.name == "Generated") return true;
+            return false;
+        }
+
         void Awake()
         {
             motor = GetComponent<PlayerMotor>();
@@ -87,6 +104,7 @@ namespace LowSignal
                 steps = gameObject.AddComponent<Footsteps>();
                 EquipFromLoadout();
                 ApplySettings(ProfileService.Load(balance).settings);
+                LimitOcclusionToLevel();
             }
             hud = new RaidHud(this, hospital);
             hud.Update(1, 1, Condition, false);
